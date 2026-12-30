@@ -70,9 +70,9 @@ async function fixture() {
       link_key: "123",
       archive_sha256: "a".repeat(64),
       archive_date: "2026-10-12",
-      archive_filename: `전체 내려받기_${
-        kind === "stdict" ? "표준국어대사전" : "우리말샘"
-      }_JSON_20261012.zip`,
+      archive_filename: kind === "stdict"
+        ? "전체내려받기_표준국어대사전_json_20261006.zip"
+        : "전체 내려받기_우리말샘_JSON_20261012.zip",
     } as Source,
   }]));
   return { root, sources };
@@ -136,6 +136,10 @@ Deno.test("two-dictionary transaction, idempotent fragments and rollback after f
     const result = await update(root, "/unused", execute);
     assert.equal(result.status, "updated");
     assert.match(result.summary, /1 added, 1 removed, 1 changed/);
+    const notice = await Deno.readTextFile(`${root}/NOTICE.md`);
+    assert.ok(notice.includes("전체내려받기\\_표준국어대사전\\_json\\_20261006.zip"));
+    const metadata = JSON.parse(await Deno.readTextFile(`${root}/${data("stdict")}/metadata.json`));
+    assert.equal(metadata.build_date, "2026-10-12T00:00:00Z");
     for (const kind of kinds) {
       const text = await Deno.readTextFile(`${root}/${fragments(kind)[0]}`);
       assert.match(text, /Preserved independent note/);

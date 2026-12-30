@@ -203,10 +203,17 @@ class CollectorTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temp:
             path = Path(temp) / "source.zip"
             for kind in c.KINDS:
-                for total, date in [(2, "20261012"), (1, "20260912")]:
-                    name = archive(path, kind, [(1, [record(kind)])], total=total, date=date)
-                    with self.assertRaises(c.InvalidDump):
+                name = archive(path, kind, [(1, [record(kind)])], date="20260912")
+                source = c.validate_archive(path, kind, "123", name.replace("전체 ", "전체"))
+                self.assertEqual(source["archive_date"], "2026-09-12")
+                self.assertEqual(source["archive_filename"], name.replace("전체 ", "전체"))
+                for malformed in ("20261312", "2026112"):
+                    name = archive(path, kind, [(1, [record(kind)])], date=malformed)
+                    with self.assertRaisesRegex(c.InvalidDump, "invalid JSON build timestamp"):
                         c.validate_archive(path, kind, "123", name)
+                name = archive(path, kind, [(1, [record(kind)])], total=2)
+                with self.assertRaisesRegex(c.InvalidDump, "count mismatch"):
+                    c.validate_archive(path, kind, "123", name)
                 name = archive(path, kind, [(1, [record(kind)])])
                 with zipfile.ZipFile(path, "a") as z:
                     z.writestr("../escape.json", "{}")
@@ -239,7 +246,8 @@ class CollectorTests(unittest.TestCase):
                 def __init__(self, kind): self.kind = kind
                 def page(self, url, data=None): return button(self.kind)
                 def open(self, *args, **kwargs): raise AssertionError("unchanged source must not download")
-            prior = {"dictionaries": {k: {"link_key": "123", "archive_date": "2026-10-12"} for k in c.KINDS}}
+            # An unchanged download can have a JSON build date in a different month.
+            prior = {"dictionaries": {k: {"link_key": "123", "archive_date": "2026-09-30"} for k in c.KINDS}}
             with patch.dict(c.os.environ, NIKL_USERNAME="synthetic", NIKL_PASSWORD="synthetic"), patch.object(c, "login", side_effect=lambda kind, u, p, s: c.discover(kind, button(kind))):
                 result = c.collect(path, prior, sessions=Fake)
                 self.assertEqual([v["status"] for v in result["dictionaries"].values()], ["unchanged", "unchanged"])
@@ -248,20 +256,37 @@ class CollectorTests(unittest.TestCase):
                 with self.assertRaises(c.InvalidDump): c.collect(path2, {}, sessions=Fake)
             self.assertFalse(path2.exists())
 
-    def test_month_mismatch_reports_validated_public_dates(self):
+    def test_collect_takes_the_build_date_from_the_archive(self):
         with tempfile.TemporaryDirectory() as temp:
             path = Path(temp) / "collection"
             response = Mock()
             response.headers.get_filename.return_value = "public.zip"
             response.read.return_value = b""
             session = Mock()
+            session.page.side_effect = [button(kind, month="2026-11") for kind in c.KINDS]
             session.open.return_value.__enter__ = Mock(return_value=response)
             session.open.return_value.__exit__ = Mock(return_value=False)
             with patch.dict(c.os.environ, NIKL_USERNAME="private-secret", NIKL_PASSWORD="private-secret"), patch.object(c, "login", return_value={"link_key": "123", "month": "2026-11"}), patch.object(c, "validate_archive", return_value={"archive_date": "2026-10-12"}):
-                with self.assertRaises(c.InvalidDump) as raised:
-                    c.collect(path, {}, sessions=lambda kind: session)
-            self.assertEqual(str(raised.exception), "stdict: listing/archive month mismatch (listing 2026-11, archive 2026-10-12)")
-            self.assertFalse(path.exists())
+                outcome = c.collect(path, {}, sessions=lambda kind: session)
+            for item in outcome["dictionaries"].values():
+                self.assertEqual(item["source"]["archive_date"], "2026-10-12")
+
+    def test_prepare_browser_collection_uses_the_official_download_urls(self):
+        with tempfile.TemporaryDirectory() as temp:
+            directory = Path(temp)
+            downloads = {}
+            for kind in c.KINDS:
+                filename = archive(directory / f"{kind}.zip", kind, [(1, [record(kind)])])
+                downloads[kind] = {
+                    "filename": filename, "link_key": "123", "url": c.BROWSER_ENDPOINTS[kind],
+                }
+            c.prepare_browser_collection(directory, downloads)
+            collection = json.loads((directory / "collection.json").read_bytes())
+            for kind, item in collection["dictionaries"].items():
+                self.assertEqual(item["source"]["source_url"], c.BROWSER_ENDPOINTS[kind])
+            downloads["stdict"]["url"] = "https://example.com/download"
+            with self.assertRaisesRegex(c.InvalidDump, "unexpected archive download URL"):
+                c.prepare_browser_collection(directory, downloads)
 
     def test_skip_fingerprint_covers_editorial_and_output_drift(self):
         with tempfile.TemporaryDirectory() as temp:
