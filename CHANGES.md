@@ -19,6 +19,52 @@ Version 0.3.3
 
 To be released.
 
+### gukhanmun
+
+ -  Updated the bundled *Open Korean Dictionary* (우리말샘) snapshot to
+    2026-12-08. [[#97]]
+ -  Updated the bundled *Standard Korean Dictionary* (標準國語大辭典) snapshot
+    to 2026-12-15. [[#97]]
+
+[#97]: https://github.com/dahlia/gukhanmun/pull/97
+
+### gukhanmun-cli
+
+ -  Updated the bundled *Open Korean Dictionary* (우리말샘) snapshot to
+    2026-12-08. [[#97]]
+ -  Updated the bundled *Standard Korean Dictionary* (標準國語大辭典) snapshot
+    to 2026-12-15. [[#97]]
+
+### gukhanmun-opendict
+
+ -  Updated the bundled *Open Korean Dictionary* (우리말샘) snapshot to
+    2026-12-08. [[#97]]
+
+### gukhanmun-stdict
+
+ -  Updated the bundled *Standard Korean Dictionary* (標準國語大辭典) snapshot
+    to 2026-12-15. [[#97]]
+
+### @gukhanmun/opendict-cdb
+
+ -  Updated the bundled *Open Korean Dictionary* (우리말샘) snapshot to
+    2026-12-08. [[#97]]
+
+### @gukhanmun/opendict-fst
+
+ -  Updated the bundled *Open Korean Dictionary* (우리말샘) snapshot to
+    2026-12-08. [[#97]]
+
+### @gukhanmun/stdict-cdb
+
+ -  Updated the bundled *Standard Korean Dictionary* (標準國語大辭典) snapshot
+    to 2026-12-15. [[#97]]
+
+### @gukhanmun/stdict-fst
+
+ -  Updated the bundled *Standard Korean Dictionary* (標準國語大辭典) snapshot
+    to 2026-12-15. [[#97]]
+
 <!-- sacho:unreleased:end -->
 
 
