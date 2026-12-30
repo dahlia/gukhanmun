@@ -19,7 +19,9 @@ use std::io::Write;
 
 use assert_cmd::Command;
 use gukhanmun_core::HanjaDictionary;
-use gukhanmun_opendict::extract::{CategoryWriters, ExtractStats, extract_json_reader_to_files};
+use gukhanmun_opendict::extract::{
+    CategoryWriters, ExtractStats, extract_json_reader_to_files, extract_path_to_files,
+};
 use predicates::str::contains;
 use tempfile::tempdir;
 use zip::ZipWriter;
@@ -82,6 +84,132 @@ fn extracts_category_tsvs_from_synthetic_json() {
         String::from_utf8(archaic).unwrap(),
         "hanja\thangul\trequire_hanja\trequire_hangul\tpreference\tsuffix_reading\tsource_ids\n\
          古語\t고어\tfalse\tfalse\t\t\t\n"
+    );
+}
+
+#[test]
+fn curry_udon_does_not_contribute_a_reading_for_bare_udon() {
+    let curry_udon = serde_json::json!({
+        "target_code": 1373096,
+        "wordinfo": {"word": "카레-우동", "word_unit": "어휘", "original_language_info": [
+            {"original_language": "karê udon[饂飩]", "language_type": "일본어"}
+        ]},
+        "senseinfo": {"type": "일반어"}
+    });
+    let udon = serde_json::json!({
+        "target_code": 430435,
+        "wordinfo": {"word": "우동", "word_unit": "어휘", "original_language_info": [
+            {"original_language": "udon[饂飩]", "language_type": "일본어"}
+        ]},
+        "senseinfo": {"type": "일반어"}
+    });
+
+    let temp = tempdir().unwrap();
+    let shards = temp.path().join("shards");
+    fs::create_dir(&shards).unwrap();
+    let zip_path = temp.path().join("dict.zip");
+    let mut zip = ZipWriter::new(fs::File::create(&zip_path).unwrap());
+    for (index, items) in [[&curry_udon], [&udon]].into_iter().enumerate() {
+        let dump = serde_json::json!({"channel": {"item": items}}).to_string();
+        fs::write(shards.join(format!("{index}.json")), &dump).unwrap();
+        zip.start_file::<_, ()>(format!("{}.json", 1 - index), FileOptions::default())
+            .unwrap();
+        zip.write_all(dump.as_bytes()).unwrap();
+    }
+    zip.finish().unwrap();
+
+    let extract = |path: &std::path::Path| {
+        let mut outputs = [Vec::new(), Vec::new(), Vec::new(), Vec::new()];
+        let [general, north_korean, dialect, archaic] = &mut outputs;
+        let stats = extract_path_to_files(
+            path,
+            CategoryWriters {
+                general,
+                north_korean,
+                dialect,
+                archaic,
+            },
+        )
+        .unwrap();
+        let general = std::str::from_utf8(&outputs[0]).unwrap();
+        assert_eq!(
+            general.lines().skip(1).collect::<Vec<_>>(),
+            ["饂飩\t우동\tfalse\tfalse\t\t\t430435"]
+        );
+        assert_eq!(stats.general.items_seen, 2);
+        assert_eq!(stats.general.skipped_items, 1);
+        outputs
+    };
+    assert_eq!(extract(&shards), extract(&zip_path));
+}
+
+#[test]
+fn curry_udon_exclusion_preserves_other_keys_and_source_records() {
+    let input = serde_json::json!({"channel": {"item": [
+        {
+            "target_code": 1373096,
+            "wordinfo": {"word": "카레-우동", "word_unit": "어휘", "original_language_info": [
+                {"original_language": "karê udon[饂飩]", "language_type": "일본어"},
+                {"original_language": "/", "language_type": "/(병기)"},
+                {"original_language": "카레", "language_type": "고유어"},
+                {"original_language": "饂飩", "language_type": "한자"}
+            ]},
+            "senseinfo": {"type": "일반어"}
+        },
+        {
+            "target_code": 1,
+            "wordinfo": {"word": "카레-우동", "word_unit": "어휘", "original_language_info": [
+                {"original_language": "karê udon[饂飩]", "language_type": "일본어"}
+            ]},
+            "senseinfo": {"type": "일반어"}
+        },
+        {
+            "target_code": 1373096,
+            "wordinfo": {"word": "우동", "word_unit": "어휘", "original_language_info": [
+                {"original_language": "udon[饂飩]", "language_type": "일본어"}
+            ]},
+            "senseinfo": {"type": "일반어"}
+        },
+        {
+            "target_code": 1373096,
+            "wordinfo": {"word": "카레-우동", "word_unit": "어휘", "original_language_info": [
+                {"original_language": "karê udon[饂飩]", "language_type": "일본어"}
+            ]},
+            "senseinfo": {"type": "방언"}
+        }
+    ]}})
+    .to_string();
+    let mut general = Vec::new();
+    let mut dialect = Vec::new();
+    let stats = extract_json_reader_to_files(
+        input.as_bytes(),
+        CategoryWriters {
+            general: &mut general,
+            north_korean: Vec::new(),
+            dialect: &mut dialect,
+            archaic: Vec::new(),
+        },
+    )
+    .unwrap();
+    assert_eq!(stats.general.items_seen, 3);
+    assert_eq!(stats.general.skipped_items, 0);
+    assert_eq!(
+        std::str::from_utf8(&general)
+            .unwrap()
+            .lines()
+            .skip(1)
+            .collect::<Vec<_>>(),
+        [
+            "饂飩\t우동\tfalse\tfalse\t1\t\t1373096",
+            "饂飩\t카레우동\tfalse\tfalse\t0\t\t1",
+            "카레饂飩\t카레우동\tfalse\tfalse\t\t\t1373096",
+        ]
+    );
+    assert!(
+        std::str::from_utf8(&dialect)
+            .unwrap()
+            .lines()
+            .any(|line| line == "饂飩\t카레우동\tfalse\tfalse\t\t\t1373096")
     );
 }
 
@@ -476,7 +604,6 @@ fn cli_check_reports_all_drift_without_creating_or_overwriting_outputs() {
 
 #[test]
 fn reordered_shards_and_items_produce_identical_outputs() {
-    use gukhanmun_opendict::extract::extract_path_to_files;
     let temp = tempdir().unwrap();
     let first = temp.path().join("first");
     let second = temp.path().join("second");
@@ -545,7 +672,14 @@ fn all_category_candidates_roundtrip_through_fst_and_cdb() {
                 .map(|entry| (entry.hanja, entry.candidates))
                 .collect::<BTreeMap<_, _>>()
         };
-        assert_eq!(entries(fst), entries(&cdb), "{category}");
+        let fst_entries = entries(fst);
+        assert_eq!(fst_entries, entries(&cdb), "{category}");
+        if category == "general" {
+            let [candidate] = fst_entries["饂飩"].as_slice() else {
+                panic!("the general dictionary should have exactly one candidate for 饂飩");
+            };
+            assert_eq!(candidate.reading, "우동");
+        }
     }
 }
 
@@ -676,8 +810,6 @@ fn pin_drift_validation_leaves_every_library_writer_untouched() {
 
 #[test]
 fn partial_pinned_keys_allow_known_readings_but_full_inputs_require_signatures() {
-    use gukhanmun_opendict::extract::extract_path_to_files;
-
     let dump = |readings: &[&str]| {
         serde_json::json!({"channel": {"item": readings.iter().enumerate().map(|(id, word)| {
             serde_json::json!({
@@ -708,7 +840,7 @@ fn partial_pinned_keys_allow_known_readings_but_full_inputs_require_signatures()
                 extract_json_reader_to_files(input.as_bytes(), writers)
             }
             .unwrap();
-            assert_eq!(stats.general.skipped_default_pins, 349);
+            assert_eq!(stats.general.skipped_default_pins, 348);
             assert!(
                 String::from_utf8(general)
                     .unwrap()
@@ -741,7 +873,7 @@ fn partial_pinned_keys_allow_known_readings_but_full_inputs_require_signatures()
         },
     )
     .unwrap();
-    assert_eq!(stats.general.skipped_default_pins, 348);
+    assert_eq!(stats.general.skipped_default_pins, 347);
     let output = String::from_utf8(general).unwrap();
     assert!(output.contains("七分\t시치부\tfalse\tfalse\t0\t\t1\n"));
     assert!(output.contains("七分\t칠분\tfalse\tfalse\t1\t\t2\n"));
@@ -767,7 +899,7 @@ fn partial_pinned_positional_key_accepts_initial_without_its_suffix_record() {
         },
     )
     .unwrap();
-    assert_eq!(stats.general.skipped_default_pins, 349);
+    assert_eq!(stats.general.skipped_default_pins, 348);
     assert!(
         String::from_utf8(general)
             .unwrap()

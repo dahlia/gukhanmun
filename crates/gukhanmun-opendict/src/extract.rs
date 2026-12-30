@@ -316,10 +316,17 @@ impl Extractor {
             // readings for the same character. Keep multi-character foreign
             // place names and similar entries, such as 北京 -> 베이징.
             keys.retain(|key| key.chars().nth(1).is_some());
-            if keys.is_empty() {
-                self.increment_skipped(category);
-                return;
-            }
+        }
+        if category == Category::General
+            && item.target_code == Some(1373096)
+            && reading == "카레우동"
+        {
+            // In karê udon[饂飩], the hanja cover only udon (issue #94).
+            keys.retain(|key| key != "饂飩");
+        }
+        if keys.is_empty() {
+            self.increment_skipped(category);
+            return;
         }
 
         let suffix_headword = wordinfo
