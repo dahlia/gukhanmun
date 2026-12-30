@@ -73,6 +73,8 @@ Korean segments may appear around hanja segments, bracketed foreign hanja
 spellings such as `Beijing[北京]` are kept, and foreign-origin segments without
 hanja are skipped.  Single-hanja foreign readings are skipped so they cannot
 shadow Sino-Korean fallback readings recovered from Unihan.
+The extractor can exclude a specific sense's key when the source spelling
+shows that its hanja cover only part of the headword.
 
 Readings are collected separately within each category. Identical
 (reading, suffix) candidates share sorted unique numeric `target_code` sense

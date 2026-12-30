@@ -52,7 +52,6 @@ hanja	hangul	require_hanja	require_hangul	preference	suffix_reading	source_ids
 䱋魚	홍어	false	false	10		509067
 䱾魚	누어	false	false			68174
 䳾鷄	등계	false	false			95045
-䴇𩾚	영정	false	false			233937
 䵝昧	알매	false	false			221973
 䵝昧하다	알매하다	false	false			221974
 䵟𪒟	간증	false	false			3130
@@ -1432,7 +1431,6 @@ hanja	hangul	require_hanja	require_hangul	preference	suffix_reading	source_ids
 一點一劃	일점일획	false	false			472151
 一點紅	일점홍	false	false			268531
 一點血肉	일점혈육	false	false			268530
-一點鎖線	일점쇄선	false	false			268529
 一黨	일당	false	false			470602
 一黨主義	일당주의	false	false			270413
 一黨制	일당제	false	false			270412
@@ -2777,7 +2775,7 @@ hanja	hangul	require_hanja	require_hangul	preference	suffix_reading	source_ids
 三絃廳	삼현청	false	false			169471
 三絃琴	삼현금	false	false			173428
 三絃떠돌이	삼현떠돌이	false	false			173734
-三組成子設	삼조성자설	false	false			178240
+三組成子說	삼조성자설	false	false			178240
 三絕	삼절	false	false			177888
 三絕竹杖	삼절죽장	false	false			442154
 三統曆	삼통력	false	false			177933
@@ -2930,7 +2928,6 @@ hanja	hangul	require_hanja	require_hangul	preference	suffix_reading	source_ids
 三角貝	삼각패	false	false			174170
 三角錐	삼각추	false	false			173875
 三角錘	삼각추	false	false			173874
-三角鎖	삼각쇄	false	false			178166
 三角鏃	삼각촉	false	false			173873
 三角鐵	삼각철	false	false			173872
 三角關係	삼각관계	false	false			442186
@@ -10446,7 +10443,6 @@ hanja	hangul	require_hanja	require_hangul	preference	suffix_reading	source_ids
 二黃酸	이황산	false	false			270215
 二黑	이흑	false	false			271400
 二黑星	이흑성	false	false			271401
-二點鎖線	이점쇄선	false	false			266612
 二鼠	이서	false	false			469377
 二齡	이령	false	false			269043
 二齡蠶	이령잠	false	false			268185
@@ -20025,7 +20021,6 @@ hanja	hangul	require_hanja	require_hangul	preference	suffix_reading	source_ids
 側近	측근	false	false			493122
 側近者	측근자	false	false			335721
 側邊	측변	false	false			337898
-側鎖	측쇄	false	false			334458
 側門	측문	false	false			337296
 側陋	측루	false	false			336697
 側陋하다	측루하다	false	false			493129
@@ -22757,6 +22752,7 @@ hanja	hangul	require_hanja	require_hangul	preference	suffix_reading	source_ids
 先表後裏	선표후리	false	false			181587
 先補後攻	선보후공	false	false			180487
 先見	선견	false	false			179917
+先見之人	선견지인	false	false			442372
 先見之明	선견지명	false	false			186356
 先見力	선견력	false	false			180200
 先見者	선견자	false	false			186345
@@ -38968,7 +38964,6 @@ hanja	hangul	require_hanja	require_hangul	preference	suffix_reading	source_ids
 半長靴	반장화	false	false			132577
 半閉區間	반폐구간	false	false			133120
 半閉母音	반폐모음	false	false			427157
-半閉鎖홈	반폐쇄홈	false	false			510866
 半開	반개	false	false			426983
 半開區間	반개구간	false	false			130599
 半開放홈	반개방홈	false	false			131664
@@ -49193,7 +49188,6 @@ hanja	hangul	require_hanja	require_hangul	preference	suffix_reading	source_ids
 善行者	선행자	false	false			182842
 善行賞	선행상	false	false			516784
 善見	선견	false	false			444052
-善見之人	선견지인	false	false			442372
 善見城	선견성	false	false			442370
 善見天	선견천	false	false			442373
 善見山	선견산	false	false			186344
@@ -53676,7 +53670,7 @@ hanja	hangul	require_hanja	require_hangul	preference	suffix_reading	source_ids
 土花炙	토화적	false	false			345971
 土花色	토화색	false	false			345970
 土花젓	토화젓	false	false			345972
-土茯笭	토복령	false	false			348545
+土茯苓	토복령	false	false			348545
 土草	토초	false	false			350496
 土葬	토장	false	false			347634
 土葬墓	토장묘	false	false			347641
@@ -60780,7 +60774,7 @@ hanja	hangul	require_hanja	require_hangul	preference	suffix_reading	source_ids
 大都護府	대도호부	false	false			411476
 大都護府使	대도호부사	false	false			78395
 大酋	대추	false	false			76815
-大配偶者	대배우자	false	false			81080
+大配偶子	대배우자	false	false			81080
 大酒	대주	false	false			82305
 大酒客	대주객	false	false			82356
 大醉	대취	false	false			81399
@@ -62187,6 +62181,7 @@ hanja	hangul	require_hanja	require_hangul	preference	suffix_reading	source_ids
 太祖王	태조왕	false	false			343079
 太稷	태직	false	false			343628
 太空	태공	false	false			338830
+太簇	태주	false	false			496504
 太素	태소	false	false			341696
 太絲	태사	false	false			344332
 太絲期	태사기	false	false			344339
@@ -64571,7 +64566,6 @@ hanja	hangul	require_hanja	require_hangul	preference	suffix_reading	source_ids
 妖魅하다	요매하다	false	false			241976
 妖魔	요마	false	false			463256
 妖麗	요려	false	false			242666
-妖	요분	false	false			244060
 妙	묘	false	false			120197
 妙光山	묘광산	false	false			121314
 妙入神	묘입신	false	false			121130
@@ -72543,14 +72537,6 @@ hanja	hangul	require_hanja	require_hangul	preference	suffix_reading	source_ids
 封邑	봉읍	false	false			150274
 封采	봉채	false	false			151843
 封采函	봉채함	false	false			151845
-封鎖	봉쇄	false	false			432394
-封鎖令	봉쇄령	false	false			536187
-封鎖劑	봉쇄제	false	false			151598
-封鎖犯	봉쇄범	false	false			151307
-封鎖網	봉쇄망	false	false			151306
-封鎖線	봉쇄선	false	false			151596
-封鎖되다	봉쇄되다	false	false			150151
-封鎖하다	봉쇄하다	false	false			150152
 封閉	봉폐	false	false			151725
 封閉하다	봉폐하다	false	false			151726
 封題	봉제	false	false			147854
@@ -95241,7 +95227,6 @@ hanja	hangul	require_hanja	require_hangul	preference	suffix_reading	source_ids
 扁발	편발	false	false			351457
 扃堂	경당	false	false			391843
 扃扉	경비	false	false			18327
-扃鎖	경쇄	false	false			20739
 扃關	경관	false	false			18754
 扇	선	false	false			184900
 扇仙	선선	false	false			182145
@@ -115232,7 +115217,6 @@ hanja	hangul	require_hanja	require_hangul	preference	suffix_reading	source_ids
 木花씨	목화씨	false	false			120307
 木花진딧물	목화진딧물	false	false			120067
 木草	목초	false	false			120476
-木草밭	목초밭	false	false			120480
 木菌	목균	false	false			118479
 木葉	목엽	false	false			121356
 木葉石	목엽석	false	false			120657
@@ -117022,7 +117006,6 @@ hanja	hangul	require_hanja	require_hangul	preference	suffix_reading	source_ids
 李麟祥	이인상	false	false			469022
 李鼎輔	이정보	false	false			470242
 李齊賢	이제현	false	false			268064
-李𪻶	이후	false	false			270804
 杏仁	행인	false	false			366352
 杏仁孔	행인공	false	false			366068
 杏仁正果	행인정과	false	false			366690
@@ -118489,7 +118472,6 @@ hanja	hangul	require_hanja	require_hangul	preference	suffix_reading	source_ids
 枷囚하다	가수하다	false	false			3282
 枷岑城	가잠성	false	false			389787
 枷杻	가추	false	false			386948
-枷鎖	가쇄	false	false			3077
 枸木	구목	false	false			35959
 枸杞	구기	false	false			36229
 枸杞子	구기자	false	false			36244
@@ -121417,6 +121399,7 @@ hanja	hangul	require_hanja	require_hangul	preference	suffix_reading	source_ids
 榮州	영주	false	false			462902
 榮幸	영행	false	false			238139
 榮幸하다	영행하다	false	false			463566
+榮悴	영췌	false	false			463153
 榮慕	영모	false	false			236932
 榮慕하다	영모하다	false	false			463163
 榮枯	영고	false	false			233916
@@ -121427,6 +121410,7 @@ hanja	hangul	require_hanja	require_hangul	preference	suffix_reading	source_ids
 榮潤하다	영윤하다	false	false			460815
 榮爵	영작	false	false			235867
 榮留王	영류왕	false	false			233625
+榮瘁	영췌	false	false			463153
 榮祿	영록	false	false			233283
 榮祿大夫	영록대부	false	false			233284
 榮福	영복	false	false			237257
@@ -133071,7 +133055,6 @@ hanja	hangul	require_hanja	require_hangul	preference	suffix_reading	source_ids
 活鮮魚	활선어	false	false			382345
 活鱗	활린	false	false			388962
 活판	활판	false	false			380560
-活𫃜子	활고자	false	false			379699
 洽博	흡박	false	false			388326
 洽博하다	흡박하다	false	false			388327
 洽合	흡합	false	false			384957
@@ -135612,8 +135595,6 @@ hanja	hangul	require_hanja	require_hangul	preference	suffix_reading	source_ids
 深重히	심중히	false	false			208673
 深量	심량	false	false			449092
 深量하다	심량하다	false	false			210005
-深鎖	심쇄	false	false			203843
-深鎖하다	심쇄하다	false	false			203844
 深長	심장	false	false			207894
 深長하다	심장하다	false	false			207895
 深閑	심한	false	false			210000
@@ -136979,8 +136960,6 @@ hanja	hangul	require_hanja	require_hangul	preference	suffix_reading	source_ids
 測量줄	측량줄	false	false			336689
 測量하다	측량하다	false	false			336646
 測鉛	측연	false	false			332729
-測鎖	측쇄	false	false			490690
-測鎖法	측쇄법	false	false			334459
 測長	측장	false	false			493704
 測長器	측장기	false	false			331991
 測長하다	측장하다	false	false			333327
@@ -144887,7 +144866,6 @@ hanja	hangul	require_hanja	require_hangul	preference	suffix_reading	source_ids
 營庭	영정	false	false			233936
 營建	영건	false	false			232943
 營建하다	영건하다	false	false			232944
-營悴	영췌	false	false			463153
 營房	영방	false	false			227235
 營所	영소	false	false			228407
 營救	영구	false	false			236011
@@ -144945,7 +144923,6 @@ hanja	hangul	require_hanja	require_hangul	preference	suffix_reading	source_ids
 營生	영생	false	false			236754
 營生하다	영생하다	false	false			236755
 營田	영전	false	false			236496
-營瘁	영췌	false	false			463153
 營福	영복	false	false			463560
 營福하다	영복하다	false	false			237258
 營紀	영기	false	false			460829
@@ -146124,6 +146101,7 @@ hanja	hangul	require_hanja	require_hangul	preference	suffix_reading	source_ids
 牧舍	목사	false	false			117357
 牧草	목초	false	false			120478
 牧草地	목초지	false	false			425793
+牧草밭	목초밭	false	false			120480
 牧谿	목계	false	false			422658
 牧豎	목수	false	false			118361
 牧豬	목저	false	false			119607
@@ -147591,8 +147569,6 @@ hanja	hangul	require_hanja	require_hangul	preference	suffix_reading	source_ids
 獄裏	옥리	false	false			240233
 獄訟	옥송	false	false			465583
 獄辭	옥사	false	false			239516
-獄鎖丁	옥사정	false	false			239518
-獄鎖匠	옥쇄장	false	false			241225
 獄門	옥문	false	false			463728
 獄門臺	옥문대	false	false			245601
 獄鬼神	옥귀신	false	false			465497
@@ -155788,7 +155764,7 @@ hanja	hangul	require_hanja	require_hangul	preference	suffix_reading	source_ids
 發顯되다	발현되다	false	false			432724
 發顯하다	발현하다	false	false			432725
 發香	발향	false	false			136060
-發香鄰	발향린	false	false			510704
+發香鱗	발향린	false	false			510704
 發香하다	발향하다	false	false			136061
 發馬	발마	false	false			140837
 發馬하다	발마하다	false	false			426916
@@ -158210,8 +158186,8 @@ hanja	hangul	require_hanja	require_hangul	preference	suffix_reading	source_ids
 目測하다	목측하다	false	false			119938
 目爛	목란	false	false			118586
 目犍連	목건련	false	false			117694
-目痒	목양	false	false			121284
 目痛	목통	false	false			120466
+目癢	목양	false	false			121284
 目的	목적	false	false			425982
 目的主義	목적주의	false	false			120318
 目的刑	목적형	false	false			120323
@@ -158744,7 +158720,6 @@ hanja	hangul	require_hanja	require_hangul	preference	suffix_reading	source_ids
 直錐體	직추체	false	false			311527
 直錢	직전	false	false			314884
 直鍼	직침	false	false			482924
-直鎖	직쇄	false	false			314939
 直長	직장	false	false			488614
 直門	직문	false	false			316354
 直門下	직문하	false	false			485590
@@ -171777,7 +171752,6 @@ hanja	hangul	require_hanja	require_hangul	preference	suffix_reading	source_ids
 精肉	정육	false	false			297369
 精肉店	정육점	false	false			480432
 精脈	정맥	false	false			290521
-精脈管	정맥관	false	false			294627
 精脫	정탈	false	false			289824
 精舍	정사	false	false			293584
 精良	정량	false	false			292588
@@ -177997,8 +177971,6 @@ hanja	hangul	require_hanja	require_hangul	preference	suffix_reading	source_ids
 繫蟄	계칩	false	false			398927
 繫蟄하다	계칩하다	false	false			21245
 繫辭	계사	false	false			398912
-繫鎖	계쇄	false	false			23169
-繫鎖하다	계쇄하다	false	false			23170
 繫頸以組	계경이조	false	false			398715
 繫飾	계식	false	false			398606
 繫馬	계마	false	false			21489
@@ -183501,8 +183473,6 @@ hanja	hangul	require_hanja	require_hangul	preference	suffix_reading	source_ids
 胸襟	흉금	false	false			386458
 胸部	흉부	false	false			383593
 胸部外科	흉부외과	false	false			383595
-胸鎖乳突筋	흉쇄유돌근	false	false			507067
-胸鎖關節	흉쇄관절	false	false			384220
 胸間	흉간	false	false			385939
 胸骨	흉골	false	false			386233
 胸髓	흉수	false	false			507068
@@ -184835,7 +184805,7 @@ hanja	hangul	require_hanja	require_hangul	preference	suffix_reading	source_ids
 膝把	슬파	false	false			448128
 膝甲	슬갑	false	false			197520
 膝甲盜賊	슬갑도적	false	false			197522
-膝痒搔背	슬양소배	false	false			203378
+膝癢搔背	슬양소배	false	false			203378
 膝窩	슬와	false	false			203380
 膝膕	슬괵	false	false			209717
 膝膕窩	슬괵와	false	false			452051
@@ -184948,6 +184918,7 @@ hanja	hangul	require_hanja	require_hangul	preference	suffix_reading	source_ids
 膩粉	이분	false	false			269078
 膩面	이면	false	false			260129
 膰肉	번육	false	false			433309
+膳	선	false	false			175157
 膳夫	선부	false	false			446254
 膳奴	선노	false	false			184011
 膳官	선관	false	false			183537
@@ -189853,7 +189824,6 @@ hanja	hangul	require_hanja	require_hangul	preference	suffix_reading	source_ids
 苦鬪하다	고투하다	false	false			26664
 苦鹽	고염	false	false			23673
 苦차	고차	false	false			27006
-苦𧄹	고식	false	false			23828
 苧布	저포	false	false			284839
 苧産七邑	저산칠읍	false	false			284439
 苧田	저전	false	false			285814
@@ -196567,8 +196537,8 @@ hanja	hangul	require_hanja	require_hangul	preference	suffix_reading	source_ids
 血淋	혈림	false	false			374268
 血淚	혈루	false	false			374262
 血淸	혈청	false	false			372330
+血淸型	혈청형	false	false			372921
 血淸學	혈청학	false	false			501235
-血淸形	혈청형	false	false			372921
 血淸病	혈청병	false	false			500434
 血淸銀行	혈청은행	false	false			372347
 血渴	혈갈	false	false			376336
@@ -212028,8 +211998,6 @@ hanja	hangul	require_hanja	require_hangul	preference	suffix_reading	source_ids
 足過平生하다	족과평생하다	false	false			485157
 足部	족부	false	false			297528
 足釧	족천	false	false			304660
-足鎖	족쇄	false	false			302591
-足鎖하다	족쇄하다	false	false			302592
 足關節	족관절	false	false			300325
 足陽明胃經	족양명위경	false	false			484188
 足音	족음	false	false			303453
@@ -213885,7 +213853,6 @@ hanja	hangul	require_hanja	require_hangul	preference	suffix_reading	source_ids
 輕銀	경은	false	false			21021
 輕銳	경예	false	false			20750
 輕銳하다	경예하다	false	false			20814
-輕鎖	경쇄	false	false			20960
 輕鐵	경철	false	false			22020
 輕鑛物	경광물	false	false			16896
 輕陰	경음	false	false			392981
@@ -218549,17 +218516,6 @@ hanja	hangul	require_hanja	require_hangul	preference	suffix_reading	source_ids
 連逮하다	연체하다	false	false			233247
 連錢草	연전초	false	false			238790
 連錢驄	연전총	false	false			463335
-連鎖	연쇄	false	false			460228
-連鎖劇	연쇄극	false	false			236978
-連鎖店	연쇄점	false	false			232862
-連鎖式	연쇄식	false	false			232860
-連鎖比	연쇄비	false	false			232855
-連鎖法	연쇄법	false	false			236981
-連鎖狀	연쇄상	false	false			232857
-連鎖的	연쇄적	false	false			236973
-連鎖網	연쇄망	false	false			512739
-連鎖되다	연쇄되다	false	false			236972
-連鎖하다	연쇄하다	false	false			236974
 連防	연방	false	false			236646
 連除	연제	false	false			236880
 連除法	연제법	false	false			461191
@@ -226475,8 +226431,6 @@ hanja	hangul	require_hanja	require_hangul	preference	suffix_reading	source_ids
 金鍾正	김종정	false	false			51991
 金鍾秀	김종수	false	false			405656
 金鍾蟲	금종충	false	false			47489
-金鎖匙	금쇄시	false	false			47101
-金鎖洞集古	금쇄동집고	false	false			47100
 金鎧	김개	false	false			52808
 金鎭衡	김진형	false	false			403511
 金鏃	금촉	false	false			48242
@@ -227931,7 +227885,6 @@ hanja	hangul	require_hanja	require_hangul	preference	suffix_reading	source_ids
 錢鋪	전포	false	false			287824
 錢錢푼푼	전전푼푼	false	false			517126
 錢錢푼푼이	전전푼푼이	false	false			287598
-錢鎖	전쇄	false	false			292945
 錢鎭漢	전진한	false	false			293747
 錢鏐	전유	false	false			290047
 錢驕	전교	false	false			286115
@@ -228034,10 +227987,6 @@ hanja	hangul	require_hanja	require_hangul	preference	suffix_reading	source_ids
 錨泊	묘박	false	false			122389
 錨泊하다	묘박하다	false	false			122390
 錨索	묘삭	false	false			121708
-錨鎖	묘쇄	false	false			120767
-錨鎖孔	묘쇄공	false	false			120829
-錨鎖庫	묘쇄고	false	false			423670
-錨鎖管	묘쇄관	false	false			122674
 錫	석	false	false			179623
 錫人	석인	false	false			180448
 錫婚式	석혼식	false	false			182724
@@ -228342,39 +228291,6 @@ hanja	hangul	require_hanja	require_hangul	preference	suffix_reading	source_ids
 鎔鑠	용삭	false	false			253866
 鎔鑠하다	용삭하다	false	false			253867
 鎔點	용점	false	false			246413
-鎖匠	쇄장	false	false			191651
-鎖匠間	쇄장간	false	false			191652
-鎖國	쇄국	false	false			447823
-鎖國主義	쇄국주의	false	false			195995
-鎖國策	쇄국책	false	false			447824
-鎖國하다	쇄국하다	false	false			196266
-鎖子甲	쇄자갑	false	false			191649
-鎖式	쇄식	false	false			191046
-鎖港	쇄항	false	false			445360
-鎖港하다	쇄항하다	false	false			197013
-鎖狀	쇄상	false	false			191200
-鎖直	쇄직	false	false			196994
-鎖窓	쇄창	false	false			445590
-鎖絲線	쇄사선	false	false			191198
-鎖線	쇄선	false	false			191015
-鎖肛	쇄항	false	false			197012
-鎖足	쇄족	false	false			196991
-鎖足하다	쇄족하다	false	false			196992
-鎖金	쇄금	false	false			195999
-鎖錠	쇄정	false	false			192229
-鎖錠器	쇄정기	false	false			196720
-鎖錠하다	쇄정하다	false	false			192230
-鎖鑰	쇄약	false	false			191624
-鎖門	쇄문	false	false			196884
-鎖門逃走	쇄문도주	false	false			196886
-鎖門逃走하다	쇄문도주하다	false	false			190710
-鎖門하다	쇄문하다	false	false			196885
-鎖閉	쇄폐	false	false			445594
-鎖閉하다	쇄폐하다	false	false			197007
-鎖院	쇄원	false	false			448197
-鎖陰	쇄음	false	false			448198
-鎖陽	쇄양	false	false			191625
-鎖骨	쇄골	false	false			195972
 鎗金	쟁금	false	false			284524
 鎛鐘	박종	false	false			131344
 鎧仗	개장	false	false			10241
@@ -228957,7 +228873,6 @@ hanja	hangul	require_hanja	require_hangul	preference	suffix_reading	source_ids
 鐵錨	철묘	false	false			326044
 鐵鍮典	철유전	false	false			321085
 鐵鍼	철침	false	false			325880
-鐵鎖	철쇄	false	false			325924
 鐵鎧	철개	false	false			326020
 鐵鏃	철촉	false	false			327366
 鐵鏡	철경	false	false			327309
@@ -229837,7 +229752,6 @@ hanja	hangul	require_hanja	require_hangul	preference	suffix_reading	source_ids
 長銃	장총	false	false			285277
 長銓	장전	false	false			477251
 長銜	장함	false	false			281351
-長鎖	장쇄	false	false			479655
 長鏃	장촉	false	false			285276
 長鐵	장철	false	false			282692
 長長	장장	false	false			282357
@@ -230306,17 +230220,6 @@ hanja	hangul	require_hanja	require_hangul	preference	suffix_reading	source_ids
 閉講되다	폐강되다	false	false			517325
 閉講하다	폐강하다	false	false			354067
 閉路	폐로	false	false			355985
-閉鎖	폐쇄	false	false			500595
-閉鎖孔	폐쇄공	false	false			351978
-閉鎖性	폐쇄성	false	false			500392
-閉鎖機	폐쇄기	false	false			500391
-閉鎖的	폐쇄적	false	false			351975
-閉鎖系	폐쇄계	false	false			351977
-閉鎖線	폐쇄선	false	false			351982
-閉鎖花	폐쇄화	false	false			500685
-閉鎖音	폐쇄음	false	false			355775
-閉鎖되다	폐쇄되다	false	false			351974
-閉鎖하다	폐쇄하다	false	false			500786
 閉門	폐문	false	false			355992
 閉門되다	폐문되다	false	false			497807
 閉門하다	폐문하다	false	false			355993
@@ -230884,8 +230787,6 @@ hanja	hangul	require_hanja	require_hangul	preference	suffix_reading	source_ids
 開金井하다	개금정하다	false	false			9636
 開錄	개록	false	false			10745
 開錄하다	개록하다	false	false			10746
-開鎖	개쇄	false	false			10166
-開鎖하다	개쇄하다	false	false			10167
 開鐋	개탕	false	false			11141
 開鐋대패	개탕대패	false	false			11142
 開鐋붙임	개탕붙임	false	false			11143
@@ -231259,7 +231160,6 @@ hanja	hangul	require_hanja	require_hangul	preference	suffix_reading	source_ids
 間選制	간선제	false	false			390456
 間選하다	간선하다	false	false			387906
 間都目	간도목	false	false			7341
-間鎖骨	간쇄골	false	false			5248
 間門	간문	false	false			390262
 間間	간간	false	false			393340
 間間發送	간간발송	false	false			4557
@@ -231849,8 +231749,6 @@ hanja	hangul	require_hanja	require_hangul	preference	suffix_reading	source_ids
 關重	관중	false	false			33379
 關重하다	관중하다	false	false			33380
 關鍵	관건	false	false			401586
-關鎖	관쇄	false	false			32033
-關鎖하다	관쇄하다	false	false			32034
 關鎭	관진	false	false			33445
 關門	관문	false	false			31682
 關門城	관문성	false	false			399222
@@ -238519,7 +238417,7 @@ hanja	hangul	require_hanja	require_hangul	preference	suffix_reading	source_ids
 靑冢	청총	false	false			329421
 靑冥	청명	false	false			329247
 靑出於藍	청출어람	false	false			488401
-靑刈木草	청예목초	false	false			328279
+靑刈牧草	청예목초	false	false			328279
 靑刈飼料	청예사료	false	false			489967
 靑剛樹	청강수	false	false			333119
 靑剛水	청강수	false	false			333118
@@ -239174,6 +239072,7 @@ hanja	hangul	require_hanja	require_hangul	preference	suffix_reading	source_ids
 靜脈炎	정맥염	false	false			294912
 靜脈瓣	정맥판	false	false			477658
 靜脈瘤	정맥류	false	false			294630
+靜脈管	정맥관	false	false			294627
 靜脈血	정맥혈	false	false			477660
 靜脈피	정맥피	false	false			477659
 靜荷重	정하중	false	false			478252
@@ -240683,8 +240582,6 @@ hanja	hangul	require_hanja	require_hangul	preference	suffix_reading	source_ids
 項莊舞	항장무	false	false			366468
 項軟	항연	false	false			502715
 項軟症	항연증	false	false			364888
-項鎖	항쇄	false	false			502290
-項鎖足鎖	항쇄족쇄	false	false			363718
 項鐵木	항철목	false	false			367447
 順	순	false	false			193105,193106,193739,518789
 順不定業	순부정업	false	false			189799
@@ -245704,7 +245601,6 @@ hanja	hangul	require_hanja	require_hangul	preference	suffix_reading	source_ids
 骨重하다	골중하다	false	false			25796
 骨針	골침	false	false			26019
 骨鋒	골봉	false	false			27744
-骨鎖觀	골쇄관	false	false			28167
 骨鏃	골촉	false	false			26294
 骨關節	골관절	false	false			535314
 骨風	골풍	false	false			28343
@@ -253736,7 +253632,7 @@ hanja	hangul	require_hanja	require_hangul	preference	suffix_reading	source_ids
 남포工	남포공	false	false			62177
 남포燈	남포등	false	false			62181
 남포藥	남포약	false	false			407582
-남포錢漁	남포전어	false	false			62183
+남포錢魚	남포전어	false	false			62183
 납商	납상	false	false			402471
 납商질	납상질	false	false			60618
 납商질하다	납상질하다	false	false			60619
@@ -254412,6 +254308,7 @@ hanja	hangul	require_hanja	require_hangul	preference	suffix_reading	source_ids
 대추玉	대추옥	false	false			76772
 대추米飮	대추미음	false	false			77860
 대추脯	대추포	false	false			76829
+대추色	대추색	false	false			509965
 대추菜	대추채	false	false			76827
 대칫科	대칫과	false	false			412532
 대패鍼	대패침	false	false			81534
@@ -260395,7 +260292,6 @@ hanja	hangul	require_hanja	require_hangul	preference	suffix_reading	source_ids
 줄桃花돔	줄도화돔	false	false			480864
 줄樂器	줄악기	false	false			302713
 줄標	줄표	false	false			480471
-줄沙草	줄사초	false	false			301787
 줄燈	줄등	false	false			306677
 줄爆彈	줄폭탄	false	false			303025
 줄版	줄판	false	false			302463
@@ -260406,6 +260302,7 @@ hanja	hangul	require_hanja	require_hangul	preference	suffix_reading	source_ids
 줄砲彈	줄포탄	false	false			480470
 줄羽緞풍뎅이	줄우단풍뎅이	false	false			480094
 줄脈	줄맥	false	false			300144
+줄莎草	줄사초	false	false			301787
 줄薔薇	줄장미	false	false			309288
 줄行廊	줄행랑	false	false			303030
 줄行廊치다	줄행랑치다	false	false			303032
@@ -261064,7 +260961,7 @@ hanja	hangul	require_hanja	require_hangul	preference	suffix_reading	source_ids
 큰兄	큰형	false	false			495117
 큰兄嫂	큰형수	false	false			344821
 큰分子	큰분자	false	false			345048
-큰千日沙草	큰천일사초	false	false			343962
+큰千日莎草	큰천일사초	false	false			343962
 큰半쪽고사리	큰반쪽고사리	false	false			338549
 큰同壻	큰동서	false	false			343673
 큰吹打	큰취타	false	false			343965
@@ -261985,8 +261882,6 @@ hanja	hangul	require_hanja	require_hangul	preference	suffix_reading	source_ids
 힘壯士	힘장사	false	false			387319
 힘量	힘양	false	false			387111
 힘點	힘점	false	false			389710
-魚	공어	false	false			29428
-杖正果	순장정과	false	false			201161
 라體	라체	false	false			385506
 쇼셔體	쇼셔체	false	false			385520
 야쎠體	야쎠체	false	false			385779
@@ -262049,8 +261944,6 @@ hanja	hangul	require_hanja	require_hangul	preference	suffix_reading	source_ids
 牢請	뇌청	false	false			69352
 牢請하다	뇌청하다	false	false			69353
 牢賞	뇌상	false	false			409257
-牢鎖	뇌쇄	false	false			69808
-牢鎖하다	뇌쇄하다	false	false			69809
 不可分하다	불가분하다	false	false			534637
 不起訴되다	불기소되다	false	false			534857
 不起訴하다	불기소하다	false	false			534638

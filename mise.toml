@@ -226,6 +226,7 @@ run = [
   "deno check scripts/loanwords/update.ts",
   "deno check scripts/loanwords/publish.ts",
   "deno check scripts/dictionaries/targets.ts",
+  "deno check --no-lock scripts/dictionaries/browser.ts",
   "deno check scripts/dictionaries/update.ts",
   "deno check scripts/dictionaries/publish.ts",
 ]
@@ -668,6 +669,21 @@ usage = 'arg "<input>"'
 extends = "nu"
 depends = ["rust-init"]
 run = 'deno run -A scripts/dictionaries/update.ts $env.usage_input'
+
+[tasks.dicts-browser-install]
+description = "Install the Chromium browser used by interactive dictionary refresh"
+run = "deno run --no-lock -A npm:playwright@1.66.1 install chromium"
+
+[tasks.dicts-refresh]
+description = "Sign in through a browser, download both dictionaries and refresh their TSVs"
+depends = ["rust-init"]
+run = "deno run --no-lock -A scripts/dictionaries/browser.ts"
+
+[tasks.dicts-collect-browser]
+description = "Download and validate both dictionaries in a desktop browser without changing the checkout"
+usage = 'arg "<output>"'
+extends = "nu"
+run = 'deno run --no-lock -A scripts/dictionaries/browser.ts $env.usage_output'
 
 [tasks.dicts-target]
 description = "Select the oldest maintenance line containing the dictionaries, or main"

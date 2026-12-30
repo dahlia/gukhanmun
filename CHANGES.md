@@ -19,6 +19,63 @@ Version 0.3.3
 
 To be released.
 
+### gukhanmun
+
+ -  Fixed the general *Open Korean Dictionary* reading of `饂飩` to `우동`.
+    Mixed text such as `카레饂飩` now converts to `카레우동`. [[#94], [#97]]
+ -  Updated the bundled *Open Korean Dictionary* (우리말샘) snapshot to
+    2026-12-08. [[#97]]
+ -  Updated the bundled *Standard Korean Dictionary* (標準國語大辭典) snapshot
+    to 2026-12-15. [[#97]]
+
+[#94]: https://github.com/dahlia/gukhanmun/issues/94
+[#97]: https://github.com/dahlia/gukhanmun/pull/97
+
+### gukhanmun-cli
+
+ -  Fixed the general *Open Korean Dictionary* reading of `饂飩` to `우동`.
+    Mixed text such as `카레饂飩` now converts to `카레우동`. [[#94], [#97]]
+ -  Updated the bundled *Open Korean Dictionary* (우리말샘) snapshot to
+    2026-12-08. [[#97]]
+ -  Updated the bundled *Standard Korean Dictionary* (標準國語大辭典) snapshot
+    to 2026-12-15. [[#97]]
+
+### gukhanmun-opendict
+
+ -  Fixed the general *Open Korean Dictionary* reading of `饂飩` to `우동`.
+    Mixed text such as `카레饂飩` now converts to `카레우동`. [[#94], [#97]]
+ -  Updated the bundled *Open Korean Dictionary* (우리말샘) snapshot to
+    2026-12-08. [[#97]]
+
+### gukhanmun-stdict
+
+ -  Updated the bundled *Standard Korean Dictionary* (標準國語大辭典) snapshot
+    to 2026-12-15. [[#97]]
+
+### @gukhanmun/opendict-cdb
+
+ -  Fixed the general *Open Korean Dictionary* reading of `饂飩` to `우동`.
+    Mixed text such as `카레饂飩` now converts to `카레우동`. [[#94], [#97]]
+ -  Updated the bundled *Open Korean Dictionary* (우리말샘) snapshot to
+    2026-12-08. [[#97]]
+
+### @gukhanmun/opendict-fst
+
+ -  Fixed the general *Open Korean Dictionary* reading of `饂飩` to `우동`.
+    Mixed text such as `카레饂飩` now converts to `카레우동`. [[#94], [#97]]
+ -  Updated the bundled *Open Korean Dictionary* (우리말샘) snapshot to
+    2026-12-08. [[#97]]
+
+### @gukhanmun/stdict-cdb
+
+ -  Updated the bundled *Standard Korean Dictionary* (標準國語大辭典) snapshot
+    to 2026-12-15. [[#97]]
+
+### @gukhanmun/stdict-fst
+
+ -  Updated the bundled *Standard Korean Dictionary* (標準國語大辭典) snapshot
+    to 2026-12-15. [[#97]]
+
 <!-- sacho:unreleased:end -->
 
 

@@ -141,7 +141,7 @@ function fragment(previous: Uint8Array | null, kind: Kind, date: string): Uint8A
 }
 function updateNotice(text: string, kind: Kind, source: Source): string {
   const label = kind === "stdict" ? "표준국어대사전" : "우리말샘";
-  const pattern = new RegExp(`(Snapshot: \\*전체 내려받기[^\\n]*${label}[^\\n]*)(?:\\n|$)`);
+  const pattern = new RegExp(`(Snapshot: \\*전체 ?내려받기[^\\n]*${label}[^\\n]*)(?:\\n|$)`);
   if (!pattern.test(text)) {
     if (kind === "opendict" || text.includes(label)) {
       throw new Error("snapshot notice marker missing");
