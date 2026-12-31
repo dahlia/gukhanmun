@@ -1,7 +1,7 @@
-<picture>
-  <source srcset="logo-square-white.svg" media="(prefers-color-scheme: dark)">
-  <img src="logo-square.svg" width="75" height="75">
-</picture>
+<a href="artwork/README.ko-Kore.md">
+  <img src="artwork/logo-square-autocolor.svg" width="75" height="75"
+       alt="Gukhanmun 로고">
+</a>
 
 Gukhanmun
 =========

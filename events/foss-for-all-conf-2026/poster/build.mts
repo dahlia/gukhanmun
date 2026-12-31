@@ -127,7 +127,7 @@ for (
   const [from, to] of [
     [join(here, "poster.css"), "poster.css"],
     [join(here, "assets", "kyunghyang-1981-05-07.png"), "kyunghyang-1981-05-07.png"],
-    [join(root, "logo-square.svg"), "logo-square.svg"],
+    [join(root, "artwork", "logo-square.svg"), "logo-square.svg"],
   ]
 ) {
   copyFileSync(from, join(dist, to));
