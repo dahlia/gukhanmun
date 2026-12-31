@@ -109,6 +109,7 @@ Deno.test("two-dictionary transaction, idempotent fragments and rollback after f
         throw new Error("synthetic candidate set changed");
       }
       const kind = args[1] === "stdict-extract" ? "stdict" : "opendict";
+      assert.equal(env.GUKHANMUN_OPENDICT_AUDIT_COVERAGE, kind === "opendict" ? "1" : undefined);
       for (const name of outputs[kind]) {
         await Deno.writeFile(`${env.GUKHANMUN_DICTS_OUTPUT_DIR}/${name}`, revised);
       }

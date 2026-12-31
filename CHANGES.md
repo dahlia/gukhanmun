@@ -30,6 +30,8 @@ To be released.
     hanja and no spaces can take longer to emit and use more memory.  [[#104]]
  -  Fixed the general *Open Korean Dictionary* reading of `饂飩` to `우동`.
     Mixed text such as `카레饂飩` now converts to `카레우동`. [[#94], [#97]]
+ -  The general *Open Korean Dictionary* now reads `東市` as `동시`.
+    [[#98], [#103]]
  -  The general *Open Korean Dictionary* now reads `豚骨` as `돈골` and
     drops the partial `醤油` entry for `쇼유라멘`. [[#98], [#103]]
  -  Updated the bundled *Open Korean Dictionary* (우리말샘) snapshot to
@@ -56,6 +58,8 @@ To be released.
     memory.  [[#104]]
  -  Fixed the general *Open Korean Dictionary* reading of `饂飩` to `우동`.
     Mixed text such as `카레饂飩` now converts to `카레우동`. [[#94], [#97]]
+ -  The general *Open Korean Dictionary* now reads `東市` as `동시`.
+    [[#98], [#103]]
  -  The general *Open Korean Dictionary* now reads `豚骨` as `돈골` and
     drops the partial `醤油` entry for `쇼유라멘`. [[#98], [#103]]
  -  Updated the bundled *Open Korean Dictionary* (우리말샘) snapshot to
@@ -94,6 +98,11 @@ To be released.
 
  -  Fixed the general *Open Korean Dictionary* reading of `饂飩` to `우동`.
     Mixed text such as `카레饂飩` now converts to `카레우동`. [[#94], [#97]]
+ -  The general *Open Korean Dictionary* now reads `東市` as `동시`.
+    [[#98], [#103]]
+ -  The extractor checks the original spelling before excluding the partial
+    `饂飩` key for `카레우동`. Complete dump audits can detect when a
+    coverage decision no longer matches the source. [[#94], [#98], [#103]]
  -  The general *Open Korean Dictionary* now reads `豚骨` as `돈골` and
     drops the partial `醤油` entry for `쇼유라멘`. [[#98], [#103]]
  -  Updated the bundled *Open Korean Dictionary* (우리말샘) snapshot to
@@ -122,6 +131,8 @@ To be released.
 
  -  Fixed the general *Open Korean Dictionary* reading of `饂飩` to `우동`.
     Mixed text such as `카레饂飩` now converts to `카레우동`. [[#94], [#97]]
+ -  The general *Open Korean Dictionary* now reads `東市` as `동시`.
+    [[#98], [#103]]
  -  The general *Open Korean Dictionary* now reads `豚骨` as `돈골` and
     drops the partial `醤油` entry for `쇼유라멘`. [[#98], [#103]]
  -  Updated the bundled *Open Korean Dictionary* (우리말샘) snapshot to
@@ -131,6 +142,8 @@ To be released.
 
  -  Fixed the general *Open Korean Dictionary* reading of `饂飩` to `우동`.
     Mixed text such as `카레饂飩` now converts to `카레우동`. [[#94], [#97]]
+ -  The general *Open Korean Dictionary* now reads `東市` as `동시`.
+    [[#98], [#103]]
  -  The general *Open Korean Dictionary* now reads `豚骨` as `돈골` and
     drops the partial `醤油` entry for `쇼유라멘`. [[#98], [#103]]
  -  Updated the bundled *Open Korean Dictionary* (우리말샘) snapshot to

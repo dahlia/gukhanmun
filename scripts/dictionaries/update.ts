@@ -62,6 +62,16 @@ export const run: Run = async (cmd, args, cwd, env = {}) => {
     }
     throw new Error(`${cmd} failed: ${detail.slice(-8192)}`);
   }
+  if (env.GUKHANMUN_OPENDICT_AUDIT_COVERAGE === "1") {
+    for (const line of decoder.decode(r.stderr).split("\n")) {
+      if (
+        line.includes("coverage source sense is absent") ||
+        line.includes("coverage decision is redundant")
+      ) {
+        console.error(line);
+      }
+    }
+  }
   return decoder.decode(r.stdout).trim();
 };
 /** Snapshot provenance after collector validation; output details belong to preparation. */
@@ -189,6 +199,7 @@ export async function update(root: string, directory: string, execute: Run = run
       await Deno.mkdir(staged);
       await execute("mise", ["run", `${kind}-extract`, "--", `${directory}/${kind}.zip`], root, {
         GUKHANMUN_DICTS_OUTPUT_DIR: staged,
+        ...(kind === "opendict" ? { GUKHANMUN_OPENDICT_AUDIT_COVERAGE: "1" } : {}),
       });
       const reports: Record<string, MappingReport> = {};
       let behaviorChanged = false;

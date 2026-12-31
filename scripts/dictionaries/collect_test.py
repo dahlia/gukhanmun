@@ -288,6 +288,20 @@ class CollectorTests(unittest.TestCase):
             with self.assertRaisesRegex(c.InvalidDump, "unexpected archive download URL"):
                 c.prepare_browser_collection(directory, downloads)
 
+    def test_coverage_decisions_are_part_of_the_input_fingerprint(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            for name in ["Cargo.lock", "Cargo.toml", "mise.toml", "scripts/dictionaries/interface.json"]:
+                path = root / name
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_text("synthetic")
+            coverage = root / "crates/gukhanmun-opendict/data/coverage.tsv"
+            coverage.parent.mkdir(parents=True, exist_ok=True)
+            coverage.write_text("first decision")
+            first = c.input_fingerprint(root)
+            coverage.write_text("changed decision")
+            self.assertNotEqual(c.input_fingerprint(root), first)
+
     def test_skip_fingerprint_covers_editorial_and_output_drift(self):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)

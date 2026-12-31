@@ -13,14 +13,14 @@
   "terminal_endpoint": 1268091,
   "unique_record_count": 1268586,
   "version": 1,
-  "inputs_sha256": "cc05f1429fd4eba1df06543ff3cc784ba036fee4160911f382be737e026d197d",
+  "inputs_sha256": "febdca6ea2624bbec22e993c5d223460e1e733b3b5f37e3b79a3a37f2dc84552",
   "outputs": {
     "general.tsv": {
-      "sha256": "14c54ef11c4482e9316d9f268669d939fb6e12c3f74edee7e8fc66ba3404fa93",
-      "rows": 360563,
+      "sha256": "558b3e8b7ea70801d6a77a6c51c2f1b0bb03f9c4154650135366d6007e763384",
+      "rows": 360562,
       "keys": 358295,
       "added": 0,
-      "removed": 1,
+      "removed": 0,
       "changed": 1
     },
     "north-korean.tsv": {

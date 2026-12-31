@@ -1,0 +1,3 @@
+category	sense_id	reading	originals	key	source	reason
+general	1373096	카레우동	[{"language_type":"일본어","original_language":"karê udon[饂飩]"}]	饂飩	https://github.com/dahlia/gukhanmun/issues/94 (sense 430435)	The separate udon headword supports the hanja for udon alone. A terminal bracket on a multiword form can also cover the entire headword.
+general	1417307	히가시카가와시	[{"language_type":"안 밝힘","original_language":"Higashi[東]kagawa"},{"language_type":"한자","original_language":"市"}]	東市	https://github.com/dahlia/gukhanmun/issues/98 (sense 381914)	The key loses kagawa and shadows the Silla market reading. An attached roman suffix can also be part of a conventional hanja spelling.
