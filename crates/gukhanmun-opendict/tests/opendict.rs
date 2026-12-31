@@ -88,6 +88,86 @@ fn extracts_category_tsvs_from_synthetic_json() {
 }
 
 #[test]
+fn skips_uncovered_words_in_single_japanese_alternatives() {
+    let item = |id: u64, word: &str, origins: &[(&str, &str)]| {
+        let originals: Vec<_> = origins
+            .iter()
+            .map(|(language, spelling)| {
+                serde_json::json!({"language_type": language, "original_language": spelling})
+            })
+            .collect();
+        serde_json::json!({
+            "target_code": id,
+            "wordinfo": {"word": word, "word_unit": "어휘", "original_language_info": originals},
+            "senseinfo": {"type": "일반어"}
+        })
+    };
+    let items = [
+        item(
+            1322496,
+            "돈코츠-라면",
+            &[("일본어", "←donkotsu[豚骨] râmen")],
+        ),
+        item(
+            1538187,
+            "돈코츠-라멘",
+            &[("일본어", "donkotsu[豚骨] râmen")],
+        ),
+        item(1538188, "쇼유-라멘", &[("일본어", "shoyu[醤油] râmen")]),
+        item(782439, "돈골", &[("한자", "豚骨")]),
+        item(922756, "시나노-레드", &[("안 밝힘", "Shinano[信濃] Red")]),
+        item(1377127, "차완무시", &[("일본어", "chawanmu[茶碗蒸]shi")]),
+        item(383398, "마오-쩌둥", &[("안 밝힘", "Mao Zedong[毛澤東]")]),
+        item(
+            1493164,
+            "돈가스-류",
+            &[("일본어", "←ton[豚]kasu"), ("한자", "類")],
+        ),
+        item(
+            2,
+            "돈코츠-라멘-류",
+            &[("일본어", "donkotsu[豚骨] râmen"), ("한자", "類")],
+        ),
+        item(
+            1,
+            "쇼유-라멘",
+            &[
+                ("일본어", "shoyu[醤油] râmen"),
+                ("/(병기)", "/"),
+                ("한자", "醤油"),
+                ("고유어", "라멘"),
+            ],
+        ),
+    ];
+    let input = serde_json::json!({"channel": {"item": items}}).to_string();
+    let mut general = Vec::new();
+    let stats = extract_json_reader_to_files(
+        input.as_bytes(),
+        CategoryWriters {
+            general: &mut general,
+            north_korean: Vec::new(),
+            dialect: Vec::new(),
+            archaic: Vec::new(),
+        },
+    )
+    .unwrap();
+    assert_eq!(stats.general.skipped_items, 3);
+    let general = String::from_utf8(general).unwrap();
+    for (key, reading, id) in [
+        ("豚骨", "돈골", 782439),
+        ("信濃", "시나노레드", 922756),
+        ("茶碗蒸", "차완무시", 1377127),
+        ("毛澤東", "마오쩌둥", 383398),
+        ("豚類", "돈가스류", 1493164),
+        ("豚骨類", "돈코츠라멘류", 2),
+        ("醤油라멘", "쇼유라멘", 1),
+    ] {
+        assert!(general.contains(&format!("{key}\t{reading}\tfalse\tfalse\t\t\t{id}\n")));
+    }
+    assert_eq!(stats.general.entries_written, 7);
+}
+
+#[test]
 fn curry_udon_does_not_contribute_a_reading_for_bare_udon() {
     let curry_udon = serde_json::json!({
         "target_code": 1373096,

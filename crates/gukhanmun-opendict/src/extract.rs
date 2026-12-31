@@ -23,7 +23,8 @@ use std::path::Path;
 
 use gukhanmun_core::{MatchMark, ReadingCandidate, ReadingCandidates, select_default_reading};
 use gukhanmun_dict_extract::{
-    OriginalLanguageInfo, foreign_hanja_piece, is_hanja, keys_from_originals, normalize_word,
+    OriginalLanguageInfo, foreign_hanja_piece, has_uncovered_trailing_word, is_hanja,
+    normalize_word, original_keys,
 };
 use serde::Deserialize;
 use zip::ZipArchive;
@@ -306,10 +307,31 @@ impl Extractor {
             return;
         };
         let originals = wordinfo.original_language_info.as_deref().unwrap_or(&[]);
-        let Some(mut keys) = keys_from_originals(originals) else {
+        let Some(keys) = original_keys(originals) else {
             self.increment_skipped(category);
             return;
         };
+        let mut keys: Vec<_> = keys
+            .into_iter()
+            .filter_map(|candidate| {
+                if let [source] = candidate.originals
+                    && source.language_type.as_deref() == Some("일본어")
+                    && source
+                        .original_language
+                        .as_deref()
+                        .is_some_and(has_uncovered_trailing_word)
+                {
+                    tracing::debug!(
+                        sense_id = ?item.target_code,
+                        key = candidate.key,
+                        "skipping a key with an uncovered source word"
+                    );
+                    None
+                } else {
+                    Some(candidate.key)
+                }
+            })
+            .collect();
         if has_foreign_hanja_spelling(originals) {
             // Single hanja borrowed for foreign readings, such as Japanese
             // 引き -> 引, are weaker than the engine's bundled Sino-Korean
