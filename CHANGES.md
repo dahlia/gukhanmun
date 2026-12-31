@@ -23,7 +23,8 @@ To be released.
 
  -  Fixed compounds being split in the wrong place when two segmentations
     scored the same.  `靑年代表` now converts to `청년대표` and `老年會` to
-    `노년회`, instead of `청연대표` and `노연회`.  [[#93]]
+    `노년회`, instead of `청연대표` and `노연회`.
+    [[#93], [#104] by Lee ByeongJun\]
  -  Fixed the general *Open Korean Dictionary* reading of `饂飩` to `우동`.
     Mixed text such as `카레饂飩` now converts to `카레우동`. [[#94], [#97]]
  -  Updated the bundled *Open Korean Dictionary* (우리말샘) snapshot to
@@ -34,12 +35,14 @@ To be released.
 [#93]: https://github.com/dahlia/gukhanmun/issues/93
 [#94]: https://github.com/dahlia/gukhanmun/issues/94
 [#97]: https://github.com/dahlia/gukhanmun/pull/97
+[#104]: https://github.com/dahlia/gukhanmun/pull/104
 
 ### gukhanmun-cli
 
  -  Fixed compounds being split in the wrong place when two segmentations
     scored the same.  `靑年代表` now converts to `청년대표` and `老年會` to
-    `노년회`, instead of `청연대표` and `노연회`.  [[#93]]
+    `노년회`, instead of `청연대표` and `노연회`.
+    [[#93], [#104] by Lee ByeongJun\]
  -  Fixed the general *Open Korean Dictionary* reading of `饂飩` to `우동`.
     Mixed text such as `카레饂飩` now converts to `카레우동`. [[#94], [#97]]
  -  Updated the bundled *Open Korean Dictionary* (우리말샘) snapshot to
@@ -55,13 +58,14 @@ To be released.
     default reading now counts as uncovered.  `靑年代表` now converts to
     `청년대표` and `老年會` to `노년회`, instead of `청연대표` and `노연회`.
     Other input with equally scored splits may also convert differently.
-    [[#93]]
+    [[#93], [#104] by Lee ByeongJun\]
 
 ### gukhanmun-napi
 
  -  Fixed compounds being split in the wrong place when two segmentations
     scored the same.  `靑年代表` now converts to `청년대표` and `老年會` to
-    `노년회`, instead of `청연대표` and `노연회`.  [[#93]]
+    `노년회`, instead of `청연대표` and `노연회`.
+    [[#93], [#104] by Lee ByeongJun\]
 
 ### gukhanmun-opendict
 
@@ -79,13 +83,15 @@ To be released.
 
  -  Fixed compounds being split in the wrong place when two segmentations
     scored the same.  `靑年代表` now converts to `청년대표` and `老年會` to
-    `노년회`, instead of `청연대표` and `노연회`.  [[#93]]
+    `노년회`, instead of `청연대표` and `노연회`.
+    [[#93], [#104] by Lee ByeongJun\]
 
 ### @gukhanmun/napi
 
  -  Fixed compounds being split in the wrong place when two segmentations
     scored the same.  `靑年代表` now converts to `청년대표` and `老年會` to
-    `노년회`, instead of `청연대표` and `노연회`.  [[#93]]
+    `노년회`, instead of `청연대표` and `노연회`.
+    [[#93], [#104] by Lee ByeongJun\]
 
 ### @gukhanmun/opendict-cdb
 
@@ -115,7 +121,8 @@ To be released.
 
  -  Fixed compounds being split in the wrong place when two segmentations
     scored the same.  `靑年代表` now converts to `청년대표` and `老年會` to
-    `노년회`, instead of `청연대표` and `노연회`.  [[#93]]
+    `노년회`, instead of `청연대표` and `노연회`.
+    [[#93], [#104] by Lee ByeongJun\]
 
 <!-- sacho:unreleased:end -->
 
