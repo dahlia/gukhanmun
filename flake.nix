@@ -11,7 +11,7 @@
   };
 
   outputs =
-    inputs@{ flake-parts, ... }:
+    inputs@{ flake-parts, self, ... }:
     flake-parts.lib.mkFlake { inherit inputs; } {
       imports = [
         inputs.flake-parts.flakeModules.easyOverlay
@@ -31,6 +31,14 @@
         let
           inherit (pkgs) lib;
           workspace = (lib.importTOML ./Cargo.toml).workspace.package;
+          # changes.d/next exists until a release is cut.  CI's workflow run
+          # number cannot be reproduced here, so development builds are
+          # identified by the commit alone.
+          version =
+            if builtins.pathExists ./changes.d/next then
+              "${workspace.version}-nixdev-${self.shortRev or self.dirtyShortRev or "unknown"}"
+            else
+              workspace.version;
           # mise.toml is the single source of truth for the Rust toolchain.
           rust = (lib.importTOML ./mise.toml).tools.rust;
           rustToolchain = pkgs.rust-bin.stable.${rust.version}.${rust.profile}.override {
@@ -48,7 +56,7 @@
           };
           packages.gukhanmun = pkgs.rustPlatform.buildRustPackage {
             pname = "gukhanmun";
-            inherit (workspace) version;
+            inherit version;
             __structuredAttrs = true;
             src = lib.fileset.toSource {
               root = ./.;
@@ -61,6 +69,13 @@
               ];
             };
             cargoLock.lockFile = ./Cargo.lock;
+            # Stamp after cargoSetupHook has compared Cargo.lock with the
+            # vendored copy.  The offline build then updates workspace entries.
+            preBuild = lib.optionalString (version != workspace.version) ''
+              sed -i -E \
+                '/^version = |path = "crates\//s/version = "${lib.escapeRegex workspace.version}"/version = "${version}"/' \
+                Cargo.toml
+            '';
             cargoBuildFlags = [
               "-p"
               "gukhanmun-cli"
