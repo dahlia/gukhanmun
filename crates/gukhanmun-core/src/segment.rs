@@ -350,19 +350,7 @@ where
                     continue;
                 }
                 let char_len = end_char - start_char;
-                // let score = start_score.with_dictionary(char_len);
                 let source = &span[byte_start..byte_end];
-                // propose(
-                //     &mut best[end_char],
-                //     score,
-                //     start_char,
-                //     segment_for_dictionary_match(
-                //         source,
-                //         byte_offset + byte_start,
-                //         byte_offset + byte_end,
-                //         resolved,
-                //     ),
-                // );
                 let segment = segment_for_dictionary_match(
                     source,
                     byte_offset + byte_start,
@@ -725,11 +713,11 @@ fn char_boundaries(s: &str) -> Vec<usize> {
 }
 
 fn propose(slot: &mut Option<BestPath>, score: Score, previous: usize, segment: Segment) {
-    if slot
-        .as_ref()
-        .is_some_and(|current| !score.beats(current.score))
-    {
-        return;
+    if let Some(current) = slot.as_ref() {
+        let wins_leftmost_longest_tie = score == current.score && previous > current.previous;
+        if !score.beats(current.score) && !wins_leftmost_longest_tie {
+            return;
+        }
     }
 
     *slot = Some(BestPath {
