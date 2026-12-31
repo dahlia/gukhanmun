@@ -85,7 +85,8 @@ To be released.
 
  -  Added `original_keys` and `OriginalKey` to associate lookup keys with
     their source spelling alternatives. `has_uncovered_trailing_word`
-    detects a separate romanized word after a hanja bracket. [[#98], [#103]]
+    detects one or more separate romanized words after a hanja bracket.
+    [[#98], [#103]]
 
 ### gukhanmun-napi
 

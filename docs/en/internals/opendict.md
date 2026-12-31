@@ -73,8 +73,10 @@ Korean segments may appear around hanja segments, bracketed foreign hanja
 spellings such as `Beijing[北京]` are kept, and foreign-origin segments without
 hanja are skipped.  Single-hanja foreign readings are skipped so they cannot
 shadow Sino-Korean fallback readings recovered from Unihan.
-When a Japanese spelling alternative consists of a single source field,
-a separate romanized word after a hanja bracket makes the key incomplete.
+For an alternative made up of a single Japanese source field, the extractor
+skips the key when a hanja bracket immediately follows one romanized word and
+the suffix consists entirely of romanized words separated from the bracket
+by whitespace.
 For example, `donkotsu[豚骨] râmen` does not contribute a reading for `豚骨`.
 *data/coverage.tsv* suppresses an individual source contribution before
 candidates are collected. The category, sense ID, normalized reading, ordered

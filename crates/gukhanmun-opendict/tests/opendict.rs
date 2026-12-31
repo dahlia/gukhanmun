@@ -115,6 +115,17 @@ fn skips_uncovered_words_in_single_japanese_alternatives() {
             &[("일본어", "donkotsu[豚骨] râmen")],
         ),
         item(1538188, "쇼유-라멘", &[("일본어", "shoyu[醤油] râmen")]),
+        item(
+            3,
+            "돈코츠-쇼유-라멘",
+            &[("일본어", "donkotsu[豚骨] shôyu râmen")],
+        ),
+        item(4, "카레-우동-라멘", &[("일본어", "karê udon[饂飩] râmen")]),
+        item(
+            5,
+            "쇼유-미소-라멘",
+            &[("일본어", "shoyu[醤油] miso ラーメン")],
+        ),
         item(782439, "돈골", &[("한자", "豚骨")]),
         item(922756, "시나노-레드", &[("안 밝힘", "Shinano[信濃] Red")]),
         item(1377127, "차완무시", &[("일본어", "chawanmu[茶碗蒸]shi")]),
@@ -152,7 +163,7 @@ fn skips_uncovered_words_in_single_japanese_alternatives() {
         },
     )
     .unwrap();
-    assert_eq!(stats.general.skipped_items, 3);
+    assert_eq!(stats.general.skipped_items, 4);
     let general = String::from_utf8(general).unwrap();
     for (key, reading, id) in [
         ("豚骨", "돈골", 782439),
@@ -162,10 +173,12 @@ fn skips_uncovered_words_in_single_japanese_alternatives() {
         ("豚類", "돈가스류", 1493164),
         ("豚骨類", "돈코츠라멘류", 2),
         ("醤油라멘", "쇼유라멘", 1),
+        ("饂飩", "카레우동라멘", 4),
+        ("醤油", "쇼유미소라멘", 5),
     ] {
         assert!(general.contains(&format!("{key}\t{reading}\tfalse\tfalse\t\t\t{id}\n")));
     }
-    assert_eq!(stats.general.entries_written, 7);
+    assert_eq!(stats.general.entries_written, 9);
 }
 
 fn east_market_dump(originals: serde_json::Value) -> String {

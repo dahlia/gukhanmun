@@ -109,7 +109,7 @@ pub fn original_keys(originals: &[OriginalLanguageInfo]) -> Option<Vec<OriginalK
 /// Detects a spelling shaped like `donkotsu[豚骨] râmen`.
 ///
 /// A hanja bracket must immediately follow one Latin-script word. Whitespace
-/// must separate the closing bracket from a second Latin-script word.
+/// must separate the closing bracket from one or more Latin-script words.
 pub fn has_uncovered_trailing_word(input: &str) -> bool {
     let Some(normalized) = normalize_original_language(input) else {
         return false;
@@ -122,11 +122,13 @@ pub fn has_uncovered_trailing_word(input: &str) -> bool {
     let Some((hanja, suffix)) = bracket.split_once(']') else {
         return false;
     };
+    let mut words = suffix.split_whitespace();
     latin_word(prefix)
         && !hanja.is_empty()
         && hanja.chars().all(is_hanja)
         && suffix.starts_with(char::is_whitespace)
-        && latin_word(suffix.trim_start())
+        && words.next().is_some_and(latin_word)
+        && words.all(latin_word)
 }
 
 fn latin_word(word: &str) -> bool {
