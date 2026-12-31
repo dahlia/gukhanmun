@@ -164,6 +164,11 @@ To be released.
     filenames. [[#61], [#75]]
  -  Added `--ignore-dictionary-required-hanja` to omit hanja glosses required
     only by dictionary entries in `hangul-only` output. [[#81], [#86]]
+ -  Added a Nix flake for building, running and installing the CLI with
+    `nix run github:dahlia/gukhanmun` or
+    `nix profile add github:dahlia/gukhanmun` on Linux x86\_64/aarch64 and
+    Apple silicon macOS. The package includes `gukhanmun-mkdict`, the bundled
+    dictionaries and Bash, zsh and fish completions. [[#69], [#100]]
  -  Added source-attested phrase resolution for bundled and custom
     dictionaries. `無條件降服` now uses the bundled *Standard Korean
     Dictionary*'s attested `무조건항복` reading. When evidence conflicts or
@@ -215,11 +220,13 @@ To be released.
     [[#42], [#44]]
 
 [#61]: https://github.com/dahlia/gukhanmun/issues/61
+[#69]: https://github.com/dahlia/gukhanmun/issues/69
 [#71]: https://github.com/dahlia/gukhanmun/issues/71
 [#72]: https://github.com/dahlia/gukhanmun/issues/72
 [#75]: https://github.com/dahlia/gukhanmun/pull/75
 [#76]: https://github.com/dahlia/gukhanmun/pull/76
 [#77]: https://github.com/dahlia/gukhanmun/pull/77
+[#100]: https://github.com/dahlia/gukhanmun/pull/100
 
 ### gukhanmun-core (Rust)
 
@@ -362,6 +369,9 @@ To be released.
     not add phrase keys to word candidates. Builds use format version 4 when
     either kind of evidence is supplied, version 3 for aliases alone, and
     version 1 or 2 otherwise. [[#38], [#39], [#41], [#42], [#44], [#45]]
+ -  Added `gukhanmun-mkdict` to the package built by the new Nix flake. Install
+    it together with `gukhanmun` using
+    `nix profile add github:dahlia/gukhanmun`. [[#69], [#100]]
  -  Added `gukhanmun-mkdict` to the standalone PyPI wheels. Install it together
     with `gukhanmun` using `pipx install gukhanmun-cli` or
     `uv tool install gukhanmun-cli`, without compiling Rust. [[#72], [#76]]
