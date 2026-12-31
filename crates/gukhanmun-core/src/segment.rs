@@ -355,7 +355,7 @@ where
                     source,
                     byte_offset + byte_start,
                     byte_offset + byte_end,
-                    resolved
+                    resolved,
                 );
                 let score = match segment {
                     Segment::TrivialDictionary { .. } => start_score.with_trivial_dictionary(),

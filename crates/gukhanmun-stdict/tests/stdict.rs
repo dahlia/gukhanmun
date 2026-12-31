@@ -18,7 +18,10 @@ use std::fs;
 use std::io::Write;
 
 use assert_cmd::Command;
-use gukhanmun_core::{EngineOptions, HanjaDictionary, RenderMode, SegmentationStrategy, convert_plain_text, convert_plain_text_with_options};
+use gukhanmun_core::{
+    EngineOptions, HanjaDictionary, RenderMode, SegmentationStrategy, convert_plain_text,
+    convert_plain_text_with_options,
+};
 use gukhanmun_stdict::extract::{ExtractStats, extract_json_reader_to_tsv};
 use proptest::prelude::*;
 use tempfile::tempdir;
