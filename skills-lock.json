@@ -1,36 +1,41 @@
 {
-  "version": 2,
   "skills": {
     "korean-mixed-script": {
-      "source": "dahlia/dotfiles",
+      "commit": "39d603832642282a4370fd49ef22ff3b01190ffd",
+      "computedHash": "eaf47ba4da45779295f7f3f1754dec296a9ae29b9165ed7ed15a5f35c18e9857",
       "ref": "main",
-      "sourceType": "github",
       "skillPath": "HOME/.agents/skills/korean-mixed-script/SKILL.md",
-      "computedHash": "eaf47ba4da45779295f7f3f1754dec296a9ae29b9165ed7ed15a5f35c18e9857"
+      "source": "dahlia/dotfiles",
+      "sourceType": "github"
     },
     "rspress-best-practices": {
-      "source": "rstackjs/agent-skills",
-      "sourceType": "github",
+      "commit": "02d4f78ac7c4e435e2d1ada2978002f8fed6ceaa",
+      "computedHash": "36fd5ee1a92d29bbaa3a3388ece5a3357afcfd4cf7844c4a806cab057876dde0",
       "skillPath": "skills/rspress-best-practices/SKILL.md",
-      "computedHash": "19c2d50fcc37b9062b19ebedfda0b8b06d8c1b55c471dcf87b773216a5b5bba1"
+      "source": "rstackjs/agent-skills",
+      "sourceType": "github"
     },
     "rspress-custom-theme": {
-      "source": "rstackjs/agent-skills",
-      "sourceType": "github",
+      "commit": "02d4f78ac7c4e435e2d1ada2978002f8fed6ceaa",
+      "computedHash": "a7a055e3accb765ac5be7531a7404324180d9c9aedcb815f0318b2fe6dddc95b",
       "skillPath": "skills/rspress-custom-theme/SKILL.md",
-      "computedHash": "1e1d3e60d884540278ad4353b3771796a4a2426d1a2731590f46a0d9213695d4"
+      "source": "rstackjs/agent-skills",
+      "sourceType": "github"
     },
     "rspress-description-generator": {
-      "source": "rstackjs/agent-skills",
-      "sourceType": "github",
+      "commit": "02d4f78ac7c4e435e2d1ada2978002f8fed6ceaa",
+      "computedHash": "a4699a64768bc41aeb8a84bcb284ae3fbe39a6c4de90bf7b15131bf36f544dd8",
       "skillPath": "skills/rspress-description-generator/SKILL.md",
-      "computedHash": "3b7a18ccaaa6cfa4bcdae0eff47b1d8baff8e9a5d2c7872a40e443b3a940200b"
+      "source": "rstackjs/agent-skills",
+      "sourceType": "github"
     },
     "sacho": {
-      "source": "dahlia/sacho",
-      "sourceType": "github",
+      "commit": "b66f2fae19fb71dfd92415fa97db2b3478d78dfc",
+      "computedHash": "ee3ef921145dc6dcbf93ca791d79d88ef6163507415261222f30953f02c0df7e",
       "skillPath": "skills/sacho/SKILL.md",
-      "computedHash": "cbbb883bc2e2735db8af7de7430b7d8bb56e5e957a9cef27b421b1b5756c6a69"
+      "source": "dahlia/sacho",
+      "sourceType": "github"
     }
-  }
+  },
+  "version": 2
 }

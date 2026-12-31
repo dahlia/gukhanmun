@@ -1,9 +1,9 @@
 ---
 name: rspress-custom-theme
-description: Customize Rspress themes using CSS variables, Layout slots, component wrapping, or component ejection. Use when a user wants to change the look and feel of an Rspress site, override theme components, add custom navigation/sidebar/footer content, inject global providers, or modify the default Rspress theme in any way. Also use when a user mentions theme/index.tsx, Layout slots, BEM class overrides, or rspress eject.
+description: Customize Rspress v2 themes with CSS variables, class overrides, Layout slots, icons, or component ejection.
 ---
 
-# Rspress Custom Theme
+# Rspress custom theme
 
 Guide for customizing Rspress (v2) themes. Rspress offers four levels of customization, from lightest to heaviest. Always prefer the lightest approach that meets the requirement — lighter approaches are more maintainable and survive Rspress upgrades.
 
@@ -15,7 +15,7 @@ Guide for customizing Rspress (v2) themes. Rspress offers four levels of customi
 4. **Implement** following the patterns in this skill and reference files
 5. **Verify** the user's Rspress version is v2 (imports use `@rspress/core/*` not `rspress/*`)
 
-## Decision Flow
+## Decision flow
 
 | User wants to...                                                 | Level | Approach                    |
 | ---------------------------------------------------------------- | ----- | --------------------------- |
@@ -31,7 +31,7 @@ Guide for customizing Rspress (v2) themes. Rspress offers four levels of customi
 
 ---
 
-## theme/index.tsx — The Entry Point
+## theme/index.tsx — The entry point
 
 Levels 1A, 3, and 4 all require a `theme/index.tsx` file in the project root (sibling to `docs/`). This is the single entry point for all theme customizations:
 
@@ -53,11 +53,13 @@ import './index.css'; // optional
 export * from '@rspress/core/theme-original';
 ```
 
-**Critical import rule**: Inside `theme/` files, always import from `@rspress/core/theme-original`. The path `@rspress/core/theme` resolves to your own `theme/index.tsx`, which causes circular imports. (In `docs/` MDX files, `@rspress/core/theme` is fine — it correctly points to your custom theme.)
+**Critical import rule**: Inside `theme/` files, import built-in theme components and runtime values from `@rspress/core/theme-original`. Rspress resolves `@rspress/core/theme` to your own `theme/index.tsx`, so importing those values there can create circular imports. In `docs/` MDX files, `@rspress/core/theme` correctly points to your custom theme.
+
+For types, use the public entry point that exports the type in your installed Rspress version. `import type` is erased during compilation and does not create a runtime circular import. Built-in component props such as `RootProps` are exported by `@rspress/core/theme-original`; configuration types such as `UserConfig` are exported by `@rspress/core`. If a component's props type is not exported, infer it with `ComponentProps<typeof OriginalComponent>` from React.
 
 ---
 
-## Level 1: CSS Variables
+## Level 1: CSS variables
 
 Override CSS custom properties for brand colors, backgrounds, text, code blocks, and more.
 
@@ -88,7 +90,7 @@ export default defineConfig({
 
 ---
 
-## Level 2: BEM Class Overrides
+## Level 2: BEM class overrides
 
 All built-in components follow BEM naming: `.rp-[component]__[element]--[modifier]`.
 
@@ -98,7 +100,7 @@ Use these in your CSS file for targeted style changes when CSS variables aren't 
 
 ---
 
-## Level 3: Wrap (Layout Slots)
+## Level 3: wrap (Layout Slots)
 
 Inject content at specific positions in the layout without replacing built-in components. Override `Layout` in `theme/index.tsx`:
 
@@ -120,7 +122,7 @@ Use runtime hooks inside slot components — import from `@rspress/core/runtime`
 
 ---
 
-## Level 4: Eject
+## Level 4: eject
 
 Copy a built-in component's source for full replacement. Only use when wrap/slots cannot achieve the customization.
 
@@ -140,7 +142,7 @@ export { DocFooter } from './components/DocFooter';
 
 ---
 
-## Custom Icons
+## Custom icons
 
 Rspress has 27 built-in icons used across the UI. You can replace any of them by re-exporting your own icon component with the same name — no ejection needed. This uses the same `theme/index.tsx` mechanism: your named export takes precedence over the wildcard re-export.
 
@@ -189,7 +191,7 @@ import { SvgWrapper, IconGithub } from '@rspress/core/theme';
 
 ---
 
-## Global UI Components
+## Global UI components
 
 For components that should render on every page without theme overrides:
 
@@ -208,7 +210,7 @@ export default defineConfig({
 
 ---
 
-## Page Types
+## Page types
 
 Control layout per page via frontmatter `pageType`:
 
@@ -225,9 +227,9 @@ Fine-grained: set `navbar: false`, `sidebar: false`, `outline: false`, `footer: 
 
 ---
 
-## Common Pitfalls
+## Common pitfalls
 
-- **Circular import**: Using `@rspress/core/theme` instead of `@rspress/core/theme-original` in `theme/` files — causes infinite loop.
+- **Circular import**: Importing built-in theme runtime values from `@rspress/core/theme` inside `theme/` can create circular imports through your custom theme entry. Use `@rspress/core/theme-original` for those values; type-only imports are erased.
 - **Eject over-use**: Ejecting when a Layout slot or CSS variable would suffice — creates upgrade burden.
 - **Missing re-export**: Forgetting `export * from '@rspress/core/theme-original'` in `theme/index.tsx` — breaks all un-overridden components.
 - **v1 imports**: Using `rspress/theme` or `@rspress/theme-default` — these are v1 paths. v2 uses `@rspress/core/theme-original`.
