@@ -91,6 +91,7 @@ Rust의 `Iterator`, Python의 `convert_iter()`와 `Iterable`은 바꾸지 않습
 | pre-release         | 프리릴리스     | 프리릴리스     | 安定 버전 前의 試驗用 配布版. Python 開發 버전도 이 選擇에 包含됩니다.                                                           |
 | development release | 開發 버전      | 개발 버전      | `.devN`으로 識別하는 Python 開發 配布版.                                                                                         |
 | wheel               | 휠             | 휠             | Python의 빌드된 配布 形式. 파일 擴張子 `.whl`은 維持합니다.                                                                      |
+| flake               | 플레이크       | 플레이크       | Nix에서 入力과 出力을 宣言하는 패키지 配布 單位. 파일 이름 `flake.nix`는 維持합니다.                                             |
 | lockstep            | 同一步調       | 동일 보조      | 여러 패키지의 버전을 함께 올리는 方式.                                                                                           |
 | Semantic Versioning | 有意的 버전    | 유의적 버전    | 公開 API의 相容性에 따라 버전을 올리는 規則. [公式 韓國語 飜譯]을 따릅니다.                                                      |
 | Roman alphabet      | 로마字         | 로마자         | 韓國語 本文에서 文字 體系를 가리키는 이름. Unicode 스크립트名 Latin은 必要한 곳에 倂記합니다.                                    |

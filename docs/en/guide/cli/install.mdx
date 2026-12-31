@@ -6,6 +6,7 @@ description: |-
 
 import { PackageManagerTabs, Tab, Tabs } from '@rspress/core/theme';
 
+
 Installation
 ============
 
@@ -224,6 +225,76 @@ completion search paths. Neither installation method changes shell startup
 files or system completion directories.
 
 
+With Nix
+--------
+
+The repository is a [Nix flake] that builds `gukhanmun` and
+`gukhanmun-mkdict` on Linux x86\_64/aarch64 and macOS on Apple silicon.
+The flake is available from Gukhanmun 0.4.0 on. The commands below need the
+`nix-command` and `flakes` experimental features enabled.
+
+Run the converter without installing it, or install both commands into your
+profile:
+
+~~~~ sh
+echo '大韓民國 憲法' | nix run github:dahlia/gukhanmun/0.4.0
+nix profile add github:dahlia/gukhanmun/0.4.0
+~~~~
+
+Older Nix versions name the second command `nix profile install`. To only build
+the package, use `nix build`, which leaves a *result* link in the current
+directory:
+
+~~~~ sh
+nix build github:dahlia/gukhanmun/0.4.0
+./result/bin/gukhanmun --help
+~~~~
+
+There is no binary cache for Gukhanmun, so Nix compiles it on your machine.
+Its build dependencies, including the Rust compiler, normally come from the
+public Nixpkgs cache.
+
+To use a development revision, replace the tag with `main` or, for a
+reproducible choice, a full commit hash:
+
+~~~~ sh
+nix profile add github:dahlia/gukhanmun/main
+~~~~
+
+An installation from `main` stays at its commit until you upgrade it, and one
+from a tag stays at that tag:
+
+~~~~ sh
+nix profile upgrade gukhanmun
+~~~~
+
+To return to a tag, replace the installation:
+
+~~~~ sh
+nix profile remove gukhanmun
+nix profile add github:dahlia/gukhanmun/0.4.0
+~~~~
+
+In your own flake, declare an input and use its
+`packages.<system>.default` output:
+
+~~~~ nix
+inputs.gukhanmun.url = "github:dahlia/gukhanmun/0.4.0";
+~~~~
+
+Your *flake.lock* records the exact commit. Run `nix flake update gukhanmun` to
+move an input that follows `main`. To return to a tag, change the URL back and
+run the same command.
+
+The package installs Bash, zsh and fish completions under *share/* in their
+usual locations. They load automatically if your shell searches the *share/*
+directory of your Nix profile. Otherwise, activate them as described in
+[Shell completions](#shell-completions). The license and data notices are in
+*share/doc/gukhanmun/*.
+
+[Nix flake]: https://nix.dev/concepts/flakes
+
+
 Prebuilt binaries
 -----------------
 
@@ -294,7 +365,7 @@ directory and explicitly source or import it. See
 The `gukhanmun-mkdict` companion
 --------------------------------
 
-The npm, pipx, uv and mise installs, the crates.io install and the prebuilt
+The npm, pipx, uv, Nix and mise installs, the crates.io install and the prebuilt
 archives include `gukhanmun-mkdict`, the tool for compiling
 [custom dictionaries](./dictionary.md). Installing `gukhanmun-cli` with pipx or
 uv exposes both commands; uninstalling the package removes both.
