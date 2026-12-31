@@ -1247,9 +1247,12 @@ fn streaming_engine_flushes_unknown_dictionary_at_whitespace_boundaries() {
 fn streaming_engine_waits_for_overlapping_tail_matches() {
     let mut dict = MapDictionary::new();
     dict.insert("乙丙丁", "왼쪽");
-    dict.insert("丙丁戊", "오른쪽");
+    // The tail match must have a strictly higher score.
+    // Otherwise, an engine that flushes 乙丙丁 early
+    // could still produce the expected output.
+    dict.insert("丙丁戊己", "오른쪽");
 
-    let input = "甲乙丙丁戊";
+    let input = "甲乙丙丁戊己";
     let one_shot = convert_plain_text(input, &dict, RenderMode::HangulOnly);
     let mut engine = Engine::<PlainScopeData, _>::new(&dict);
     let mut output = Vec::new();
