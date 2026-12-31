@@ -34,18 +34,19 @@ cargo install gukhanmun-mkdict
 Input format
 ------------
 
-Each line of the input TSV has two or three columns:
+The input TSV must have a header row with `hanja` and `hangul` columns:
 
-~~~~ text
-漢字\t한자
-北京\t베이징
-學校\t학교\trequire_hanja
+~~~~ tsv
+hanja	hangul	require_hanja	require_hangul
+漢字	한자	false	false
+北京	베이징	false	false
+學校	학교	true	false
 ~~~~
 
-The optional third column is a comma-separated list of marks:
-`require_hanja` (the word is a homophone that needs disambiguation) and
-`require_hangul` (the entry requires a hangul gloss in the original-script
-rendering mode).
+The `require_hanja` and `require_hangul` columns are optional and default to
+`false`. Set `require_hanja` to `true` to keep the source hanja visible, or
+`require_hangul` to `true` to include a hangul gloss in the original-script
+rendering mode.
 
 CSV and JSON Lines input are also accepted; the tool infers the input format
 from the file extension. `--format` selects the output format, `fst` or `cdb`.
