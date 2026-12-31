@@ -530,10 +530,12 @@ extends = "nu"
 depends = ["rust-init"]
 run = """
 let output = ($env.GUKHANMUN_DICTS_OUTPUT_DIR? | default "crates/gukhanmun-opendict/data")
-let is_zip = ($env.usage_input | path parse | get extension | str downcase) == "zip"
+let input = $env.usage_input
+let extension = ($input | path parse | get extension | str downcase)
+let is_zip = $extension == "zip" and ($input | path expand | path type) == "file"
 let requested = ($env.GUKHANMUN_OPENDICT_AUDIT_COVERAGE? | default "0") == "1"
 let audit = if $is_zip or $requested { ["--audit-coverage"] } else { [] }
-cargo run --locked -p gukhanmun-opendict --bin gukhanmun-opendict-extract -- $env.usage_input ...$audit --general-output $"($output)/general.tsv" --north-korean-output $"($output)/north-korean.tsv" --dialect-output $"($output)/dialect.tsv" --archaic-output $"($output)/archaic.tsv"
+cargo run --locked -p gukhanmun-opendict --bin gukhanmun-opendict-extract -- $input ...$audit --general-output $"($output)/general.tsv" --north-korean-output $"($output)/north-korean.tsv" --dialect-output $"($output)/dialect.tsv" --archaic-output $"($output)/archaic.tsv"
 """
 
 [tasks.opendict-extract-check]

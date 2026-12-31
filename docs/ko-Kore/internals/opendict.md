@@ -72,13 +72,15 @@ mise run opendict-extract-check -- /path/to/opendict.zip
 行을 追加합니다. 規則이 改善되면 行 없이도 같은 寄與가 除外되는지 確認하고
 重複된 行을 지웁니다.
 
-公式 덤프를 更新할 때는 補正表도 検證합니다.
-`GUKHANMUN_OPENDICT_AUDIT_COVERAGE=1 mise run opendict-extract -- <archive>`로
-再生成할 때 檢證하거나, `mise run opendict-extract-check -- <archive>`로
-檢證과 TSV 比較를 함께 합니다. 分類가 바뀌는 等 뜻풀이가 있는데 一致하는
-寄與가 없으면 出力을 쓰기 前에 失敗합니다. 뜻풀이가 없거나 이미 規則에서 除外한
-경우는 檢討할 수 있게 報告합니다. 部分 入力에는 `--audit-coverage` 없이
-一致하는 補正만 適用할 수 있습니다.
+公式 덤프를 更新할 때는 補正表도 檢證합니다. `opendict-extract`는
+ZIP 파일을 自動으로 檢證합니다. 샤드가 모두 있는지 確認한 디렉터리로
+再生成할 때는
+`GUKHANMUN_OPENDICT_AUDIT_COVERAGE=1 mise run opendict-extract -- <directory>`를
+씁니다. `mise run opendict-extract-check -- <input>`은 補正表를 檢證하고
+出力을 貯藏所의 TSV와 比較합니다. 分類가 바뀌는 等 뜻풀이가 있는데
+一致하는 寄與가 없으면 出力을 쓰기 前에 失敗합니다. 뜻풀이가 없거나 이미
+規則에서 除外한 境遇는 檢討할 수 있게 報告합니다. 部分 入力은
+抽出 CLI를 `--audit-coverage` 없이 實行하면 一致하는 補正만 適用합니다.
 
 各 分類에서 서로 다른 讀音을 모두 保存합니다. 같은 (讀音, 接尾 讀音)은
 하나의 候補로 합치고, 寄與한 모든 `target_code` 뜻풀이 識別子를
