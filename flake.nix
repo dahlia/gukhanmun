@@ -56,6 +56,8 @@
                 ./Cargo.toml
                 ./Cargo.lock
                 ./crates
+                ./LICENSE
+                ./NOTICE.md
               ];
             };
             cargoLock.lockFile = ./Cargo.lock;
@@ -73,7 +75,14 @@
             buildInputs = [ pkgs.oniguruma ];
             # `mise run test` covers the tests, some of which read files outside crates/.
             doCheck = false;
-            postInstall = lib.optionalString (pkgs.stdenv.buildPlatform.canExecute pkgs.stdenv.hostPlatform) ''
+            postInstall = ''
+              install -Dm644 -t $out/share/doc/gukhanmun LICENSE NOTICE.md
+              for dictionary in loanwords opendict; do
+                install -Dm644 crates/gukhanmun-$dictionary/ATTRIBUTION.md \
+                  $out/share/doc/gukhanmun/ATTRIBUTION.$dictionary.md
+              done
+            ''
+            + lib.optionalString (pkgs.stdenv.buildPlatform.canExecute pkgs.stdenv.hostPlatform) ''
               installShellCompletion --cmd gukhanmun \
                 --bash <($out/bin/gukhanmun --generate-completion bash) \
                 --zsh <($out/bin/gukhanmun --generate-completion zsh) \
