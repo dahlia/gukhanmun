@@ -333,6 +333,15 @@ export function registerSuite(name: string, binding: Binding): void {
         assert.equal(g.convert("饂飩"), "우동");
         assert.equal(g.convert("카레饂飩"), "카레우동");
       });
+      test(`${backend}: ramen names do not replace ingredient readings`, async () => {
+        const g = await load({ dictionaries: [await generalLoader()], homophoneWindow: "off" });
+        assert.equal(g.convert("豚骨"), "돈골");
+        assert.notEqual(g.convert("醤油"), "쇼유라멘");
+      });
+      test(`${backend}: reads 東市 as the Silla market`, async () => {
+        const g = await load({ dictionaries: [await generalLoader()], homophoneWindow: "off" });
+        assert.equal(g.convert("東市"), "동시");
+      });
       test(`${backend}: category priority replaces the whole candidate set`, async () => {
         const general = await generalLoader();
         const north = await northLoader();

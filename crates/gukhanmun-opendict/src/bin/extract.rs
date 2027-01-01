@@ -19,7 +19,9 @@ use std::io;
 use std::path::PathBuf;
 
 use clap::Parser;
-use gukhanmun_opendict::extract::{CategoryWriters, extract_path_to_files};
+use gukhanmun_opendict::extract::{
+    CategoryWriters, extract_complete_path_to_files, extract_path_to_files,
+};
 use tracing_subscriber::EnvFilter;
 
 #[derive(Debug, Parser)]
@@ -46,6 +48,10 @@ struct Cli {
     /// Compare all four outputs without creating or overwriting any files.
     #[arg(long)]
     check: bool,
+
+    /// Audit source coverage decisions against a verified complete ZIP or shard directory.
+    #[arg(long)]
+    audit_coverage: bool,
 }
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
@@ -61,15 +67,17 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     let mut north_korean = Vec::new();
     let mut dialect = Vec::new();
     let mut archaic = Vec::new();
-    let stats = extract_path_to_files(
-        &cli.input,
-        CategoryWriters {
-            general: &mut general,
-            north_korean: &mut north_korean,
-            dialect: &mut dialect,
-            archaic: &mut archaic,
-        },
-    )?;
+    let writers = CategoryWriters {
+        general: &mut general,
+        north_korean: &mut north_korean,
+        dialect: &mut dialect,
+        archaic: &mut archaic,
+    };
+    let stats = if cli.audit_coverage {
+        extract_complete_path_to_files(&cli.input, writers)?
+    } else {
+        extract_path_to_files(&cli.input, writers)?
+    };
     let outputs = [
         (&cli.general_output, general),
         (&cli.north_korean_output, north_korean),

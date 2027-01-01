@@ -20,7 +20,8 @@ use std::io::Write;
 use assert_cmd::Command;
 use gukhanmun_core::HanjaDictionary;
 use gukhanmun_opendict::extract::{
-    CategoryWriters, ExtractStats, extract_json_reader_to_files, extract_path_to_files,
+    CategoryWriters, ExtractStats, extract_complete_path_to_files, extract_json_reader_to_files,
+    extract_path_to_files,
 };
 use predicates::str::contains;
 use tempfile::tempdir;
@@ -85,6 +86,235 @@ fn extracts_category_tsvs_from_synthetic_json() {
         "hanja\thangul\trequire_hanja\trequire_hangul\tpreference\tsuffix_reading\tsource_ids\n\
          古語\t고어\tfalse\tfalse\t\t\t\n"
     );
+}
+
+#[test]
+fn skips_uncovered_words_in_single_japanese_alternatives() {
+    let item = |id: u64, word: &str, origins: &[(&str, &str)]| {
+        let originals: Vec<_> = origins
+            .iter()
+            .map(|(language, spelling)| {
+                serde_json::json!({"language_type": language, "original_language": spelling})
+            })
+            .collect();
+        serde_json::json!({
+            "target_code": id,
+            "wordinfo": {"word": word, "word_unit": "어휘", "original_language_info": originals},
+            "senseinfo": {"type": "일반어"}
+        })
+    };
+    let items = [
+        item(
+            1322496,
+            "돈코츠-라면",
+            &[("일본어", "←donkotsu[豚骨] râmen")],
+        ),
+        item(
+            1538187,
+            "돈코츠-라멘",
+            &[("일본어", "donkotsu[豚骨] râmen")],
+        ),
+        item(1538188, "쇼유-라멘", &[("일본어", "shoyu[醤油] râmen")]),
+        item(
+            3,
+            "돈코츠-쇼유-라멘",
+            &[("일본어", "donkotsu[豚骨] shôyu râmen")],
+        ),
+        item(4, "카레-우동-라멘", &[("일본어", "karê udon[饂飩] râmen")]),
+        item(
+            5,
+            "쇼유-미소-라멘",
+            &[("일본어", "shoyu[醤油] miso ラーメン")],
+        ),
+        item(782439, "돈골", &[("한자", "豚骨")]),
+        item(922756, "시나노-레드", &[("안 밝힘", "Shinano[信濃] Red")]),
+        item(1377127, "차완무시", &[("일본어", "chawanmu[茶碗蒸]shi")]),
+        item(383398, "마오-쩌둥", &[("안 밝힘", "Mao Zedong[毛澤東]")]),
+        item(
+            1493164,
+            "돈가스-류",
+            &[("일본어", "←ton[豚]kasu"), ("한자", "類")],
+        ),
+        item(
+            2,
+            "돈코츠-라멘-류",
+            &[("일본어", "donkotsu[豚骨] râmen"), ("한자", "類")],
+        ),
+        item(
+            1,
+            "쇼유-라멘",
+            &[
+                ("일본어", "shoyu[醤油] râmen"),
+                ("/(병기)", "/"),
+                ("한자", "醤油"),
+                ("고유어", "라멘"),
+            ],
+        ),
+    ];
+    let input = serde_json::json!({"channel": {"item": items}}).to_string();
+    let mut general = Vec::new();
+    let stats = extract_json_reader_to_files(
+        input.as_bytes(),
+        CategoryWriters {
+            general: &mut general,
+            north_korean: Vec::new(),
+            dialect: Vec::new(),
+            archaic: Vec::new(),
+        },
+    )
+    .unwrap();
+    assert_eq!(stats.general.skipped_items, 4);
+    let general = String::from_utf8(general).unwrap();
+    for (key, reading, id) in [
+        ("豚骨", "돈골", 782439),
+        ("信濃", "시나노레드", 922756),
+        ("茶碗蒸", "차완무시", 1377127),
+        ("毛澤東", "마오쩌둥", 383398),
+        ("豚類", "돈가스류", 1493164),
+        ("豚骨類", "돈코츠라멘류", 2),
+        ("醤油라멘", "쇼유라멘", 1),
+        ("饂飩", "카레우동라멘", 4),
+        ("醤油", "쇼유미소라멘", 5),
+    ] {
+        assert!(general.contains(&format!("{key}\t{reading}\tfalse\tfalse\t\t\t{id}\n")));
+    }
+    assert_eq!(stats.general.entries_written, 9);
+}
+
+fn east_market_dump(originals: serde_json::Value) -> String {
+    serde_json::json!({"channel": {"item": [
+        {
+            "target_code": 1417307,
+            "wordinfo": {
+                "word": "히가시카가와-시",
+                "word_unit": "어휘",
+                "original_language_info": originals
+            },
+            "senseinfo": {"type": "일반어"}
+        },
+        {
+            "target_code": 381914,
+            "wordinfo": {"word": "동시", "word_unit": "어휘", "original_language_info": [
+                {"language_type": "한자", "original_language": "東市"}
+            ]},
+            "senseinfo": {"type": "일반어"}
+        }
+    ]}})
+    .to_string()
+}
+
+#[test]
+fn coverage_decision_only_removes_the_matching_source_alternative() {
+    let foreign =
+        serde_json::json!({"language_type": "안 밝힘", "original_language": "Higashi[東]kagawa"});
+    let city = serde_json::json!({"language_type": "한자", "original_language": "市"});
+    let native = serde_json::json!({"language_type": "한자", "original_language": "東市"});
+    let separator = serde_json::json!({"language_type": "/(병기)", "original_language": "/"});
+    for (originals, competing_reading) in [
+        (serde_json::json!([foreign, city]), false),
+        // A separate source alternative independently projects to the same key.
+        (serde_json::json!([native, separator, foreign, city]), true),
+        // An unrelated original with this source ID must keep its reading.
+        (serde_json::json!([native]), true),
+    ] {
+        let mut general = Vec::new();
+        let input = east_market_dump(originals);
+        extract_json_reader_to_files(
+            input.as_bytes(),
+            CategoryWriters {
+                general: &mut general,
+                north_korean: Vec::new(),
+                dialect: Vec::new(),
+                archaic: Vec::new(),
+            },
+        )
+        .unwrap();
+        let general = String::from_utf8(general).unwrap();
+        let rows: Vec<_> = general.lines().skip(1).collect();
+        if competing_reading {
+            assert_eq!(
+                rows,
+                [
+                    "東市\t동시\tfalse\tfalse\t1\t\t381914",
+                    "東市\t히가시카가와시\tfalse\tfalse\t0\t\t1417307",
+                ]
+            );
+        } else {
+            assert_eq!(rows, ["東市\t동시\tfalse\tfalse\t\t\t381914"]);
+        }
+    }
+}
+
+#[test]
+fn complete_coverage_audit_checks_every_shard_before_writing() {
+    let temp = tempdir().unwrap();
+    let valid = temp.path().join("2.json");
+    fs::write(
+        temp.path().join("1.json"),
+        east_market_dump(serde_json::json!([
+            {"language_type": "한자", "original_language": "東市"}
+        ])),
+    )
+    .unwrap();
+    let mut general = Vec::new();
+    let writers = || CategoryWriters {
+        general: Vec::new(),
+        north_korean: Vec::new(),
+        dialect: Vec::new(),
+        archaic: Vec::new(),
+    };
+    let error = extract_complete_path_to_files(
+        temp.path(),
+        CategoryWriters {
+            general: &mut general,
+            north_korean: Vec::new(),
+            dialect: Vec::new(),
+            archaic: Vec::new(),
+        },
+    )
+    .unwrap_err();
+    assert!(error.to_string().contains("general/1417307"));
+    assert!(general.is_empty());
+
+    // All shards are considered before declaring an expected decision stale.
+    fs::write(
+        &valid,
+        east_market_dump(serde_json::json!([
+            {"language_type": "안 밝힘", "original_language": "Higashi[東]kagawa"},
+            {"language_type": "한자", "original_language": "市"}
+        ])),
+    )
+    .unwrap();
+    let stats = extract_complete_path_to_files(temp.path(), writers()).unwrap();
+    assert_eq!(stats.general.entries_written, 2);
+}
+
+#[test]
+fn complete_coverage_audit_rejects_a_recategorized_sense() {
+    let temp = tempdir().unwrap();
+    let mut dump: serde_json::Value = serde_json::from_str(&east_market_dump(serde_json::json!([
+        {"language_type": "안 밝힘", "original_language": "Higashi[東]kagawa"},
+        {"language_type": "한자", "original_language": "市"}
+    ])))
+    .unwrap();
+    dump["channel"]["item"][0]["senseinfo"]["type"] = serde_json::json!("방언");
+    fs::write(temp.path().join("shard.json"), dump.to_string()).unwrap();
+
+    let mut general = Vec::new();
+    let mut dialect = Vec::new();
+    let error = extract_complete_path_to_files(
+        temp.path(),
+        CategoryWriters {
+            general: &mut general,
+            north_korean: Vec::new(),
+            dialect: &mut dialect,
+            archaic: Vec::new(),
+        },
+    )
+    .unwrap_err();
+    assert!(error.to_string().contains("general/1417307"));
+    assert!(general.is_empty());
+    assert!(dialect.is_empty());
 }
 
 #[test]
@@ -603,6 +833,51 @@ fn cli_check_reports_all_drift_without_creating_or_overwriting_outputs() {
 }
 
 #[test]
+fn cli_check_audits_source_coverage_even_when_the_tsvs_match() {
+    let temp = tempdir().unwrap();
+    let shards = temp.path().join("shards");
+    fs::create_dir(&shards).unwrap();
+    let input = shards.join("shard.json");
+    let paths = ["general.tsv", "north.tsv", "dialect.tsv", "archaic.tsv"]
+        .map(|name| temp.path().join(name));
+    let command = || {
+        let mut command = Command::cargo_bin("gukhanmun-opendict-extract").unwrap();
+        command
+            .arg(&shards)
+            .arg("--general-output")
+            .arg(&paths[0])
+            .arg("--north-korean-output")
+            .arg(&paths[1])
+            .arg("--dialect-output")
+            .arg(&paths[2])
+            .arg("--archaic-output")
+            .arg(&paths[3]);
+        command
+    };
+
+    fs::write(
+        &input,
+        east_market_dump(serde_json::json!([
+            {"language_type": "안 밝힘", "original_language": "Higashi[東]kagawa"},
+            {"language_type": "한자", "original_language": "市"}
+        ])),
+    )
+    .unwrap();
+    command().arg("--audit-coverage").assert().success();
+    let expected = paths.each_ref().map(|path| fs::read(path).unwrap());
+
+    // The changed sense still has the ID, but contributes no candidate.
+    fs::write(&input, east_market_dump(serde_json::json!([]))).unwrap();
+    command().arg("--check").assert().success();
+    command()
+        .args(["--check", "--audit-coverage"])
+        .assert()
+        .failure()
+        .stderr(contains("expected source alternative for general/1417307"));
+    assert_eq!(paths.map(|path| fs::read(path).unwrap()), expected);
+}
+
+#[test]
 fn reordered_shards_and_items_produce_identical_outputs() {
     let temp = tempdir().unwrap();
     let first = temp.path().join("first");
@@ -675,10 +950,14 @@ fn all_category_candidates_roundtrip_through_fst_and_cdb() {
         let fst_entries = entries(fst);
         assert_eq!(fst_entries, entries(&cdb), "{category}");
         if category == "general" {
-            let [candidate] = fst_entries["饂飩"].as_slice() else {
-                panic!("the general dictionary should have exactly one candidate for 饂飩");
-            };
-            assert_eq!(candidate.reading, "우동");
+            for (key, reading) in [("饂飩", "우동"), ("東市", "동시"), ("豚骨", "돈골")]
+            {
+                let [candidate] = fst_entries[key].as_slice() else {
+                    panic!("the general dictionary should have exactly one candidate for {key}");
+                };
+                assert_eq!(candidate.reading, reading);
+            }
+            assert!(!fst_entries.contains_key("醤油"));
         }
     }
 }
@@ -840,7 +1119,7 @@ fn partial_pinned_keys_allow_known_readings_but_full_inputs_require_signatures()
                 extract_json_reader_to_files(input.as_bytes(), writers)
             }
             .unwrap();
-            assert_eq!(stats.general.skipped_default_pins, 348);
+            assert_eq!(stats.general.skipped_default_pins, 347);
             assert!(
                 String::from_utf8(general)
                     .unwrap()
@@ -873,7 +1152,7 @@ fn partial_pinned_keys_allow_known_readings_but_full_inputs_require_signatures()
         },
     )
     .unwrap();
-    assert_eq!(stats.general.skipped_default_pins, 347);
+    assert_eq!(stats.general.skipped_default_pins, 346);
     let output = String::from_utf8(general).unwrap();
     assert!(output.contains("七分\t시치부\tfalse\tfalse\t0\t\t1\n"));
     assert!(output.contains("七分\t칠분\tfalse\tfalse\t1\t\t2\n"));
@@ -899,7 +1178,7 @@ fn partial_pinned_positional_key_accepts_initial_without_its_suffix_record() {
         },
     )
     .unwrap();
-    assert_eq!(stats.general.skipped_default_pins, 348);
+    assert_eq!(stats.general.skipped_default_pins, 347);
     assert!(
         String::from_utf8(general)
             .unwrap()

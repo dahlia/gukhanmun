@@ -23,10 +23,15 @@ use std::path::Path;
 
 use gukhanmun_core::{MatchMark, ReadingCandidate, ReadingCandidates, select_default_reading};
 use gukhanmun_dict_extract::{
-    OriginalLanguageInfo, foreign_hanja_piece, is_hanja, keys_from_originals, normalize_word,
+    OriginalLanguageInfo, foreign_hanja_piece, has_uncovered_trailing_word, is_hanja,
+    normalize_word, original_keys,
 };
 use serde::Deserialize;
 use zip::ZipArchive;
+
+mod coverage;
+
+use coverage::CoverageTable;
 
 /// Error returned while extracting Open Korean Dictionary data.
 #[derive(Debug, thiserror::Error)]
@@ -39,6 +44,10 @@ pub enum Error {
     /// A curated default disagrees with the extracted candidates.
     #[error("invalid curated dictionary default: {0}")]
     DefaultDecision(String),
+
+    /// A coverage decision is invalid or no longer matches its source.
+    #[error("invalid source coverage decision: {0}")]
+    CoverageDecision(String),
 
     /// JSON input could not be decoded.
     #[error("failed to decode dictionary JSON: {0}")]
@@ -87,6 +96,17 @@ impl Category {
             Self::Dialect => "dialect",
             Self::Archaic => "archaic",
         }
+    }
+
+    fn from_id(id: &str) -> Option<Self> {
+        [
+            Self::General,
+            Self::NorthKorean,
+            Self::Dialect,
+            Self::Archaic,
+        ]
+        .into_iter()
+        .find(|category| category.id() == id)
     }
 
     fn from_label(label: &str) -> Option<Self> {
@@ -177,8 +197,47 @@ where
     D: Write,
     A: Write,
 {
+    extract_path(path, writers, false)
+}
+
+/// Extracts a complete official dump and audits its source coverage decisions.
+///
+/// Use only with a verified complete ZIP or directory of shards. A present
+/// sense whose expected contribution cannot be found fails before any output
+/// is written. Absent or redundant decisions are reported for maintenance.
+pub fn extract_complete_path_to_files<G, N, D, A>(
+    path: &Path,
+    writers: CategoryWriters<G, N, D, A>,
+) -> Result<CategoryStats>
+where
+    G: Write,
+    N: Write,
+    D: Write,
+    A: Write,
+{
+    if !path.is_dir() && !has_extension(path, "zip") {
+        return Err(Error::CoverageDecision(
+            "a complete audit requires a ZIP or a directory of shards".into(),
+        ));
+    }
+    extract_path(path, writers, true)
+}
+
+fn extract_path<G, N, D, A>(
+    path: &Path,
+    writers: CategoryWriters<G, N, D, A>,
+    audit_coverage: bool,
+) -> Result<CategoryStats>
+where
+    G: Write,
+    N: Write,
+    D: Write,
+    A: Write,
+{
     let mut extractor = Extractor {
         allow_partial_pins: path.is_file() && !has_extension(path, "zip"),
+        coverage: CoverageTable::parse(include_str!("../data/coverage.tsv"))?,
+        audit_coverage,
         ..Extractor::default()
     };
     extractor.read_path(path)?;
@@ -206,6 +265,7 @@ where
 {
     let mut extractor = Extractor {
         allow_partial_pins: true,
+        coverage: CoverageTable::parse(include_str!("../data/coverage.tsv"))?,
         ..Extractor::default()
     };
     extractor.read_json(reader)?;
@@ -215,6 +275,8 @@ where
 #[derive(Default)]
 struct Extractor {
     allow_partial_pins: bool,
+    audit_coverage: bool,
+    coverage: CoverageTable,
     stats: CategoryStats,
     entries: BTreeMap<Category, BTreeMap<String, BTreeMap<String, Entry>>>,
 }
@@ -277,6 +339,8 @@ impl Extractor {
     }
 
     fn ingest_item(&mut self, item: Item) {
+        // IDs are unique across the dump, including categories we don't emit.
+        self.coverage.observe(item.target_code);
         let category = item
             .senseinfo
             .as_ref()
@@ -306,24 +370,45 @@ impl Extractor {
             return;
         };
         let originals = wordinfo.original_language_info.as_deref().unwrap_or(&[]);
-        let Some(mut keys) = keys_from_originals(originals) else {
+        let Some(keys) = original_keys(originals) else {
             self.increment_skipped(category);
             return;
         };
-        if has_foreign_hanja_spelling(originals) {
-            // Single hanja borrowed for foreign readings, such as Japanese
-            // 引き -> 引, are weaker than the engine's bundled Sino-Korean
-            // readings for the same character. Keep multi-character foreign
-            // place names and similar entries, such as 北京 -> 베이징.
-            keys.retain(|key| key.chars().nth(1).is_some());
-        }
-        if category == Category::General
-            && item.target_code == Some(1373096)
-            && reading == "카레우동"
-        {
-            // In karê udon[饂飩], the hanja cover only udon (issue #94).
-            keys.retain(|key| key != "饂飩");
-        }
+        // A single hanja borrowed for a foreign reading should not shadow its
+        // Sino-Korean fallback. Keep using the full source array to decide.
+        let foreign = has_foreign_hanja_spelling(originals);
+        let keys: Vec<_> = keys
+            .into_iter()
+            .filter_map(|candidate| {
+                let short_foreign = foreign && candidate.key.chars().nth(1).is_none();
+                let uncovered = matches!(candidate.originals, [source]
+                    if source.language_type.as_deref() == Some("일본어")
+                        && source.original_language.as_deref().is_some_and(has_uncovered_trailing_word));
+                if uncovered {
+                    tracing::debug!(
+                        sense_id = ?item.target_code,
+                        key = candidate.key,
+                        "skipping a key with an uncovered source word"
+                    );
+                }
+                let excluded_by_rule = short_foreign || uncovered;
+                let suppressed = self.coverage.suppress(
+                    category,
+                    item.target_code,
+                    &reading,
+                    &candidate,
+                    excluded_by_rule,
+                );
+                if suppressed && !excluded_by_rule {
+                    tracing::debug!(
+                        sense_id = ?item.target_code,
+                        key = candidate.key,
+                        "skipping a key excluded by a coverage decision"
+                    );
+                }
+                (!excluded_by_rule && !suppressed).then_some(candidate.key)
+            })
+            .collect();
         if keys.is_empty() {
             self.increment_skipped(category);
             return;
@@ -381,6 +466,7 @@ impl Extractor {
         D: Write,
         A: Write,
     {
+        self.coverage.audit(self.audit_coverage)?;
         let pins = default_decisions(include_str!("../data/defaults.tsv"))?;
         let mut outputs = BTreeMap::new();
         for category in [
@@ -637,15 +723,8 @@ fn default_decisions(text: &str) -> Result<BTreeMap<(Category, String), DefaultD
                 "expected category, key, reading, suffix, candidate signature and reason".into(),
             ));
         }
-        let category = [
-            Category::General,
-            Category::NorthKorean,
-            Category::Dialect,
-            Category::Archaic,
-        ]
-        .into_iter()
-        .find(|c| c.id() == fields[0])
-        .ok_or_else(|| Error::DefaultDecision(format!("unknown category `{}`", fields[0])))?;
+        let category = Category::from_id(fields[0])
+            .ok_or_else(|| Error::DefaultDecision(format!("unknown category `{}`", fields[0])))?;
         let pin = DefaultDecision {
             reading: fields[2].into(),
             suffix_reading: (!fields[3].is_empty()).then(|| fields[3].into()),

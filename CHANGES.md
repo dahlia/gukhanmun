@@ -28,6 +28,10 @@ To be released.
  -  Made lattice readings and annotation spans from `Converter::convert_tokens`
     independent of chunk boundaries within a conversion span.  Long spans with
     hanja and no spaces can take longer to emit and use more memory.  [[#104]]
+ -  Fixed the general *Open Korean Dictionary* reading of `東市` to `동시`.
+    [[#98], [#103]]
+ -  Fixed the general *Open Korean Dictionary* reading of `豚骨` to `돈골` and
+    removed the partial `醤油` entry for `쇼유라멘`. [[#98], [#103]]
  -  Fixed the general *Open Korean Dictionary* reading of `饂飩` to `우동`.
     Mixed text such as `카레饂飩` now converts to `카레우동`. [[#94], [#97]]
  -  Updated the bundled *Open Korean Dictionary* (우리말샘) snapshot to
@@ -38,6 +42,8 @@ To be released.
 [#93]: https://github.com/dahlia/gukhanmun/issues/93
 [#94]: https://github.com/dahlia/gukhanmun/issues/94
 [#97]: https://github.com/dahlia/gukhanmun/pull/97
+[#98]: https://github.com/dahlia/gukhanmun/issues/98
+[#103]: https://github.com/dahlia/gukhanmun/pull/103
 [#104]: https://github.com/dahlia/gukhanmun/pull/104
 
 ### gukhanmun-cli
@@ -50,6 +56,10 @@ To be released.
     boundaries within a conversion span when streaming plain text.  Long
     spans with hanja and no spaces can take longer to emit and use more
     memory.  [[#104]]
+ -  Fixed the general *Open Korean Dictionary* reading of `東市` to `동시`.
+    [[#98], [#103]]
+ -  Fixed the general *Open Korean Dictionary* reading of `豚骨` to `돈골` and
+    removed the partial `醤油` entry for `쇼유라멘`. [[#98], [#103]]
  -  Fixed the general *Open Korean Dictionary* reading of `饂飩` to `우동`.
     Mixed text such as `카레饂飩` now converts to `카레우동`. [[#94], [#97]]
  -  Updated the bundled *Open Korean Dictionary* (우리말샘) snapshot to
@@ -71,6 +81,13 @@ To be released.
     containing hanja until its boundary or EOF, so long spans without spaces
     can take longer to emit and use more memory.  [[#104]]
 
+### gukhanmun-dict-extract
+
+ -  Added `original_keys` and `OriginalKey` to associate lookup keys with
+    their source spelling alternatives. `has_uncovered_trailing_word`
+    detects one or more separate romanized words after a hanja bracket.
+    [[#98], [#103]]
+
 ### gukhanmun-napi
 
  -  Fixed compounds being split in the wrong place when two segmentations
@@ -80,6 +97,13 @@ To be released.
 
 ### gukhanmun-opendict
 
+ -  Fixed the general *Open Korean Dictionary* reading of `東市` to `동시`.
+    [[#98], [#103]]
+ -  Changed the extractor to check the original spelling before excluding the
+    partial `饂飩` key for `카레우동`. Complete dump audits can detect when a
+    coverage decision no longer matches the source. [[#94], [#98], [#103]]
+ -  Fixed the general *Open Korean Dictionary* reading of `豚骨` to `돈골` and
+    removed the partial `醤油` entry for `쇼유라멘`. [[#98], [#103]]
  -  Fixed the general *Open Korean Dictionary* reading of `饂飩` to `우동`.
     Mixed text such as `카레饂飩` now converts to `카레우동`. [[#94], [#97]]
  -  Updated the bundled *Open Korean Dictionary* (우리말샘) snapshot to
@@ -106,6 +130,10 @@ To be released.
 
 ### @gukhanmun/opendict-cdb
 
+ -  Fixed the general *Open Korean Dictionary* reading of `東市` to `동시`.
+    [[#98], [#103]]
+ -  Fixed the general *Open Korean Dictionary* reading of `豚骨` to `돈골` and
+    removed the partial `醤油` entry for `쇼유라멘`. [[#98], [#103]]
  -  Fixed the general *Open Korean Dictionary* reading of `饂飩` to `우동`.
     Mixed text such as `카레饂飩` now converts to `카레우동`. [[#94], [#97]]
  -  Updated the bundled *Open Korean Dictionary* (우리말샘) snapshot to
@@ -113,6 +141,10 @@ To be released.
 
 ### @gukhanmun/opendict-fst
 
+ -  Fixed the general *Open Korean Dictionary* reading of `東市` to `동시`.
+    [[#98], [#103]]
+ -  Fixed the general *Open Korean Dictionary* reading of `豚骨` to `돈골` and
+    removed the partial `醤油` entry for `쇼유라멘`. [[#98], [#103]]
  -  Fixed the general *Open Korean Dictionary* reading of `饂飩` to `우동`.
     Mixed text such as `카레饂飩` now converts to `카레우동`. [[#94], [#97]]
  -  Updated the bundled *Open Korean Dictionary* (우리말샘) snapshot to

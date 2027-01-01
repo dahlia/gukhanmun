@@ -270,6 +270,17 @@ intended change.  Snapshot review is intentionally not part of `mise run test`
 because it requires a TTY.
 
 
+Dictionary coverage decisions
+-----------------------------
+
+Investigate a parsing rule before adding a source coverage decision. Check
+the original-language fields, comparable entries, and valid counterexamples.
+If the source lacks a reliable distinction, record the evidence and the
+rule considered in the change review. Remove a decision when a parser
+change safely handles the case without that row. See the
+[Open Korean Dictionary extraction policy](docs/en/internals/opendict.md).
+
+
 AI usage
 --------
 

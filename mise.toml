@@ -530,15 +530,20 @@ extends = "nu"
 depends = ["rust-init"]
 run = """
 let output = ($env.GUKHANMUN_DICTS_OUTPUT_DIR? | default "crates/gukhanmun-opendict/data")
-cargo run --locked -p gukhanmun-opendict --bin gukhanmun-opendict-extract -- $env.usage_input --general-output $"($output)/general.tsv" --north-korean-output $"($output)/north-korean.tsv" --dialect-output $"($output)/dialect.tsv" --archaic-output $"($output)/archaic.tsv"
+let input = $env.usage_input
+let extension = ($input | path parse | get extension | str downcase)
+let is_zip = $extension == "zip" and ($input | path expand | path type) == "file"
+let requested = ($env.GUKHANMUN_OPENDICT_AUDIT_COVERAGE? | default "0") == "1"
+let audit = if $is_zip or $requested { ["--audit-coverage"] } else { [] }
+cargo run --locked -p gukhanmun-opendict --bin gukhanmun-opendict-extract -- $input ...$audit --general-output $"($output)/general.tsv" --north-korean-output $"($output)/north-korean.tsv" --dialect-output $"($output)/dialect.tsv" --archaic-output $"($output)/archaic.tsv"
 """
 
 [tasks.opendict-extract-check]
 description = "Check Open Korean Dictionary candidates from a pinned dump"
-usage = 'arg "<input>" help="JSON file, shard directory, or ZIP archive"'
+usage = 'arg "<input>" help="Verified complete shard directory or ZIP archive"'
 extends = "nu"
 depends = ["rust-init"]
-run = 'cargo run -p gukhanmun-opendict --bin gukhanmun-opendict-extract -- $env.usage_input --general-output crates/gukhanmun-opendict/data/general.tsv --north-korean-output crates/gukhanmun-opendict/data/north-korean.tsv --dialect-output crates/gukhanmun-opendict/data/dialect.tsv --archaic-output crates/gukhanmun-opendict/data/archaic.tsv --check'
+run = 'cargo run -p gukhanmun-opendict --bin gukhanmun-opendict-extract -- $env.usage_input --general-output crates/gukhanmun-opendict/data/general.tsv --north-korean-output crates/gukhanmun-opendict/data/north-korean.tsv --dialect-output crates/gukhanmun-opendict/data/dialect.tsv --archaic-output crates/gukhanmun-opendict/data/archaic.tsv --check --audit-coverage'
 
 [tasks.loanwords-verify]
 description = "Verify optional loanword CLI and collector without official credentials"

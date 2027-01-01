@@ -73,8 +73,33 @@ Korean segments may appear around hanja segments, bracketed foreign hanja
 spellings such as `Beijing[北京]` are kept, and foreign-origin segments without
 hanja are skipped.  Single-hanja foreign readings are skipped so they cannot
 shadow Sino-Korean fallback readings recovered from Unihan.
-The extractor can exclude a specific sense's key when the source spelling
-shows that its hanja cover only part of the headword.
+For an alternative made up of a single Japanese source field, the extractor
+skips the key when a hanja bracket immediately follows one romanized word and
+the suffix consists entirely of romanized words separated from the bracket
+by whitespace.
+For example, `donkotsu[豚骨] râmen` does not contribute a reading for `豚骨`.
+*data/coverage.tsv* suppresses an individual source contribution before
+candidates are collected. The category, sense ID, normalized reading, ordered
+original-language fields of the alternative, and projected key must all
+match. Other alternatives and senses can still supply the same key and
+reading. For example, the partial spelling in the curry udon entry is excluded
+while the separate udon entry still supplies `饂飩` → `우동`.
+
+Test a parsing rule against the original forms and valid counterexamples
+before adding a coverage decision. For a case that still needs a row, record
+the source evidence and explain in the change review why a general rule could
+not distinguish it safely. When a better rule covers a row, test with the
+row removed and delete it if the result is equivalent.
+
+Official dump updates audit the table. The `opendict-extract` mise task
+audits ZIP inputs. For a verified complete shard directory, use
+`GUKHANMUN_OPENDICT_AUDIT_COVERAGE=1 mise run opendict-extract -- <directory>`.
+The `opendict-extract-check` task audits and compares with checked-in TSVs. A
+present sense with no matching contribution, including a sense moved to
+another category, fails before writing. An absent
+sense or a contribution already excluded by a rule is reported for review. For
+partial input or a different snapshot, the extractor CLI can run without
+`--audit-coverage` and applies only matching decisions.
 
 Readings are collected separately within each category. Identical
 (reading, suffix) candidates share sorted unique numeric `target_code` sense
