@@ -273,7 +273,15 @@ fn normalize_original_language(input: &str) -> Option<String> {
         output.push_str(&rest[..start]);
         let after_start = &rest[start + "<equ>".len()..];
         let end = after_start.find("</equ>")?;
-        output.push(decode_entity(after_start[..end].trim())?);
+        // Both NIKL dumps use numeric references. The December 2026 standard
+        // dictionary also uses a verified literal 鎖. Other literals can be
+        // corrupted characters, even when they fall in a hanja block.
+        let payload = after_start[..end].trim();
+        let character = match payload {
+            "鎖" => '鎖',
+            _ => decode_entity(payload)?,
+        };
+        output.push(character);
         rest = &after_start[end + "</equ>".len()..];
     }
 
@@ -321,6 +329,51 @@ mod tests {
             original_language: Some(original_language.to_owned()),
             language_type: Some(language_type.to_owned()),
         }
+    }
+
+    #[test]
+    fn normalizes_verified_equ_literal_and_numeric_references() {
+        for spelling in [
+            "封<equ>鎖</equ>",
+            "封<equ>&#x9396;</equ>",
+            "封<equ>&#37782;</equ>",
+            "封鎖",
+        ] {
+            assert_eq!(
+                normalize_original_language(spelling).as_deref(),
+                Some("封鎖")
+            );
+        }
+        assert_eq!(
+            normalize_original_language("<equ> 鎖 </equ>▽<equ>&#x9396;</equ>").as_deref(),
+            Some("鎖鎖")
+        );
+    }
+
+    #[test]
+    fn rejects_unsupported_equ_spellings() {
+        for spelling in [
+            "封<equ>焹</equ>",
+            "封<equ>ṣ</equ>",
+            "封<equ></equ>",
+            "封<equ>鎖鎖</equ>",
+            "封<equ>鎖",
+            "封<equ><equ>鎖</equ></equ>",
+            "封<equ>&#xD800;</equ>",
+            "封<equ>&#x110000;</equ>",
+            "封&#x9396;",
+        ] {
+            assert_eq!(normalize_original_language(spelling), None, "{spelling}");
+        }
+
+        assert!(
+            keys_from_originals(&[
+                original("溫暖", "한자"),
+                original("/", "/(병기)"),
+                original("苦<equ>焹</equ>", "한자"),
+            ])
+            .is_none()
+        );
     }
 
     #[test]

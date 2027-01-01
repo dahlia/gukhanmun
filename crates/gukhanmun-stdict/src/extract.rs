@@ -184,7 +184,7 @@ impl Extractor {
 
     fn ingest_item(&mut self, item: Item) {
         let source_id = item.target_code;
-        let Some(word_info) = item.word_info else {
+        let Some(mut word_info) = item.word_info else {
             tracing::debug!(reason = "missing word_info", "skipping dictionary item");
             self.stats.skipped_items += 1;
             return;
@@ -211,6 +211,9 @@ impl Extractor {
             self.stats.skipped_items += 1;
             return;
         };
+        if let Some(originals) = word_info.original_language_info.as_deref_mut() {
+            restore_equ_spellings(source_id, originals);
+        }
         let originals = word_info.original_language_info.as_deref().unwrap_or(&[]);
         let Some(keys) = keys_from_originals(originals) else {
             tracing::debug!(
@@ -596,6 +599,30 @@ fn is_saisiot_prescribed(key: &str, reading: &str) -> bool {
         "退間" => reading == "툇간",
         "回數" => reading == "횟수",
         _ => false,
+    }
+}
+
+fn restore_equ_spellings(source_id: Option<u64>, originals: &mut [OriginalLanguageInfo]) {
+    // The restored December 2026 spellings match the previous snapshot and
+    // corresponding Open Korean Dictionary entries, including private-use scalars.
+    // Match the entire field so corrected or reused source records pass through.
+    let (source, restored) = match source_id {
+        Some(23828) => ("苦<equ>焹</equ>", "苦𧄹"),
+        Some(233937) => ("䴇<equ>龚</equ>", "䴇𩾚"),
+        Some(270804) => ("李<equ>껶</equ>", "李𪻶"),
+        Some(379699) => ("活<equ>냜</equ>子", "活𫃜子"),
+        Some(244060) => ("妖<equ>\u{E004}</equ>", "妖\u{E004}"),
+        Some(201161) => ("<equ>\u{E005}</equ>杖正果", "\u{E005}杖正果"),
+        Some(29428) => ("<equ>\u{E000}</equ>魚", "\u{E000}魚"),
+        _ => return,
+    };
+
+    for original in originals {
+        if original.language_type.as_deref() == Some("한자")
+            && original.original_language.as_deref() == Some(source)
+        {
+            original.original_language = Some(restored.to_owned());
+        }
     }
 }
 
