@@ -173,6 +173,15 @@ impl Score {
         }
     }
 
+    fn with_trivial_dictionary(self) -> Self {
+        Self {
+            fallback_chars: self.fallback_chars + 1,
+            numeral_chars: self.numeral_chars,
+            dictionary_chars: self.dictionary_chars,
+            segments: self.segments + 1,
+        }
+    }
+
     fn with_fallback(self, char_len: usize) -> Self {
         Self {
             fallback_chars: self.fallback_chars + char_len,
@@ -341,19 +350,18 @@ where
                     continue;
                 }
                 let char_len = end_char - start_char;
-                let score = start_score.with_dictionary(char_len);
                 let source = &span[byte_start..byte_end];
-                propose(
-                    &mut best[end_char],
-                    score,
-                    start_char,
-                    segment_for_dictionary_match(
-                        source,
-                        byte_offset + byte_start,
-                        byte_offset + byte_end,
-                        resolved,
-                    ),
+                let segment = segment_for_dictionary_match(
+                    source,
+                    byte_offset + byte_start,
+                    byte_offset + byte_end,
+                    resolved,
                 );
+                let score = match segment {
+                    Segment::TrivialDictionary { .. } => start_score.with_trivial_dictionary(),
+                    _ => start_score.with_dictionary(char_len),
+                };
+                propose(&mut best[end_char], score, start_char, segment);
             }
         }
 
@@ -705,11 +713,11 @@ fn char_boundaries(s: &str) -> Vec<usize> {
 }
 
 fn propose(slot: &mut Option<BestPath>, score: Score, previous: usize, segment: Segment) {
-    if slot
-        .as_ref()
-        .is_some_and(|current| !score.beats(current.score))
-    {
-        return;
+    if let Some(current) = slot.as_ref() {
+        let wins_later_start_tie = score == current.score && previous > current.previous;
+        if !score.beats(current.score) && !wins_later_start_tie {
+            return;
+        }
     }
 
     *slot = Some(BestPath {

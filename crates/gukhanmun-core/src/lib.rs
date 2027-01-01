@@ -1272,13 +1272,13 @@ where
 ///
 /// `Engine` is the low-level streaming surface. Call [`Engine::push_token`] for
 /// each incoming token and then [`Engine::finish`] once the upstream reader is
-/// exhausted. When the dictionary reports a maximum word length, text chunks are
-/// buffered only at the tail so dictionary matches can cross chunk boundaries
-/// without requiring the whole document in memory. A trailing fallback hanja run
-/// is also kept buffered until a non-convertible boundary or EOF so render modes
-/// that expose annotation spans match one-shot conversion. Dictionaries with an
-/// unknown maximum keep hanja-containing text until a non-convertible boundary
-/// or EOF so long custom entries remain observable.
+/// exhausted. With lattice segmentation, an open span containing hanja is
+/// buffered until whitespace, a structural boundary, or EOF closes it.
+/// Knowing the longest dictionary entry does not determine when the best path
+/// through the span is final. For text without hanja, a known dictionary
+/// maximum permits early output while retaining a suffix for mixed-script
+/// matches. Eager segmentation can also emit prefixes of hanja-containing
+/// spans when the dictionary maximum is known and fallback runs stay intact.
 pub struct Engine<'a, S, D>
 where
     S: ScopeData,
@@ -1288,6 +1288,7 @@ where
     options: EngineOptions,
     scopes: Vec<Scope<S>>,
     pending_text: String,
+    pending_lattice_has_hanja: bool,
     pending_unflushable_fallback_run_bytes: Option<usize>,
     fallback_state: FallbackState,
     incremental_flush: bool,
@@ -1327,6 +1328,7 @@ where
             options,
             scopes: Vec::new(),
             pending_text: String::new(),
+            pending_lattice_has_hanja: false,
             pending_unflushable_fallback_run_bytes: None,
             fallback_state: FallbackState::default(),
             incremental_flush,
@@ -1385,6 +1387,10 @@ where
                     self.flush_into(&mut output, false);
                     self.reset_fallback_context();
                     output.push(OutputToken::Text(text));
+                } else if self.incremental_flush
+                    && self.options.segmentation == SegmentationStrategy::Lattice
+                {
+                    self.push_lattice_text(&text, &mut output);
                 } else {
                     let previous_pending_bytes = self.pending_text.len();
                     self.pending_text.push_str(&text);
@@ -1397,7 +1403,7 @@ where
                         self.pending_unflushable_fallback_run_bytes = None;
                     }
                     if self.incremental_flush {
-                        self.flush_safe_into(&mut output);
+                        self.flush_eager_safe_into(&mut output);
                     }
                 }
             }
@@ -1435,9 +1441,9 @@ where
 
     /// Returns the number of Unicode scalar values currently buffered.
     ///
-    /// Particle lookahead adds four scalars to the dictionary tail allowance.
-    /// This is not a universal buffer ceiling: fallback annotation grouping
-    /// and dictionaries with an unknown maximum may retain longer runs.
+    /// An open lattice span containing hanja can grow until its next
+    /// whitespace or structural boundary, even with a known dictionary
+    /// maximum. This counts the scalars in the pending text on each call.
     pub fn buffered_chars(&self) -> usize {
         self.pending_text.chars().count()
     }
@@ -1458,7 +1464,30 @@ where
             .map(|bound| bound.saturating_add(particles::LOOKAHEAD))
     }
 
-    fn flush_safe_into(&mut self, output: &mut Vec<OutputToken<S>>) {
+    fn push_lattice_text(&mut self, text: &str, output: &mut Vec<OutputToken<S>>) {
+        let previous_pending_bytes = self.pending_text.len();
+        self.pending_text.push_str(text);
+
+        // The previous push left no whitespace in pending_text. A completed
+        // span can be emitted without speculating about its best final path.
+        let appended_tail = if let Some(end) = safe_unknown_bound_flush_end(text) {
+            self.flush_prefix_into(previous_pending_bytes + end, output);
+            self.pending_lattice_has_hanja = false;
+            &text[end..]
+        } else {
+            text
+        };
+        self.pending_lattice_has_hanja |= appended_tail.chars().any(is_hanja);
+
+        if !self.pending_lattice_has_hanja
+            && let Some(bound) = self.tail_bound()
+            && let Some(end) = safe_non_hanja_flush_end(&self.pending_text, bound)
+        {
+            self.flush_prefix_into(end, output);
+        }
+    }
+
+    fn flush_eager_safe_into(&mut self, output: &mut Vec<OutputToken<S>>) {
         if self.pending_text.is_empty() {
             return;
         }
@@ -1628,6 +1657,7 @@ where
         if self.pending_text.is_empty() {
             return;
         }
+        self.pending_lattice_has_hanja = false;
         self.pending_unflushable_fallback_run_bytes = None;
         let text = core::mem::take(&mut self.pending_text);
         process_text_with_state(

@@ -18,7 +18,10 @@ use std::fs;
 use std::io::Write;
 
 use assert_cmd::Command;
-use gukhanmun_core::{HanjaDictionary, RenderMode, convert_plain_text};
+use gukhanmun_core::{
+    EngineOptions, HanjaDictionary, RenderMode, SegmentationStrategy, convert_plain_text,
+    convert_plain_text_with_options,
+};
 use gukhanmun_stdict::extract::{ExtractStats, extract_json_reader_to_tsv};
 use proptest::prelude::*;
 use tempfile::tempdir;
@@ -752,4 +755,43 @@ fn one_initial_reading_can_keep_several_suffix_forms() {
     assert!(output.contains("旅人\t여인\tfalse\tfalse\t10\t려인\t1,2\n"));
     assert!(output.contains("旅人\t여인\tfalse\tfalse\t10\t녀인\t1,3\n"));
     assert!(output.contains("旅人\t려인\tfalse\tfalse\t10\t\t2,4\n"));
+}
+
+#[test]
+fn lattice_prefers_leftmost_longest_on_ties() {
+    let dict = gukhanmun_stdict::ko_kr();
+    let opts = EngineOptions {
+        segmentation: SegmentationStrategy::Lattice,
+        ..EngineOptions::default()
+    };
+
+    // https://github.com/dahlia/gukhanmun/issues/93
+    let cases = vec![("靑年代表", "청년대표"), ("老年會", "노년회")];
+
+    for (input, expected) in cases {
+        assert_eq!(
+            convert_plain_text_with_options(input, dict, RenderMode::HangulOnly, opts),
+            expected,
+            "{input}",
+        )
+    }
+}
+
+#[test]
+fn lattice_streaming_matches_one_shot_with_bundled_entries() {
+    use gukhanmun_core::{Engine, InputToken, PlainScopeData, render_tokens, write_plain_text};
+
+    let dict = gukhanmun_stdict::ko_kr();
+    let input = "禱請札翰林苑花底土版殿上谷風紙重層積水亭戶樞要所用談論訟卦兆物中에서 확인했다.";
+    let mut engine = Engine::<PlainScopeData, _>::new(dict);
+    let mut output = Vec::new();
+    for ch in input.chars() {
+        output.extend(engine.push_token(InputToken::Text(ch.to_string())));
+    }
+    output.extend(engine.finish());
+
+    assert_eq!(
+        write_plain_text(render_tokens(output, RenderMode::HangulOnly)),
+        convert_plain_text(input, dict, RenderMode::HangulOnly)
+    );
 }

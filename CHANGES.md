@@ -21,6 +21,13 @@ To be released.
 
 ### gukhanmun
 
+ -  Fixed compounds being split in the wrong place when two segmentations
+    scored the same.  `靑年代表` now converts to `청년대표` and `老年會` to
+    `노년회`, instead of `청연대표` and `노연회`.
+    [[#93], [#104] by Lee ByeongJun\]
+ -  Made lattice readings and annotation spans from `Converter::convert_tokens`
+    independent of chunk boundaries within a conversion span.  Long spans with
+    hanja and no spaces can take longer to emit and use more memory.  [[#104]]
  -  Fixed the general *Open Korean Dictionary* reading of `饂飩` to `우동`.
     Mixed text such as `카레饂飩` now converts to `카레우동`. [[#94], [#97]]
  -  Updated the bundled *Open Korean Dictionary* (우리말샘) snapshot to
@@ -28,17 +35,48 @@ To be released.
  -  Updated the bundled *Standard Korean Dictionary* (標準國語大辭典) snapshot
     to 2026-12-15. [[#97]]
 
+[#93]: https://github.com/dahlia/gukhanmun/issues/93
 [#94]: https://github.com/dahlia/gukhanmun/issues/94
 [#97]: https://github.com/dahlia/gukhanmun/pull/97
+[#104]: https://github.com/dahlia/gukhanmun/pull/104
 
 ### gukhanmun-cli
 
+ -  Fixed compounds being split in the wrong place when two segmentations
+    scored the same.  `靑年代表` now converts to `청년대표` and `老年會` to
+    `노년회`, instead of `청연대표` and `노연회`.
+    [[#93], [#104] by Lee ByeongJun\]
+ -  Made lattice readings and annotation spans independent of input chunk
+    boundaries within a conversion span when streaming plain text.  Long
+    spans with hanja and no spaces can take longer to emit and use more
+    memory.  [[#104]]
  -  Fixed the general *Open Korean Dictionary* reading of `饂飩` to `우동`.
     Mixed text such as `카레饂飩` now converts to `카레우동`. [[#94], [#97]]
  -  Updated the bundled *Open Korean Dictionary* (우리말샘) snapshot to
     2026-12-08. [[#97]]
  -  Updated the bundled *Standard Korean Dictionary* (標準國語大辭典) snapshot
     to 2026-12-15. [[#97]]
+
+### gukhanmun-core
+
+ -  Fixed the default lattice segmentation picking the wrong split when two
+    segmentations scored the same.  Ties now prefer the path whose last
+    segment starts later, and a single-hanja dictionary match whose reading
+    equals its default reading now counts as uncovered.  `靑年代表` now
+    converts to `청년대표` and `老年會` to `노년회`, instead of `청연대표` and
+    `노연회`. Other input with equally scored splits may also convert
+    differently. [[#93], [#104] by Lee ByeongJun\]
+ -  Made streamed lattice readings and annotation spans independent of chunk
+    boundaries within a conversion span.  The engine holds an open span
+    containing hanja until its boundary or EOF, so long spans without spaces
+    can take longer to emit and use more memory.  [[#104]]
+
+### gukhanmun-napi
+
+ -  Fixed compounds being split in the wrong place when two segmentations
+    scored the same.  `靑年代表` now converts to `청년대표` and `老年會` to
+    `노년회`, instead of `청연대표` and `노연회`.
+    [[#93], [#104] by Lee ByeongJun\]
 
 ### gukhanmun-opendict
 
@@ -51,6 +89,20 @@ To be released.
 
  -  Updated the bundled *Standard Korean Dictionary* (標準國語大辭典) snapshot
     to 2026-12-15. [[#97]]
+
+### gukhanmun-wasm
+
+ -  Fixed compounds being split in the wrong place when two segmentations
+    scored the same.  `靑年代表` now converts to `청년대표` and `老年會` to
+    `노년회`, instead of `청연대표` and `노연회`.
+    [[#93], [#104] by Lee ByeongJun\]
+
+### @gukhanmun/napi
+
+ -  Fixed compounds being split in the wrong place when two segmentations
+    scored the same.  `靑年代表` now converts to `청년대표` and `老年會` to
+    `노년회`, instead of `청연대표` and `노연회`.
+    [[#93], [#104] by Lee ByeongJun\]
 
 ### @gukhanmun/opendict-cdb
 
@@ -75,6 +127,13 @@ To be released.
 
  -  Updated the bundled *Standard Korean Dictionary* (標準國語大辭典) snapshot
     to 2026-12-15. [[#97]]
+
+### @gukhanmun/wasm
+
+ -  Fixed compounds being split in the wrong place when two segmentations
+    scored the same.  `靑年代表` now converts to `청년대표` and `老年會` to
+    `노년회`, instead of `청연대표` and `노연회`.
+    [[#93], [#104] by Lee ByeongJun\]
 
 <!-- sacho:unreleased:end -->
 
