@@ -1,5 +1,5 @@
 // Gukhanmun: Regenerates validated dictionary sources as a reversible offline transaction.
-// Copyright (C) 2026  Hong Minhee
+// Copyright (C) 2026–2027  Hong Minhee
 //
 // This program is free software: you can redistribute it and/or modify
 // it under the terms of the GNU General Public License as published by

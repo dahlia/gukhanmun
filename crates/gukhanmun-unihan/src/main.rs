@@ -1,5 +1,5 @@
 // Gukhanmun: Generates gukhanmun-core fallback readings from Unicode Unihan data.
-// Copyright (C) 2026  Hong Minhee
+// Copyright (C) 2026–2027  Hong Minhee
 //
 // This program is free software: you can redistribute it and/or modify
 // it under the terms of the GNU General Public License as published by
@@ -41,7 +41,7 @@ const GENERATED_VARIANTS_PATH: &str = "crates/gukhanmun-core/src/generated/hanja
 // license header itself; otherwise a regeneration would silently strip it.
 const LICENSE_HEADER: &str = "\
 // Gukhanmun: Generated Unihan kHangul fallback reading tables.
-// Copyright (C) 2026  Hong Minhee
+// Copyright (C) 2026–2027  Hong Minhee
 //
 // This program is free software: you can redistribute it and/or modify
 // it under the terms of the GNU General Public License as published by

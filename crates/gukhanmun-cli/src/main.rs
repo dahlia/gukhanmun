@@ -1,5 +1,5 @@
 // Gukhanmun: Command-line interface for Gukhanmun plain-text conversion.
-// Copyright (C) 2026  Hong Minhee
+// Copyright (C) 2026–2027  Hong Minhee
 //
 // This program is free software: you can redistribute it and/or modify
 // it under the terms of the GNU General Public License as published by
