@@ -73,6 +73,14 @@ Korean segments may appear around hanja segments, bracketed foreign hanja
 spellings such as `Beijing[北京]` are kept, and foreign-origin segments without
 hanja are skipped.  Single-hanja foreign readings are skipped so they cannot
 shadow Sino-Korean fallback readings recovered from Unihan.
+
+Original-language `<equ>` tags use the same character-reference rules as
+the
+[Standard Korean Dictionary extractor](./stdict.md#original-language-character-references).
+The shared rules accept numeric references and the verified literal `鎖`. The
+sense-specific repairs for the Standard Korean Dictionary are scoped to that
+source.
+
 For an alternative made up of a single Japanese source field, the extractor
 skips the key when a hanja bracket immediately follows one romanized word and
 the suffix consists entirely of romanized words separated from the bracket

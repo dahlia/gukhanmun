@@ -37,14 +37,16 @@ To be released.
  -  Updated the bundled *Open Korean Dictionary* (우리말샘) snapshot to
     2026-12-08. [[#97]]
  -  Updated the bundled *Standard Korean Dictionary* (標準國語大辭典) snapshot
-    to 2026-12-15. [[#97]]
+    to 2026-12-15. [[#96], [#97], [#105]]
 
 [#93]: https://github.com/dahlia/gukhanmun/issues/93
 [#94]: https://github.com/dahlia/gukhanmun/issues/94
+[#96]: https://github.com/dahlia/gukhanmun/issues/96
 [#97]: https://github.com/dahlia/gukhanmun/pull/97
 [#98]: https://github.com/dahlia/gukhanmun/issues/98
 [#103]: https://github.com/dahlia/gukhanmun/pull/103
 [#104]: https://github.com/dahlia/gukhanmun/pull/104
+[#105]: https://github.com/dahlia/gukhanmun/pull/105
 
 ### gukhanmun-cli
 
@@ -65,7 +67,7 @@ To be released.
  -  Updated the bundled *Open Korean Dictionary* (우리말샘) snapshot to
     2026-12-08. [[#97]]
  -  Updated the bundled *Standard Korean Dictionary* (標準國語大辭典) snapshot
-    to 2026-12-15. [[#97]]
+    to 2026-12-15. [[#96], [#97], [#105]]
 
 ### gukhanmun-core
 
@@ -112,7 +114,7 @@ To be released.
 ### gukhanmun-stdict
 
  -  Updated the bundled *Standard Korean Dictionary* (標準國語大辭典) snapshot
-    to 2026-12-15. [[#97]]
+    to 2026-12-15. [[#96], [#97], [#105]]
 
 ### gukhanmun-wasm
 
@@ -153,12 +155,12 @@ To be released.
 ### @gukhanmun/stdict-cdb
 
  -  Updated the bundled *Standard Korean Dictionary* (標準國語大辭典) snapshot
-    to 2026-12-15. [[#97]]
+    to 2026-12-15. [[#96], [#97], [#105]]
 
 ### @gukhanmun/stdict-fst
 
  -  Updated the bundled *Standard Korean Dictionary* (標準國語大辭典) snapshot
-    to 2026-12-15. [[#97]]
+    to 2026-12-15. [[#96], [#97], [#105]]
 
 ### @gukhanmun/wasm
 

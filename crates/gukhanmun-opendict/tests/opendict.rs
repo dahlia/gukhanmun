@@ -89,6 +89,51 @@ fn extracts_category_tsvs_from_synthetic_json() {
 }
 
 #[test]
+fn extracts_verified_equ_literals_without_stdict_source_corrections() {
+    let original = |spelling: &str, language: &str| serde_json::json!({"original_language": spelling, "language_type": language});
+    let item = |id: u64, word: &str, originals: Vec<serde_json::Value>| {
+        serde_json::json!({
+            "target_code": id,
+            "wordinfo": {
+                "word": word,
+                "word_unit": "어휘",
+                "original_language_info": originals
+            },
+            "senseinfo": {"type": "일반어"}
+        })
+    };
+    let dump = serde_json::json!({"channel": {"item": [
+        item(332043, "봉쇄", vec![original("封<equ>鎖</equ>", "한자")]),
+        item(335366, "봉쇄", vec![original("封<equ>&#x9396;</equ>", "한자")]),
+        item(23828, "고식", vec![original("苦<equ>焹</equ>", "한자")]),
+        item(512676, "하르샤바르다나-왕", vec![
+            original("Har<equ>ṣ</equ>avardhana", "안 밝힘"),
+            original("王", "한자"),
+        ]),
+    ]}});
+    let mut general = Vec::new();
+    let stats = extract_json_reader_to_files(
+        dump.to_string().as_bytes(),
+        CategoryWriters {
+            general: &mut general,
+            north_korean: Vec::new(),
+            dialect: Vec::new(),
+            archaic: Vec::new(),
+        },
+    )
+    .unwrap();
+    assert_eq!(stats.general.skipped_items, 2);
+    assert_eq!(
+        String::from_utf8(general)
+            .unwrap()
+            .lines()
+            .skip(1)
+            .collect::<Vec<_>>(),
+        ["封鎖\t봉쇄\tfalse\tfalse\t\t\t332043,335366"]
+    );
+}
+
+#[test]
 fn skips_uncovered_words_in_single_japanese_alternatives() {
     let item = |id: u64, word: &str, origins: &[(&str, &str)]| {
         let originals: Vec<_> = origins

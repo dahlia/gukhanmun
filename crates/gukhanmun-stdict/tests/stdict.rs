@@ -615,6 +615,75 @@ fn synthetic_json() -> &'static str {
 }
 
 #[test]
+fn extracts_verified_equ_spellings_and_guarded_source_corrections() {
+    let item = |id: u64, word: &str, spelling: &str, language: &str| {
+        serde_json::json!({
+            "target_code": id,
+            "word_info": {
+                "word": word,
+                "word_unit": "단어",
+                "original_language_info": [
+                    {"original_language": spelling, "language_type": language}
+                ]
+            }
+        })
+    };
+    let cases = [
+        (432394, "봉쇄", "封<equ>鎖</equ>", "封鎖", "봉쇄"),
+        (23828, "고식05", "苦<equ>焹</equ>", "苦𧄹", "고식"),
+        (233937, "영정06", "䴇<equ>龚</equ>", "䴇𩾚", "영정"),
+        (270804, "이-후03", "李<equ>껶</equ>", "李𪻶", "이후"),
+        (379699, "활고자02", "活<equ>냜</equ>子", "活𫃜子", "활고자"),
+        (
+            244060,
+            "요분01",
+            "妖<equ>\u{E004}</equ>",
+            "妖\u{E004}",
+            "요분",
+        ),
+        (
+            201161,
+            "순장-정과",
+            "<equ>\u{E005}</equ>杖正果",
+            "\u{E005}杖正果",
+            "순장정과",
+        ),
+        (
+            29428,
+            "공어05",
+            "<equ>\u{E000}</equ>魚",
+            "\u{E000}魚",
+            "공어",
+        ),
+    ];
+    for (id, word, spelling, key, reading) in cases {
+        let dump = serde_json::json!({"channel": {"item": [item(id, word, spelling, "한자")]}});
+        let mut output = Vec::new();
+        extract_json_reader_to_tsv(dump.to_string().as_bytes(), &mut output).unwrap();
+        let output = String::from_utf8(output).unwrap();
+        assert_eq!(
+            output.lines().skip(1).collect::<Vec<_>>(),
+            [format!("{key}\t{reading}\tfalse\tfalse\t\t\t{id}")],
+        );
+    }
+
+    let dump = serde_json::json!({"channel": {"item": [
+        item(999999, "고식", "苦<equ>焹</equ>", "한자"),
+        item(23828, "고식", "苦<equ>焹</equ>", "고유어"),
+        item(23828, "고식", "苦<equ>焹</equ>子", "한자"),
+        item(23828, "고식", "苦𧄹", "한자")
+    ]}});
+    let mut output = Vec::new();
+    let stats = extract_json_reader_to_tsv(dump.to_string().as_bytes(), &mut output).unwrap();
+    assert_eq!(stats.skipped_items, 3);
+    let output = String::from_utf8(output).unwrap();
+    assert_eq!(
+        output.lines().skip(1).collect::<Vec<_>>(),
+        ["苦𧄹\t고식\tfalse\tfalse\t\t\t23828"]
+    );
+}
+
+#[test]
 fn candidate_extraction_is_order_independent_and_unions_source_records() {
     let item = |id: u64, word: &str| serde_json::json!({"target_code":id,"word_info":{"word":word,"word_unit":"단어","original_language_info":[{"original_language":"東京","language_type":"한자"}]}});
     let items = vec![item(100, "동경"), item(101, "도쿄"), item(102, "동경")];
