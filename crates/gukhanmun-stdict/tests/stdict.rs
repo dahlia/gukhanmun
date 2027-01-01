@@ -776,3 +776,22 @@ fn lattice_prefers_leftmost_longest_on_ties() {
         )
     }
 }
+
+#[test]
+fn lattice_streaming_matches_one_shot_with_bundled_entries() {
+    use gukhanmun_core::{Engine, InputToken, PlainScopeData, render_tokens, write_plain_text};
+
+    let dict = gukhanmun_stdict::ko_kr();
+    let input = "禱請札翰林苑花底土版殿上谷風紙重層積水亭戶樞要所用談論訟卦兆物中에서 확인했다.";
+    let mut engine = Engine::<PlainScopeData, _>::new(dict);
+    let mut output = Vec::new();
+    for ch in input.chars() {
+        output.extend(engine.push_token(InputToken::Text(ch.to_string())));
+    }
+    output.extend(engine.finish());
+
+    assert_eq!(
+        write_plain_text(render_tokens(output, RenderMode::HangulOnly)),
+        convert_plain_text(input, dict, RenderMode::HangulOnly)
+    );
+}

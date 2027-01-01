@@ -714,8 +714,8 @@ fn char_boundaries(s: &str) -> Vec<usize> {
 
 fn propose(slot: &mut Option<BestPath>, score: Score, previous: usize, segment: Segment) {
     if let Some(current) = slot.as_ref() {
-        let wins_leftmost_longest_tie = score == current.score && previous > current.previous;
-        if !score.beats(current.score) && !wins_leftmost_longest_tie {
+        let wins_later_start_tie = score == current.score && previous > current.previous;
+        if !score.beats(current.score) && !wins_later_start_tie {
             return;
         }
     }

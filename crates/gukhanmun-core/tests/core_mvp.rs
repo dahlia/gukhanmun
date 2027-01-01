@@ -1267,6 +1267,86 @@ fn streaming_engine_waits_for_overlapping_tail_matches() {
 }
 
 #[test]
+fn streaming_lattice_waits_for_the_winning_path() {
+    let mut dict = MapDictionary::new();
+    for (source, reading) in [
+        ("甲乙丙丁", "가"),
+        ("乙丙丁戊己", "나"),
+        ("己庚", "다"),
+        ("己庚辛壬癸", "라"),
+        ("庚辛壬癸", "마"),
+        ("辛壬癸子丑", "바"),
+    ] {
+        dict.insert(source, reading);
+    }
+
+    let input = "甲乙丙丁戊己庚辛壬癸子丑";
+    assert_eq!(
+        convert_plain_text(input, &dict, RenderMode::HangulOnly),
+        "가무다바"
+    );
+    let mut engine = Engine::<PlainScopeData, _>::new(&dict);
+    assert!(
+        engine
+            .push_token(InputToken::Text("甲乙丙丁戊己庚辛壬癸".into()))
+            .is_empty()
+    );
+
+    let mut boundaries: Vec<_> = input.char_indices().map(|(index, _)| index).collect();
+    boundaries.push(input.len());
+    let cut_count = boundaries.len() - 2;
+    for cuts in 0..(1 << cut_count) {
+        let mut engine = Engine::<PlainScopeData, _>::new(&dict);
+        let mut output = Vec::new();
+        let mut start = 0;
+        for (index, &end) in boundaries[1..=cut_count].iter().enumerate() {
+            if cuts & (1 << index) != 0 {
+                output.extend(engine.push_token(InputToken::Text(input[start..end].into())));
+                start = end;
+            }
+        }
+        output.extend(engine.push_token(InputToken::Text(input[start..].into())));
+        output.extend(engine.finish());
+        for mode in [RenderMode::HangulOnly, RenderMode::HangulHanjaParens] {
+            assert_eq!(
+                write_plain_text(render_tokens(output.clone(), mode)),
+                convert_plain_text(input, &dict, mode),
+                "chunk boundaries: {cuts:b}, mode: {mode:?}"
+            );
+        }
+    }
+}
+
+#[test]
+fn streaming_lattice_segments_long_spans_when_whitespace_arrives() {
+    let dict = CountingDictionary::new(vec![("甲乙", "갑을"), ("乙甲", "을갑")]);
+    let span = "甲乙".repeat(128);
+    let mut engine = Engine::<PlainScopeData, _>::new(&dict);
+    for ch in span.chars() {
+        assert!(
+            engine
+                .push_token(InputToken::Text(ch.to_string()))
+                .is_empty()
+        );
+    }
+    assert_eq!(dict.lookup_count(), 0);
+
+    // Punctuation stays inside the span. A Unicode space closes it, and the
+    // following open span remains pending after the prefix has been emitted.
+    assert!(engine.push_token(InputToken::Text("!".into())).is_empty());
+    let output = engine.push_token(InputToken::Text("\u{3000}甲乙".into()));
+    assert_eq!(
+        write_plain_text(render_tokens(output, RenderMode::HangulOnly)),
+        format!("{}!\u{3000}", "갑을".repeat(128))
+    );
+    assert_eq!(engine.buffered_chars(), 2);
+    assert_eq!(
+        write_plain_text(render_tokens(engine.finish(), RenderMode::HangulOnly)),
+        "갑을"
+    );
+}
+
+#[test]
 fn streaming_engine_does_not_split_long_fallback_numeral_runs() {
     let input = "六".repeat(40);
     let dict = MapDictionary::new();

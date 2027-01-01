@@ -78,12 +78,12 @@ cannot revise text already written to stdout. Callers that require immediate
 plain-text output can disable homophone marking, accepting the corresponding
 loss of disambiguation.
 
-Streaming conversion also preserves fallback annotation spans exactly. A
-trailing run of fallback hanja is held until a following non-convertible
-boundary or EOF, even when the dictionary's maximum word length is shorter.
-This can make fallback-only hanja input less eager than dictionary lookahead
-alone would require, but it keeps render modes such as `hangul-hanja-parens`
-equivalent to one-shot conversion.
+The streaming lattice engine keeps an open span containing hanja until
+whitespace, a structural boundary, or EOF closes it. Overlapping dictionary
+matches later in the span can change its best segmentation. Buffering the span
+also keeps fallback annotations intact in render modes such as
+`hangul-hanja-parens`. A long span without whitespace can therefore delay
+output and use more memory than dictionary lookahead alone requires.
 
 
 Architecture
@@ -265,8 +265,9 @@ Arabic numeral edges are preferred over dictionary matches when the configured
 numeral strategy produces them; this is what lets a dictionary calendar entry
 such as `六月` normalize to `6월`. After that, the segmenter maximizes
 dictionary coverage and then prefers fewer segments, so a whole-word match such
-as `天地` beats the component split `天` + `地`. Remaining ties are kept
-deterministic by preserving the first candidate that reached the same score.
+as `天地` beats the component split `天` + `地`. Among equally scored paths
+to the same position, the segmenter prefers the path whose last segment
+starts later. If those starts coincide, it keeps the first candidate.
 
 The cost of lattice segmentation is bounded by the conversion-span length
 times the maximum dictionary entry length. In normal Korean text, spans that
@@ -1045,16 +1046,15 @@ Streaming on the JavaScript side uses the platform
 `TransformStream<string, string>` interface, which is available across
 browsers, Deno, Node 18+, and Bun. Chunks are JavaScript strings; encoding
 concerns (`TextDecoderStream`, `TextEncoderStream`) live outside the gukhanmun
-stream. Within the engine, a chunk that ends in the middle of a conversion
-span, or close enough to a hanja character that a mixed-script dictionary key
-could still cross the boundary, causes that trailing span to be held until the
-next chunk arrives; everything before that point is flushed eagerly. The
-dictionary lookahead part of that buffer is bounded by the dictionary's
-`max_word_chars` plus a small constant for the lattice's outgoing state,
-typically a few dozen characters. Fallback-only hanja runs are deliberately not
-split at chunk boundaries, because render modes that show source hanja expose
-annotation grouping; those runs flush at a later non-convertible boundary or
-EOF.
+stream. The WebAssembly and Node-API stream implementations collect their
+input and convert it at `finish()`.
+
+The incremental Rust engine emits completed lattice spans as their boundaries
+arrive. An open span containing hanja can grow beyond the dictionary's
+`max_word_chars` because overlapping matches can affect earlier segmentation.
+For a span without hanja, the engine can emit a prefix when the dictionary
+reports its maximum entry length. It retains a suffix for mixed-script keys
+that could continue into the next chunk.
 
 Stateful middlewares can add their own lookahead requirement. A homophone marker
 with a document-wide context, including plain-text `per-block` where no block
