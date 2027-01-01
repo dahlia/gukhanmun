@@ -1865,6 +1865,19 @@ fn markdown_output_escapes_source_markup() {
 }
 
 #[test]
+fn markdown_output_preserves_distinct_destinations_for_identical_link_text() {
+    let input = "[guide](https://example.com/first) [guide](https://example.com/second)\n";
+    let output = run_markdown(input, "text/markdown");
+    let mut html = String::new();
+    pulldown_cmark::html::push_html(&mut html, pulldown_cmark::Parser::new(&output));
+    assert_eq!(
+        html,
+        "<p><a href=\"https://example.com/first\">guide</a> \
+         <a href=\"https://example.com/second\">guide</a></p>\n"
+    );
+}
+
+#[test]
 fn markdown_output_preserves_block_markers_after_hongdown() {
     for input in [
         "a\n\\> b\n",

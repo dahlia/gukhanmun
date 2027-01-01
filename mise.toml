@@ -10,7 +10,7 @@ bun = "1"
 "aqua:nushell/nushell" = "0.113.0"
 "pipx:fonttools" = { version = "4.63.0", extras = "woff" }
 "github:koalaman/shellcheck" = "0.11.0"
-"github:dahlia/sacho" = "0.3.2"
+"github:dahlia/sacho" = "0.4.1"
 jactionlint = { version = "2.6.0", workflow = "release.yaml" }
 
 [tools.rust]
@@ -30,7 +30,7 @@ macos-arm64 = "wasm-pack-v*-aarch64-apple-darwin.tar.gz"
 windows-x64 = "wasm-pack-v*-x86_64-pc-windows-msvc.tar.gz"
 
 [tools."github:dahlia/hongdown"]
-version = "0.5.0"
+version = "0.5.4"
 
 [tools."github:dahlia/hongdown".platforms]
 linux-x64 = "hongdown-*-x86_64-unknown-linux-musl.tar.bz2"

@@ -1636,6 +1636,9 @@ fn format_converted_markdown(
 
 fn markdown_format_options() -> hongdown::Options {
     hongdown::Options {
+        // Keep the CLI's Markdown dialect and heading spacing.
+        math: false,
+        heading_anchor_align: 1,
         curly_double_quotes: false,
         curly_single_quotes: false,
         curly_apostrophes: false,

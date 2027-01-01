@@ -1087,10 +1087,11 @@ checksum = "2304e00983f87ffb38b55b444b5e3b60a884b5d30c0fca7d82fe33449bbe55ea"
 
 [[package]]
 name = "hongdown"
-version = "0.3.11"
+version = "0.5.4"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "1e0258748acbaccb9bee00b0df332bd10e1224a5ac5d805918b3e627b3a51f66"
+checksum = "aa1f9b9933ab8a6085f7f2c981426d8291333103ccf2cd5428c9e8c4b44e376c"
 dependencies = [
+ "caseless",
  "clap",
  "comrak",
  "dirs",
