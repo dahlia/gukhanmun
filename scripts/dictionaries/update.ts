@@ -1,5 +1,5 @@
 // Gukhanmun: Regenerates validated dictionary sources as a reversible offline transaction.
-// Copyright (C) 2026  Hong Minhee
+// Copyright (C) 2026–2027  Hong Minhee
 //
 // This program is free software: you can redistribute it and/or modify
 // it under the terms of the GNU General Public License as published by
@@ -62,6 +62,16 @@ export const run: Run = async (cmd, args, cwd, env = {}) => {
       }
     }
     throw new Error(`${cmd} failed: ${detail.slice(-8192)}`);
+  }
+  if (env.GUKHANMUN_OPENDICT_AUDIT_COVERAGE === "1") {
+    for (const line of decoder.decode(r.stderr).split("\n")) {
+      if (
+        line.includes("coverage source sense is absent") ||
+        line.includes("coverage decision is redundant")
+      ) {
+        console.error(line);
+      }
+    }
   }
   return decoder.decode(r.stdout).trim();
 };
@@ -228,7 +238,7 @@ function fragment(previous: Uint8Array | null, kind: Kind, date: string): Uint8A
 }
 function updateNotice(text: string, kind: Kind, source: Source): string {
   const label = kind === "stdict" ? "표준국어대사전" : "우리말샘";
-  const pattern = new RegExp(`(Snapshot: \\*전체 내려받기[^\\n]*${label}[^\\n]*)(?:\\n|$)`);
+  const pattern = new RegExp(`(Snapshot: \\*전체 ?내려받기[^\\n]*${label}[^\\n]*)(?:\\n|$)`);
   if (!pattern.test(text)) {
     if (kind === "opendict" || text.includes(label)) {
       throw new Error("snapshot notice marker missing");
@@ -282,6 +292,7 @@ export async function update(root: string, directory: string, execute: Run = run
       await Deno.mkdir(staged);
       await execute("mise", ["run", `${kind}-extract`, "--", `${directory}/${kind}.zip`], root, {
         GUKHANMUN_DICTS_OUTPUT_DIR: staged,
+        ...(kind === "opendict" ? { GUKHANMUN_OPENDICT_AUDIT_COVERAGE: "1" } : {}),
       });
       const reports: Record<string, MappingReport> = {};
       let behaviorChanged = false;

@@ -2777,7 +2777,7 @@ hanja	hangul	require_hanja	require_hangul	preference	suffix_reading	source_ids
 三絃廳	삼현청	false	false			169471
 三絃琴	삼현금	false	false			173428
 三絃떠돌이	삼현떠돌이	false	false			173734
-三組成子設	삼조성자설	false	false			178240
+三組成子說	삼조성자설	false	false			178240
 三絕	삼절	false	false			177888
 三絕竹杖	삼절죽장	false	false			442154
 三統曆	삼통력	false	false			177933
@@ -22757,6 +22757,7 @@ hanja	hangul	require_hanja	require_hangul	preference	suffix_reading	source_ids
 先表後裏	선표후리	false	false			181587
 先補後攻	선보후공	false	false			180487
 先見	선견	false	false			179917
+先見之人	선견지인	false	false			442372
 先見之明	선견지명	false	false			186356
 先見力	선견력	false	false			180200
 先見者	선견자	false	false			186345
@@ -49193,7 +49194,6 @@ hanja	hangul	require_hanja	require_hangul	preference	suffix_reading	source_ids
 善行者	선행자	false	false			182842
 善行賞	선행상	false	false			516784
 善見	선견	false	false			444052
-善見之人	선견지인	false	false			442372
 善見城	선견성	false	false			442370
 善見天	선견천	false	false			442373
 善見山	선견산	false	false			186344
@@ -53676,7 +53676,7 @@ hanja	hangul	require_hanja	require_hangul	preference	suffix_reading	source_ids
 土花炙	토화적	false	false			345971
 土花色	토화색	false	false			345970
 土花젓	토화젓	false	false			345972
-土茯笭	토복령	false	false			348545
+土茯苓	토복령	false	false			348545
 土草	토초	false	false			350496
 土葬	토장	false	false			347634
 土葬墓	토장묘	false	false			347641
@@ -60780,7 +60780,7 @@ hanja	hangul	require_hanja	require_hangul	preference	suffix_reading	source_ids
 大都護府	대도호부	false	false			411476
 大都護府使	대도호부사	false	false			78395
 大酋	대추	false	false			76815
-大配偶者	대배우자	false	false			81080
+大配偶子	대배우자	false	false			81080
 大酒	대주	false	false			82305
 大酒客	대주객	false	false			82356
 大醉	대취	false	false			81399
@@ -62187,6 +62187,7 @@ hanja	hangul	require_hanja	require_hangul	preference	suffix_reading	source_ids
 太祖王	태조왕	false	false			343079
 太稷	태직	false	false			343628
 太空	태공	false	false			338830
+太簇	태주	false	false			496504
 太素	태소	false	false			341696
 太絲	태사	false	false			344332
 太絲期	태사기	false	false			344339
@@ -115232,7 +115233,6 @@ hanja	hangul	require_hanja	require_hangul	preference	suffix_reading	source_ids
 木花씨	목화씨	false	false			120307
 木花진딧물	목화진딧물	false	false			120067
 木草	목초	false	false			120476
-木草밭	목초밭	false	false			120480
 木菌	목균	false	false			118479
 木葉	목엽	false	false			121356
 木葉石	목엽석	false	false			120657
@@ -121417,6 +121417,7 @@ hanja	hangul	require_hanja	require_hangul	preference	suffix_reading	source_ids
 榮州	영주	false	false			462902
 榮幸	영행	false	false			238139
 榮幸하다	영행하다	false	false			463566
+榮悴	영췌	false	false			463153
 榮慕	영모	false	false			236932
 榮慕하다	영모하다	false	false			463163
 榮枯	영고	false	false			233916
@@ -121427,6 +121428,7 @@ hanja	hangul	require_hanja	require_hangul	preference	suffix_reading	source_ids
 榮潤하다	영윤하다	false	false			460815
 榮爵	영작	false	false			235867
 榮留王	영류왕	false	false			233625
+榮瘁	영췌	false	false			463153
 榮祿	영록	false	false			233283
 榮祿大夫	영록대부	false	false			233284
 榮福	영복	false	false			237257
@@ -144887,7 +144889,6 @@ hanja	hangul	require_hanja	require_hangul	preference	suffix_reading	source_ids
 營庭	영정	false	false			233936
 營建	영건	false	false			232943
 營建하다	영건하다	false	false			232944
-營悴	영췌	false	false			463153
 營房	영방	false	false			227235
 營所	영소	false	false			228407
 營救	영구	false	false			236011
@@ -144945,7 +144946,6 @@ hanja	hangul	require_hanja	require_hangul	preference	suffix_reading	source_ids
 營生	영생	false	false			236754
 營生하다	영생하다	false	false			236755
 營田	영전	false	false			236496
-營瘁	영췌	false	false			463153
 營福	영복	false	false			463560
 營福하다	영복하다	false	false			237258
 營紀	영기	false	false			460829
@@ -146124,6 +146124,7 @@ hanja	hangul	require_hanja	require_hangul	preference	suffix_reading	source_ids
 牧舍	목사	false	false			117357
 牧草	목초	false	false			120478
 牧草地	목초지	false	false			425793
+牧草밭	목초밭	false	false			120480
 牧谿	목계	false	false			422658
 牧豎	목수	false	false			118361
 牧豬	목저	false	false			119607
@@ -155788,7 +155789,7 @@ hanja	hangul	require_hanja	require_hangul	preference	suffix_reading	source_ids
 發顯되다	발현되다	false	false			432724
 發顯하다	발현하다	false	false			432725
 發香	발향	false	false			136060
-發香鄰	발향린	false	false			510704
+發香鱗	발향린	false	false			510704
 發香하다	발향하다	false	false			136061
 發馬	발마	false	false			140837
 發馬하다	발마하다	false	false			426916
@@ -158210,8 +158211,8 @@ hanja	hangul	require_hanja	require_hangul	preference	suffix_reading	source_ids
 目測하다	목측하다	false	false			119938
 目爛	목란	false	false			118586
 目犍連	목건련	false	false			117694
-目痒	목양	false	false			121284
 目痛	목통	false	false			120466
+目癢	목양	false	false			121284
 目的	목적	false	false			425982
 目的主義	목적주의	false	false			120318
 目的刑	목적형	false	false			120323
@@ -171777,7 +171778,6 @@ hanja	hangul	require_hanja	require_hangul	preference	suffix_reading	source_ids
 精肉	정육	false	false			297369
 精肉店	정육점	false	false			480432
 精脈	정맥	false	false			290521
-精脈管	정맥관	false	false			294627
 精脫	정탈	false	false			289824
 精舍	정사	false	false			293584
 精良	정량	false	false			292588
@@ -184835,7 +184835,7 @@ hanja	hangul	require_hanja	require_hangul	preference	suffix_reading	source_ids
 膝把	슬파	false	false			448128
 膝甲	슬갑	false	false			197520
 膝甲盜賊	슬갑도적	false	false			197522
-膝痒搔背	슬양소배	false	false			203378
+膝癢搔背	슬양소배	false	false			203378
 膝窩	슬와	false	false			203380
 膝膕	슬괵	false	false			209717
 膝膕窩	슬괵와	false	false			452051
@@ -184948,6 +184948,7 @@ hanja	hangul	require_hanja	require_hangul	preference	suffix_reading	source_ids
 膩粉	이분	false	false			269078
 膩面	이면	false	false			260129
 膰肉	번육	false	false			433309
+膳	선	false	false			175157
 膳夫	선부	false	false			446254
 膳奴	선노	false	false			184011
 膳官	선관	false	false			183537
@@ -196567,8 +196568,8 @@ hanja	hangul	require_hanja	require_hangul	preference	suffix_reading	source_ids
 血淋	혈림	false	false			374268
 血淚	혈루	false	false			374262
 血淸	혈청	false	false			372330
+血淸型	혈청형	false	false			372921
 血淸學	혈청학	false	false			501235
-血淸形	혈청형	false	false			372921
 血淸病	혈청병	false	false			500434
 血淸銀行	혈청은행	false	false			372347
 血渴	혈갈	false	false			376336
@@ -238519,7 +238520,7 @@ hanja	hangul	require_hanja	require_hangul	preference	suffix_reading	source_ids
 靑冢	청총	false	false			329421
 靑冥	청명	false	false			329247
 靑出於藍	청출어람	false	false			488401
-靑刈木草	청예목초	false	false			328279
+靑刈牧草	청예목초	false	false			328279
 靑刈飼料	청예사료	false	false			489967
 靑剛樹	청강수	false	false			333119
 靑剛水	청강수	false	false			333118
@@ -239174,6 +239175,7 @@ hanja	hangul	require_hanja	require_hangul	preference	suffix_reading	source_ids
 靜脈炎	정맥염	false	false			294912
 靜脈瓣	정맥판	false	false			477658
 靜脈瘤	정맥류	false	false			294630
+靜脈管	정맥관	false	false			294627
 靜脈血	정맥혈	false	false			477660
 靜脈피	정맥피	false	false			477659
 靜荷重	정하중	false	false			478252
@@ -253736,7 +253738,7 @@ hanja	hangul	require_hanja	require_hangul	preference	suffix_reading	source_ids
 남포工	남포공	false	false			62177
 남포燈	남포등	false	false			62181
 남포藥	남포약	false	false			407582
-남포錢漁	남포전어	false	false			62183
+남포錢魚	남포전어	false	false			62183
 납商	납상	false	false			402471
 납商질	납상질	false	false			60618
 납商질하다	납상질하다	false	false			60619
@@ -254412,6 +254414,7 @@ hanja	hangul	require_hanja	require_hangul	preference	suffix_reading	source_ids
 대추玉	대추옥	false	false			76772
 대추米飮	대추미음	false	false			77860
 대추脯	대추포	false	false			76829
+대추色	대추색	false	false			509965
 대추菜	대추채	false	false			76827
 대칫科	대칫과	false	false			412532
 대패鍼	대패침	false	false			81534
@@ -260395,7 +260398,6 @@ hanja	hangul	require_hanja	require_hangul	preference	suffix_reading	source_ids
 줄桃花돔	줄도화돔	false	false			480864
 줄樂器	줄악기	false	false			302713
 줄標	줄표	false	false			480471
-줄沙草	줄사초	false	false			301787
 줄燈	줄등	false	false			306677
 줄爆彈	줄폭탄	false	false			303025
 줄版	줄판	false	false			302463
@@ -260406,6 +260408,7 @@ hanja	hangul	require_hanja	require_hangul	preference	suffix_reading	source_ids
 줄砲彈	줄포탄	false	false			480470
 줄羽緞풍뎅이	줄우단풍뎅이	false	false			480094
 줄脈	줄맥	false	false			300144
+줄莎草	줄사초	false	false			301787
 줄薔薇	줄장미	false	false			309288
 줄行廊	줄행랑	false	false			303030
 줄行廊치다	줄행랑치다	false	false			303032
@@ -261064,7 +261067,7 @@ hanja	hangul	require_hanja	require_hangul	preference	suffix_reading	source_ids
 큰兄	큰형	false	false			495117
 큰兄嫂	큰형수	false	false			344821
 큰分子	큰분자	false	false			345048
-큰千日沙草	큰천일사초	false	false			343962
+큰千日莎草	큰천일사초	false	false			343962
 큰半쪽고사리	큰반쪽고사리	false	false			338549
 큰同壻	큰동서	false	false			343673
 큰吹打	큰취타	false	false			343965

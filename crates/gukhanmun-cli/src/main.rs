@@ -1,5 +1,5 @@
 // Gukhanmun: Command-line interface for Gukhanmun plain-text conversion.
-// Copyright (C) 2026  Hong Minhee
+// Copyright (C) 2026–2027  Hong Minhee
 //
 // This program is free software: you can redistribute it and/or modify
 // it under the terms of the GNU General Public License as published by
@@ -1794,6 +1794,9 @@ fn format_converted_markdown(
 
 fn markdown_format_options() -> hongdown::Options {
     hongdown::Options {
+        // Keep the CLI's Markdown dialect and heading spacing.
+        math: false,
+        heading_anchor_align: 1,
         curly_double_quotes: false,
         curly_single_quotes: false,
         curly_apostrophes: false,

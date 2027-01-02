@@ -352,6 +352,7 @@
 {"alias":"大聲慟哭","compound_ids":[408385],"donor_ids":[343030],"kind":"recognition","reading":"대성통곡","schema":1,"target":"大聲痛哭","via":{"from":"痛哭","to":"慟哭"}}
 {"alias":"天下太平","compound_ids":[317668],"donor_ids":[496920],"kind":"recognition","reading":"천하태평","schema":1,"target":"天下泰平","via":{"from":"泰平","to":"太平"}}
 {"alias":"天機漏泄","compound_ids":[491296],"donor_ids":[409497],"kind":"recognition","reading":"천기누설","schema":1,"target":"天機漏洩","via":{"from":"漏洩","to":"漏泄"}}
+{"alias":"太簇宮","compound_ids":[343093],"donor_ids":[496504],"kind":"recognition","reading":"태주궁","schema":1,"target":"太蔟宮","via":{"from":"太蔟","to":"太簇"}}
 {"alias":"失性慟哭","compound_ids":[207880],"donor_ids":[343030],"kind":"recognition","reading":"실성통곡","schema":1,"target":"失性痛哭","via":{"from":"痛哭","to":"慟哭"}}
 {"alias":"夾注書","compound_ids":[372960],"donor_ids":[372955],"kind":"recognition","reading":"협주서","schema":1,"target":"夾註書","via":{"from":"夾註","to":"夾注"}}
 {"alias":"奇事異蹟","compound_ids":[49415],"donor_ids":[469992],"kind":"recognition","reading":"기사이적","schema":1,"target":"奇事異跡","via":{"from":"異跡","to":"異蹟"}}
@@ -918,6 +919,7 @@
 {"alias":"消風날","compound_ids":[195886],"donor_ids":[196157],"kind":"recognition","reading":"소풍날","schema":1,"target":"逍風날","via":{"from":"逍風","to":"消風"}}
 {"alias":"淨土廻向","compound_ids":[287098],"donor_ids":[506992],"kind":"recognition","reading":"정토회향","schema":1,"target":"淨土回向","via":{"from":"回向","to":"廻向"}}
 {"alias":"淳樸性","compound_ids":[196596],"donor_ids":[196336],"kind":"recognition","reading":"순박성","schema":1,"target":"淳朴性","via":{"from":"淳朴","to":"淳樸"}}
+{"alias":"淸太簇","compound_ids":[330976],"donor_ids":[496504],"kind":"recognition","reading":"청태주","schema":1,"target":"淸太蔟","via":{"from":"太蔟","to":"太簇"}}
 {"alias":"淸濁倂呑","compound_ids":[489084],"donor_ids":[143418],"kind":"recognition","reading":"청탁병탄","schema":1,"target":"淸濁竝呑","via":{"from":"竝呑","to":"倂呑"}}
 {"alias":"淺學非才","compound_ids":[317932],"donor_ids":[158511],"kind":"recognition","reading":"천학비재","schema":1,"target":"淺學菲才","via":{"from":"菲才","to":"非才"}}
 {"alias":"渟泊地","compound_ids":[480341],"donor_ids":[293576],"kind":"recognition","reading":"정박지","schema":1,"target":"碇泊地","via":{"from":"碇泊","to":"渟泊"}}

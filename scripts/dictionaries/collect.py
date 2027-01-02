@@ -1,5 +1,5 @@
 # Gukhanmun: Collects and validates monthly NIKL dictionary dumps.
-# Copyright (C) 2026  Hong Minhee
+# Copyright (C) 2026–2027  Hong Minhee
 #
 # This program is free software: you can redistribute it and/or modify
 # it under the terms of the GNU General Public License as published by
@@ -18,7 +18,7 @@
 
 import argparse
 from dataclasses import dataclass, field
-from datetime import datetime, timedelta
+from datetime import datetime
 import hashlib
 from html.parser import HTMLParser
 import http.cookiejar
@@ -119,7 +119,7 @@ def input_fingerprint(root):
     root = Path(root).resolve()
     paths = [root / p for p in ("Cargo.lock", "Cargo.toml", "mise.toml", "scripts/dictionaries/interface.json")]
     for p in (root / "crates").rglob("*"):
-        if p.is_file() and (p.suffix == ".rs" or p.name in ("Cargo.toml", "defaults.tsv", "rules.tsv", "aliases-seed.tsv")):
+        if p.is_file() and (p.suffix == ".rs" or p.name in ("Cargo.toml", "defaults.tsv", "rules.tsv", "aliases-seed.tsv", "coverage.tsv")):
             paths.append(p)
     digest = hashlib.sha256()
     for path in sorted(paths):
@@ -351,22 +351,23 @@ def positive(value):
     raise InvalidDump("invalid source count or identifier")
 
 
-def validate_archive(path, kind, link_key, filename):
+def validate_archive(path, kind, link_key, filename, source_url=None):
     """Validate observed whole-dump layout, CRC, schema and raw/unique totals."""
     if kind not in KINDS or not re.fullmatch(r"[1-9][0-9]*", link_key):
         raise InvalidDump("invalid dictionary or download identifier")
     label = "표준국어대사전" if kind == "stdict" else "우리말샘"
-    match = re.fullmatch(rf"전체 내려받기_{label}_[Jj][Ss][Oo][Nn]_(20[0-9]{{6}})\.zip", filename)
-    if not match:
+    if not re.fullmatch(rf"전체 ?내려받기_{label}_json_20[0-9]{{6}}\.zip", filename, re.IGNORECASE):
         raise InvalidDump("unexpected download filename")
-    date = datetime.strptime(match[1], "%Y%m%d")
+    source_url = ENDPOINTS[kind] if source_url is None else source_url
+    if source_url != ENDPOINTS[kind]:
+        raise InvalidDump("unexpected archive download URL")
     path = regular(path)
     if not 0 < path.stat().st_size <= MAX_ZIP:
         raise InvalidDump("invalid archive size")
     seen = {}
     duplicates = 0
     rows = 0
-    dates = []
+    dates = set()
     totals = set()
     step = 5000 if kind == "stdict" else 50000
     with zipfile.ZipFile(path) as archive:
@@ -396,10 +397,17 @@ def validate_archive(path, kind, link_key, filename):
             if kind == "opendict" and total != len(items):
                 raise InvalidDump("Open Korean Dictionary shard count mismatch")
             stamp = str(channel["lastBuildDate"])
-            built = datetime.strptime(stamp, "%Y%m%d %H:%M:%S" if kind == "stdict" else "%Y%m%d%H%M%S")
-            if built.date() not in (date.date(), (date - timedelta(days=1)).date()):
-                raise InvalidDump("archive/build date mismatch")
-            dates.append(built.date())
+            pattern, date_format = (
+                (r"[0-9]{8} [0-9]{2}:[0-9]{2}:[0-9]{2}", "%Y%m%d %H:%M:%S")
+                if kind == "stdict" else (r"[0-9]{14}", "%Y%m%d%H%M%S")
+            )
+            if not re.fullmatch(pattern, stamp):
+                raise InvalidDump(f"{kind}: invalid JSON build timestamp")
+            try:
+                built = datetime.strptime(stamp, date_format)
+            except ValueError:
+                raise InvalidDump(f"{kind}: invalid JSON build timestamp") from None
+            dates.add(built.date())
             endpoints[endpoint] = len(items)
             rows += len(items)
             word_key = "word_info" if kind == "stdict" else "wordinfo"
@@ -427,12 +435,10 @@ def validate_archive(path, kind, link_key, filename):
                 raise InvalidDump("Standard Korean Dictionary global count mismatch")
         elif final % step == 0 or not final % step <= endpoints[final] < step:
             raise InvalidDump("Open Korean Dictionary terminal shard missing or ambiguous")
-        if max(dates) != date.date():
-            raise InvalidDump("archive date not represented in source")
     return {
-        "version": 1, "dictionary": kind, "source_url": ENDPOINTS[kind],
+        "version": 1, "dictionary": kind, "source_url": source_url,
         "link_key": link_key, "archive_filename": filename,
-        "archive_date": date.strftime("%Y-%m-%d"), "archive_sha256": sha_file(path),
+        "archive_date": max(dates).isoformat(), "archive_sha256": sha_file(path),
         "archive_bytes": path.stat().st_size, "record_count": rows,
         "unique_record_count": len(seen), "duplicate_record_count": duplicates,
         "shard_count": len(endpoints), "terminal_endpoint": final,
@@ -454,8 +460,7 @@ def collect(destination, prior, sessions=Session):
             session = sessions(kind)
             identity = login(kind, username, password, session)
             old = prior.get("dictionaries", {}).get(kind, {})
-            if (old.get("source_url") == ENDPOINTS[kind] and old.get("link_key") == identity.link_key
-                    and old.get("archive_date", "").startswith(identity.month)):
+            if old.get("source_url") == ENDPOINTS[kind] and old.get("link_key") == identity.link_key:
                 outcome["dictionaries"][kind] = {"status": "unchanged", "source": old}
                 continue
             path = destination / f"{kind}.zip"
@@ -468,8 +473,6 @@ def collect(destination, prior, sessions=Session):
                         raise InvalidDump("download exceeds size limit")
                     stream.write(block)
             source = validate_archive(path, kind, identity.link_key, filename)
-            if not source["archive_date"].startswith(identity.month):
-                raise InvalidDump(f"{kind}: listing/archive month mismatch (listing {identity.month}, archive {source['archive_date']})")
             if discover(kind, session.page(LISTINGS[kind])) != identity:
                 raise InvalidDump("source changed during collection; retry next run")
             outcome["dictionaries"][kind] = {"status": "downloaded", "source": source}
@@ -480,6 +483,21 @@ def collect(destination, prior, sessions=Session):
         shutil.rmtree(destination)
         raise
     return outcome
+
+
+def prepare_browser_collection(directory, downloads):
+    """Bind locally downloaded ZIPs to the same manifest used by offline updates."""
+    if set(downloads) != set(KINDS):
+        raise InvalidDump("expected both browser downloads")
+    dictionaries = {}
+    for kind in KINDS:
+        download = downloads[kind]
+        source = validate_archive(
+            directory / f"{kind}.zip", kind, download["link_key"],
+            download["filename"], download["url"],
+        )
+        dictionaries[kind] = {"status": "downloaded", "source": source}
+    (directory / "collection.json").write_bytes(json_bytes({"version": 1, "dictionaries": dictionaries}))
 
 
 def main():
@@ -493,6 +511,9 @@ def main():
     c.add_argument("--state")
     v = sub.add_parser("validate")
     v.add_argument("directory")
+    b = sub.add_parser("prepare-browser")
+    b.add_argument("directory")
+    b.add_argument("downloads")
     args = parser.parse_args()
     try:
         if args.mode == "state":
@@ -501,6 +522,9 @@ def main():
             prior = read_json(args.state) if args.state else {}
             collect(args.output, prior)
             print("Dictionary collection validated")
+        elif args.mode == "prepare-browser":
+            prepare_browser_collection(Path(args.directory), read_json(args.downloads))
+            print("Browser downloads validated")
         else:
             directory = Path(args.directory)
             outcome = read_json(directory / "collection.json")
@@ -509,7 +533,7 @@ def main():
             for kind, value in outcome["dictionaries"].items():
                 if value["status"] == "downloaded":
                     source = value["source"]
-                    actual = validate_archive(directory / f"{kind}.zip", kind, source["link_key"], source["archive_filename"])
+                    actual = validate_archive(directory / f"{kind}.zip", kind, source["link_key"], source["archive_filename"], source["source_url"])
                     if actual != source:
                         raise InvalidDump("collection provenance mismatch")
                 elif value["status"] != "unchanged":

@@ -1,5 +1,5 @@
 // Gukhanmun: umbrella library that wires the engine and adapters together.
-// Copyright (C) 2026  Hong Minhee
+// Copyright (C) 2026–2027  Hong Minhee
 //
 // This program is free software: you can redistribute it and/or modify
 // it under the terms of the GNU General Public License as published by
@@ -371,7 +371,7 @@ fn bundled_source_phrases_are_default_and_respect_scope_and_override() {
                     "無條件降服 無條件降服하다 무조건 降服 降服 생부에게는 降服되는"
                 )
                 .unwrap(),
-            "무조건항복 무조건항복하다 무조건 항복 강복 생부에게는 강복되는"
+            "무조건항복 무조건강복하다 무조건 항복 강복 생부에게는 강복되는"
         );
         assert_eq!(
             converter

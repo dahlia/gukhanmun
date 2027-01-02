@@ -78,12 +78,14 @@ stream cannot revise text already written to stdout. Callers that require
 immediate plain-text output can disable homophone marking, accepting the
 corresponding loss of disambiguation.
 
-Streaming conversion also preserves fallback annotation spans exactly. A
-trailing run of fallback hanja is held until a following non-convertible
-boundary or EOF, even when the dictionary's maximum word length is shorter.
-This can make fallback-only hanja input less eager than dictionary lookahead
-alone would require, but it keeps render modes such as `hangul-hanja-parens`
-equivalent to one-shot conversion.
+The streaming lattice engine emits a prefix once every still-viable path
+agrees on it. Overlapping dictionary matches later in a span can change its
+best segmentation. Whitespace, a structural boundary, or EOF closes the span
+and settles any remaining paths. A long span without whitespace can delay
+output and use more memory than dictionary lookahead alone requires. Grouping
+fallback runs also preserves annotation spans in modes such as
+`hangul-hanja-parens`. Source phrase rules retain additional context across a
+space for multiword matches.
 
 
 Architecture
@@ -265,8 +267,9 @@ Arabic numeral edges are preferred over dictionary matches when the configured
 numeral strategy produces them; this is what lets a dictionary calendar entry
 such as `六月` normalize to `6월`. After that, the segmenter maximizes
 dictionary coverage and then prefers fewer segments, so a whole-word match such
-as `天地` beats the component split `天` + `地`. Remaining ties are kept
-deterministic by preserving the first candidate that reached the same score.
+as `天地` beats the component split `天` + `地`. Among equally scored paths
+to the same position, the segmenter prefers the path whose last segment
+starts later. If those starts coincide, it keeps the first candidate.
 
 The cost of lattice segmentation is bounded by the conversion-span length times
 the maximum dictionary entry length. In normal Korean text, spans that contain
@@ -306,6 +309,11 @@ relationship and complete child candidate links. This permits a source phrase
 ending in `降服` to constrain an existing `降服하다` edge when that exact
 relationship is attested. It does not infer a productive suffix or split an
 unrelated longer word.
+
+The December 2026 *Standard Korean Dictionary* export omits the subheadword
+links needed to compile these extensions. Its base phrase still supplies
+`無條件降服 → 무조건항복`, while `無條件降服하다` keeps the dictionary's default
+reading of `降服하다`.
 
 Every participating dictionary chunk must have an eligible candidate from the
 leaf source that owns the rule. A higher-priority user reading cannot acquire
@@ -1263,16 +1271,12 @@ bounded-memory conversion interface. Chunks are JavaScript strings; encoding
 concerns (`TextDecoderStream`, `TextEncoderStream`) live outside the Gukhanmun
 stream.
 
-The Rust engine's incremental API has a different contract. A chunk that ends
-in the middle of a conversion span, or close enough to a hanja character that a
-mixed-script dictionary key could still cross the boundary, causes that
-trailing span to be held until the next chunk arrives. Already settled prefixes
-can be emitted. Dictionary lookahead uses `max_word_chars` plus particle
-lookahead; source phrase rules add a finite tail and committed left context.
-Unresolved lattice frontiers can retain more input than those allowances.
-Fallback-only hanja runs are deliberately not split at chunk boundaries,
-because render modes that show source hanja expose annotation grouping; those
-runs flush at a later non-convertible boundary or EOF.
+The incremental Rust engine can emit settled prefixes. With lattice
+segmentation, it waits for agreement among the viable paths before emitting
+each prefix. Dictionary lookahead uses `max_word_chars` plus particle lookahead,
+and source phrase rules add a finite tail and committed left context.
+Fallback-only hanja runs stay grouped across chunk boundaries so render modes
+that show source hanja agree with one-shot conversion.
 
 Stateful middlewares can add their own lookahead requirement. A homophone
 marker with a document-wide context, including plain-text `per-block` where no

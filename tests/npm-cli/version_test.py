@@ -1,5 +1,5 @@
 # Gukhanmun: Tests exact npm CLI version pins without modifying the checkout.
-# Copyright (C) 2026  Hong Minhee
+# Copyright (C) 2026–2027  Hong Minhee
 #
 # This program is free software: you can redistribute it and/or modify
 # it under the terms of the GNU General Public License as published by

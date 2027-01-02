@@ -1,5 +1,5 @@
 // Gukhanmun: umbrella library that wires the engine and adapters together.
-// Copyright (C) 2026  Hong Minhee
+// Copyright (C) 2026–2027  Hong Minhee
 //
 // This program is free software: you can redistribute it and/or modify
 // it under the terms of the GNU General Public License as published by
@@ -360,6 +360,36 @@ fn streaming_iter_is_lazy_for_unconsumed_tokens() {
     let mut iter = converter.convert_text_iter("學校 學校 學校 學校 學校");
     let _first_two: Vec<_> = iter.by_ref().take(2).collect();
     drop(iter);
+}
+
+#[test]
+fn streaming_lattice_matches_buffered_conversion_for_overlapping_matches() {
+    let mut dictionary = MapDictionary::new();
+    for (source, reading) in [
+        ("甲乙丙丁", "가"),
+        ("乙丙丁戊己", "나"),
+        ("己庚", "다"),
+        ("己庚辛壬癸", "라"),
+        ("庚辛壬癸", "마"),
+        ("辛壬癸子丑", "바"),
+    ] {
+        dictionary.insert(source, reading);
+    }
+    let converter = Builder::new()
+        .no_bundled_dictionaries()
+        .push_dictionary(dictionary)
+        .homophone_window(ContextWindow::Off)
+        .first_occurrence_window(ContextWindow::Off)
+        .build()
+        .expect("builder");
+
+    let input = "甲乙丙丁戊己庚辛壬癸子丑";
+    let chunks = input
+        .chars()
+        .map(|ch| InputToken::<PlainScopeData>::Text(ch.to_string()));
+    let expected = converter.convert_text_to_string(input).expect("convert");
+    assert_eq!(expected, "가무다바");
+    assert_eq!(write_plain_text(converter.convert_tokens(chunks)), expected);
 }
 
 #[test]

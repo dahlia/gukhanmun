@@ -1,13 +1,13 @@
 <!-- Documentation theme asset based on ../../artwork/logo-square.svg. -->
 <svg xmlns="http://www.w3.org/2000/svg" width="490" height="490"
-     viewBox="0 0 140 140" role="img" aria-label="Gukhanmun logo"
-     fill="currentColor" color="#fff">
+  viewBox="0 0 140 140" role="img" aria-label="Gukhanmun logo"
+  fill="currentColor" color="#fff">
   <title>Gukhanmun logo</title>
   <desc>The hanja 漢 and hangul 한 combined into one glyph, cut out of a square.</desc>
   <metadata>
     <rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
-             xmlns:cc="http://creativecommons.org/ns#"
-             xmlns:dc="http://purl.org/dc/elements/1.1/">
+      xmlns:cc="http://creativecommons.org/ns#"
+      xmlns:dc="http://purl.org/dc/elements/1.1/">
       <cc:Work rdf:about="">
         <dc:title>Gukhanmun logo</dc:title>
         <dc:creator>
@@ -17,8 +17,9 @@
         </dc:creator>
         <dc:rights>© 2026 Hong Minhee (洪民憙)</dc:rights>
         <cc:attributionName>Hong Minhee (洪民憙)</cc:attributionName>
-        <cc:attributionURL rdf:resource="https://hongminhee.org/"/>
-        <cc:license rdf:resource="https://creativecommons.org/licenses/by-sa/4.0/"/>
+        <cc:attributionURL rdf:resource="https://hongminhee.org/" />
+        <cc:license
+          rdf:resource="https://creativecommons.org/licenses/by-sa/4.0/" />
       </cc:Work>
     </rdf:RDF>
   </metadata>
@@ -26,7 +27,7 @@
   <!-- The outline includes the ㅏ notch at the right edge. The remaining
        subpaths cut out 氵, the top of ㅎ, the ring of ㅇ, and ㄴ. -->
   <path fill-rule="evenodd"
-        d="M 10 10 H 130 V 55 H 120 V 20 H 110 V 101.4286
+    d="M 10 10 H 130 V 55 H 120 V 20 H 110 V 101.4286
            H 120 V 65 H 130 V 130 H 10 Z
 
            M 20 25 A 5 5 0 0 1 30 25 A 5 5 0 0 1 20 25 Z
@@ -38,5 +39,5 @@
            M 45 70 A 25 25 0 0 1 95 70 A 25 25 0 0 1 45 70 Z
            M 55 70 A 15 15 0 0 1 85 70 A 15 15 0 0 1 55 70 Z
 
-           M 40 100 H 50 V 110 H 120 V 120 H 40 Z"/>
+           M 40 100 H 50 V 110 H 120 V 120 H 40 Z" />
 </svg>

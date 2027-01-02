@@ -73,6 +73,26 @@ To be released.
     aliases, particles, authorial glosses and first-occurrence/homophone
     identity. Source-aware dictionary matches retain their own annotation
     boundaries. [[#42], [#44]]
+ -  Changed 96 default readings in the general *Open Korean Dictionary* data.
+    When this dictionary supplies the entry, `保安` now reads `보안` and
+    `橫濱` reads `요코하마`. Other readings remain available as candidates.
+    [[#99], [#106]]
+ -  Fixed compounds being split in the wrong place when two segmentations
+    scored the same.  `靑年代表` now converts to `청년대표` and `老年會` to
+    `노년회`, instead of `청연대표` and `노연회`.
+    [[#93], [#104] by Lee ByeongJun\]
+ -  Made lattice readings and annotation spans from `Converter::convert_tokens`
+    independent of chunk boundaries within a conversion span.  Long spans with
+    hanja and no spaces can take longer to emit and use more memory.
+    [[#104]]
+ -  Fixed the general *Open Korean Dictionary* reading of `東市` to `동시`.
+    [[#98], [#103]]
+ -  Fixed the general *Open Korean Dictionary* reading of `豚骨` to `돈골` and
+    removed the partial `醤油` entry for `쇼유라멘`.
+    [[#98], [#103]]
+ -  Fixed the general *Open Korean Dictionary* reading of `饂飩` to `우동`.
+    Mixed text such as `카레饂飩` now converts to `카레우동`.
+    [[#94], [#97]]
  -  Changed the changelog to group component sections by language (Rust,
     JavaScript/TypeScript, and Python), preserving released history.
     [[#47], [#54]]
@@ -100,6 +120,16 @@ To be released.
     boundaries do not change the selected segmentation. Ambiguous prefixes may
     remain buffered until a word boundary or EOF settles the path.
     [[#42], [#44]]
+ -  Updated the bundled *Open Korean Dictionary* (우리말샘) snapshot to
+    2026-12-08. [[#97]]
+ -  Updated the bundled *Standard Korean Dictionary* (標準國語大辭典) snapshot
+    to 2026-12-15.
+    [[#96], [#97], [#105]]
+ -  Restored readings omitted from the December data, including
+    `封鎖 → 봉쇄` and `獄鎖丁 → 옥사정`. [[#96], [#105]]
+ -  Used base phrase readings from the December dump. Its missing subheadword
+    links leave longer forms such as `無條件降服하다` with their default
+    dictionary readings. [[#97]]
 
 [#15]: https://github.com/dahlia/gukhanmun/issues/15
 [#33]: https://github.com/dahlia/gukhanmun/issues/33
@@ -120,6 +150,16 @@ To be released.
 [#84]: https://github.com/dahlia/gukhanmun/issues/84
 [#85]: https://github.com/dahlia/gukhanmun/pull/85
 [#86]: https://github.com/dahlia/gukhanmun/pull/86
+[#93]: https://github.com/dahlia/gukhanmun/issues/93
+[#94]: https://github.com/dahlia/gukhanmun/issues/94
+[#96]: https://github.com/dahlia/gukhanmun/issues/96
+[#97]: https://github.com/dahlia/gukhanmun/pull/97
+[#98]: https://github.com/dahlia/gukhanmun/issues/98
+[#99]: https://github.com/dahlia/gukhanmun/issues/99
+[#103]: https://github.com/dahlia/gukhanmun/pull/103
+[#104]: https://github.com/dahlia/gukhanmun/pull/104
+[#105]: https://github.com/dahlia/gukhanmun/pull/105
+[#106]: https://github.com/dahlia/gukhanmun/pull/106
 
 ### gukhanmun-cdb (Rust)
 
@@ -187,6 +227,28 @@ To be released.
     streaming and applies each directive with the dictionary's lexeme index, so
     a reviewed alias resolves without buffering the whole document.
     [[#38], [#39]]
+ -  Changed 96 default readings in the general *Open Korean Dictionary* data.
+    When this dictionary supplies the entry, `保安` now reads `보안` and
+    `橫濱` reads `요코하마`. Other readings remain available as candidates.
+    [[#99], [#106]]
+ -  Fixed Markdown output changing link destinations when multiple links
+    have the same text.
+ -  Fixed compounds being split in the wrong place when two segmentations
+    scored the same.  `靑年代表` now converts to `청년대표` and `老年會` to
+    `노년회`, instead of `청연대표` and `노연회`.
+    [[#93], [#104] by Lee ByeongJun\]
+ -  Made lattice readings and annotation spans independent of input chunk
+    boundaries within a conversion span when streaming plain text.  Long
+    spans with hanja and no spaces can take longer to emit and use more
+    memory.  [[#104]]
+ -  Fixed the general *Open Korean Dictionary* reading of `東市` to `동시`.
+    [[#98], [#103]]
+ -  Fixed the general *Open Korean Dictionary* reading of `豚骨` to `돈골` and
+    removed the partial `醤油` entry for `쇼유라멘`.
+    [[#98], [#103]]
+ -  Fixed the general *Open Korean Dictionary* reading of `饂飩` to `우동`.
+    Mixed text such as `카레饂飩` now converts to `카레우동`.
+    [[#94], [#97]]
  -  Fixed CDB and FST dictionary loading to reject metadata that exceeds
     decoded-allocation admission budgets before expanding aliases or typed
     evidence. Small files with many alias rows can no longer bypass loading
@@ -213,6 +275,16 @@ To be released.
     `--source-policy` to select a policy and `--reference-only` to exclude
     independent loanwords; custom `-d` dictionaries remain authored overrides.
     [[#42], [#44]]
+ -  Updated the bundled *Open Korean Dictionary* (우리말샘) snapshot to
+    2026-12-08. [[#97]]
+ -  Updated the bundled *Standard Korean Dictionary* (標準國語大辭典) snapshot
+    to 2026-12-15.
+    [[#96], [#97], [#105]]
+ -  Restored readings omitted from the December data, including
+    `封鎖 → 봉쇄` and `獄鎖丁 → 옥사정`. [[#96], [#105]]
+ -  Used base phrase readings from the December dump. Its missing subheadword
+    links leave longer forms such as `無條件降服하다` with their default
+    dictionary readings. [[#97]]
 
 [#61]: https://github.com/dahlia/gukhanmun/issues/61
 [#71]: https://github.com/dahlia/gukhanmun/issues/71
@@ -297,6 +369,17 @@ To be released.
  -  Added typed source evidence, candidate-link validation, and
     `HanjaDictionary::source_evidence()` for inspecting dictionary provenance
     without changing legacy reading selection. [[#42], [#44]]
+ -  Fixed the default lattice segmentation picking the wrong split when two
+    segmentations scored the same.  Ties now prefer the path whose last
+    segment starts later, and a single-hanja dictionary match whose reading
+    equals its fallback reading now counts as uncovered.  `靑年代表` now
+    converts to `청년대표` and `老年會` to `노년회`, instead of `청연대표` and
+    `노연회`. Other input with equally scored splits may also convert
+    differently.
+    [[#93], [#104] by Lee ByeongJun\]
+ -  Fixed streamed lattice readings and annotation spans that could change
+    with chunk boundaries when overlapping matches competed. The engine can
+    still emit prefixes shared by all viable paths. [[#104]]
 
 ### gukhanmun-dict-extract (Rust)
 
@@ -316,6 +399,10 @@ To be released.
     `max_combinations`. Derivation combines licensed constituent substitutions,
     accepts word-initial sound-law variants in non-initial constituents, and
     skips spelling groups that exceed the combination limit. [[#38], [#39]]
+ -  Added `original_keys` and `OriginalKey` to associate lookup keys with
+    their source spelling alternatives. `has_uncovered_trailing_word`
+    detects one or more separate romanized words after a hanja bracket.
+    [[#98], [#103]]
  -  Added typed source-graph helpers for compiling conservative candidate
     evidence from word/sense identifiers, direct foreign-name synonyms, and
     formal redirects. [[#42], [#44]]
@@ -419,6 +506,10 @@ To be released.
     when maximum-length metadata is supplied. Files exceeding these limits
     now fail to load.
     [[#48], [#15], [#55]]
+ -  Fixed compounds being split in the wrong place when two segmentations
+    scored the same.  `靑年代表` now converts to `청년대표` and `老年會` to
+    `노년회`, instead of `청연대표` and `노연회`.
+    [[#93], [#104] by Lee ByeongJun\]
  -  Fixed lattice streaming for overlapping dictionary matches so chunk
     boundaries do not change the selected segmentation. Ambiguous prefixes may
     remain buffered until a word boundary or EOF settles the path.
@@ -434,11 +525,31 @@ To be released.
 
 <!-- sacho:section:v1 id=gukhanmun%2Dopendict%20%28Rust%29 -->
 
+ -  Changed 96 default readings in the general *Open Korean Dictionary* data.
+    When this dictionary supplies the entry, `保安` now reads `보안` and
+    `橫濱` reads `요코하마`. Other readings remain available as candidates.
+    [[#99], [#106]]
+ -  Fixed the general *Open Korean Dictionary* reading of `東市` to `동시`.
+    [[#98], [#103]]
+ -  Changed the extractor to check the original spelling before excluding the
+    partial `饂飩` key for `카레우동`. Complete dump audits can detect when a
+    coverage decision no longer matches the source.
+    [[#94], [#98], [#103]]
+ -  Fixed the general *Open Korean Dictionary* reading of `豚骨` to `돈골` and
+    removed the partial `醤油` entry for `쇼유라멘`.
+    [[#98], [#103]]
+ -  Fixed the general *Open Korean Dictionary* reading of `饂飩` to `우동`.
+    Mixed text such as `카레饂飩` now converts to `카레우동`.
+    [[#94], [#97]]
+ -  Added coverage auditing for verified complete dumps, including when
+    extracting alias data alongside the category TSVs. [[#103]]
  -  Derive per-category compound aliases and sibling relations from the Open
     Korean Dictionary dump. The bundled data now carries 1,561 general
     recognition aliases and 2,343 sibling relations. This dump produced 10
     recognition aliases and 103 sibling relations for North Korean, and no
     derived aliases for dialect or archaic.  [[#38], [#39]]
+ -  Updated the bundled *Open Korean Dictionary* (우리말샘) snapshot to
+    2026-12-08. [[#97]]
 
 ### gukhanmun-stdict (Rust)
 
@@ -462,6 +573,14 @@ To be released.
     evidence. Explicit dictionary synonyms and formal redirects authorize
     alternate forms without per-entry overrides or reading-based inference.
     [[#42], [#44]]
+ -  Updated the bundled *Standard Korean Dictionary* (標準國語大辭典) snapshot
+    to 2026-12-15.
+    [[#96], [#97], [#105]]
+ -  Restored readings omitted from the December data, including
+    `封鎖 → 봉쇄` and `獄鎖丁 → 옥사정`. [[#96], [#105]]
+ -  Used base phrase readings from the December dump. Its missing subheadword
+    links leave longer forms such as `無條件降服하다` with their default
+    dictionary readings. [[#97]]
 
 ### gukhanmun-wasm (Rust)
 
@@ -510,6 +629,10 @@ To be released.
     when maximum-length metadata is supplied. Files exceeding these limits
     now fail to load.
     [[#48], [#15], [#55]]
+ -  Fixed compounds being split in the wrong place when two segmentations
+    scored the same.  `靑年代表` now converts to `청년대표` and `老年會` to
+    `노년회`, instead of `청연대표` and `노연회`.
+    [[#93], [#104] by Lee ByeongJun\]
  -  Fixed lattice streaming for overlapping dictionary matches so chunk
     boundaries do not change the selected segmentation. Ambiguous prefixes may
     remain buffered until a word boundary or EOF settles the path.
@@ -540,6 +663,38 @@ To be released.
     On first publication, npm may also assign `latest` to the initial
     development version; later development publications leave `latest`
     unchanged. [[#71], [#77]]
+ -  Changed 96 default readings in the general *Open Korean Dictionary* data.
+    When this dictionary supplies the entry, `保安` now reads `보안` and
+    `橫濱` reads `요코하마`. Other readings remain available as candidates.
+    [[#99], [#106]]
+ -  Fixed Markdown output changing link destinations when multiple links
+    have the same text.
+ -  Fixed compounds being split in the wrong place when two segmentations
+    scored the same.  `靑年代表` now converts to `청년대표` and `老年會` to
+    `노년회`, instead of `청연대표` and `노연회`.
+    [[#93], [#104] by Lee ByeongJun\]
+ -  Made lattice readings and annotation spans independent of input chunk
+    boundaries within a conversion span when streaming plain text.  Long
+    spans with hanja and no spaces can take longer to emit and use more
+    memory.  [[#104]]
+ -  Fixed the general *Open Korean Dictionary* reading of `東市` to `동시`.
+    [[#98], [#103]]
+ -  Fixed the general *Open Korean Dictionary* reading of `豚骨` to `돈골` and
+    removed the partial `醤油` entry for `쇼유라멘`.
+    [[#98], [#103]]
+ -  Fixed the general *Open Korean Dictionary* reading of `饂飩` to `우동`.
+    Mixed text such as `카레饂飩` now converts to `카레우동`.
+    [[#94], [#97]]
+ -  Updated the bundled *Open Korean Dictionary* (우리말샘) snapshot to
+    2026-12-08. [[#97]]
+ -  Updated the bundled *Standard Korean Dictionary* (標準國語大辭典) snapshot
+    to 2026-12-15.
+    [[#96], [#97], [#105]]
+ -  Restored readings omitted from the December data, including
+    `封鎖 → 봉쇄` and `獄鎖丁 → 옥사정`. [[#96], [#105]]
+ -  Used base phrase readings from the December dump. Its missing subheadword
+    links leave longer forms such as `無條件降服하다` with their default
+    dictionary readings. [[#97]]
 
 ### @gukhanmun/cli-aarch64-apple-darwin (JavaScript/TypeScript)
 
@@ -673,6 +828,10 @@ To be released.
     when maximum-length metadata is supplied. Files exceeding these limits
     now fail to load.
     [[#48], [#15], [#55]]
+ -  Fixed compounds being split in the wrong place when two segmentations
+    scored the same.  `靑年代表` now converts to `청년대표` and `老年會` to
+    `노년회`, instead of `청연대표` and `노연회`.
+    [[#93], [#104] by Lee ByeongJun\]
  -  Fixed lattice streaming for overlapping dictionary matches so chunk
     boundaries do not change the selected segmentation. Ambiguous prefixes may
     remain buffered until a word boundary or EOF settles the path.
@@ -823,23 +982,51 @@ To be released.
 
 <!-- sacho:section:v1 id=%40gukhanmun%2Fopendict%2Dcdb%20%28JavaScript%2FTypeScript%29 -->
 
+ -  Changed 96 default readings in the general *Open Korean Dictionary* data.
+    When this dictionary supplies the entry, `保安` now reads `보안` and
+    `橫濱` reads `요코하마`. Other readings remain available as candidates.
+    [[#99], [#106]]
+ -  Fixed the general *Open Korean Dictionary* reading of `東市` to `동시`.
+    [[#98], [#103]]
+ -  Fixed the general *Open Korean Dictionary* reading of `豚骨` to `돈골` and
+    removed the partial `醤油` entry for `쇼유라멘`.
+    [[#98], [#103]]
+ -  Fixed the general *Open Korean Dictionary* reading of `饂飩` to `우동`.
+    Mixed text such as `카레饂飩` now converts to `카레우동`.
+    [[#94], [#97]]
  -  Ship the general and North Korean Open Korean Dictionary data as format
     version 3 with per-category compound alias metadata. Load it with a reader
     that understands version 3.  [[#38], [#39]]
  -  The official category CDB loader now declares the reference role. Legacy
     artifacts without typed relation evidence retain conservative reference
     readings under cooperating policies. [[#42], [#44]]
+ -  Updated the bundled *Open Korean Dictionary* (우리말샘) snapshot to
+    2026-12-08. [[#97]]
 
 ### @gukhanmun/opendict-fst (JavaScript/TypeScript)
 
 <!-- sacho:section:v1 id=%40gukhanmun%2Fopendict%2Dfst%20%28JavaScript%2FTypeScript%29 -->
 
+ -  Changed 96 default readings in the general *Open Korean Dictionary* data.
+    When this dictionary supplies the entry, `保安` now reads `보안` and
+    `橫濱` reads `요코하마`. Other readings remain available as candidates.
+    [[#99], [#106]]
+ -  Fixed the general *Open Korean Dictionary* reading of `東市` to `동시`.
+    [[#98], [#103]]
+ -  Fixed the general *Open Korean Dictionary* reading of `豚骨` to `돈골` and
+    removed the partial `醤油` entry for `쇼유라멘`.
+    [[#98], [#103]]
+ -  Fixed the general *Open Korean Dictionary* reading of `饂飩` to `우동`.
+    Mixed text such as `카레饂飩` now converts to `카레우동`.
+    [[#94], [#97]]
  -  Ship the general and North Korean Open Korean Dictionary data as format
     version 3 with per-category compound alias metadata. Load it with a reader
     that understands version 3.  [[#38], [#39]]
  -  The official category FST loader now declares the reference role. Legacy
     artifacts without typed relation evidence retain conservative reference
     readings under cooperating policies. [[#42], [#44]]
+ -  Updated the bundled *Open Korean Dictionary* (우리말샘) snapshot to
+    2026-12-08. [[#97]]
 
 ### @gukhanmun/stdict-cdb (JavaScript/TypeScript)
 
@@ -856,6 +1043,14 @@ To be released.
  -  Changed the official CDB loader to load compressed *stdict.cdb.gz* by
     default. Custom URLs can supply raw or gzip data, and the npm package
     retains the raw *stdict.cdb* export. [[#42], [#44]]
+ -  Updated the bundled *Standard Korean Dictionary* (標準國語大辭典) snapshot
+    to 2026-12-15.
+    [[#96], [#97], [#105]]
+ -  Restored readings omitted from the December data, including
+    `封鎖 → 봉쇄` and `獄鎖丁 → 옥사정`. [[#96], [#105]]
+ -  Used base phrase readings from the December dump. Its missing subheadword
+    links leave longer forms such as `無條件降服하다` with their default
+    dictionary readings. [[#97]]
 
 ### @gukhanmun/stdict-fst (JavaScript/TypeScript)
 
@@ -869,6 +1064,14 @@ To be released.
     phrase evidence. The official loader declares the reference role for
     reference-authorized source cooperation.
     [[#38], [#39], [#41], [#42], [#44], [#45]]
+ -  Updated the bundled *Standard Korean Dictionary* (標準國語大辭典) snapshot
+    to 2026-12-15.
+    [[#96], [#97], [#105]]
+ -  Restored readings omitted from the December data, including
+    `封鎖 → 봉쇄` and `獄鎖丁 → 옥사정`. [[#96], [#105]]
+ -  Used base phrase readings from the December dump. Its missing subheadword
+    links leave longer forms such as `無條件降服하다` with their default
+    dictionary readings. [[#97]]
 
 ### @gukhanmun/types (JavaScript/TypeScript)
 
@@ -951,6 +1154,10 @@ To be released.
     when maximum-length metadata is supplied. Files exceeding these limits
     now fail to load.
     [[#48], [#15], [#55]]
+ -  Fixed compounds being split in the wrong place when two segmentations
+    scored the same.  `靑年代表` now converts to `청년대표` and `老年會` to
+    `노년회`, instead of `청연대표` and `노연회`.
+    [[#93], [#104] by Lee ByeongJun\]
  -  Fixed lattice streaming for overlapping dictionary matches so chunk
     boundaries do not change the selected segmentation. Ambiguous prefixes may
     remain buffered until a word boundary or EOF settles the path.
@@ -1051,6 +1258,10 @@ To be released.
     installation, such as a missing, altered or corrupt resource, raises the
     same code with a `pip install --force-reinstall` command and any original
     cause in `chain`. [[#49], [#15], [#57]]
+ -  Fixed compounds being split in the wrong place when two segmentations
+    scored the same.  `靑年代表` now converts to `청년대표` and `老年會` to
+    `노년회`, instead of `청연대표` and `노연회`.
+    [[#93], [#104] by Lee ByeongJun\]
 
 [#49]: https://github.com/dahlia/gukhanmun/issues/49
 [#51]: https://github.com/dahlia/gukhanmun/issues/51
@@ -1077,6 +1288,38 @@ To be released.
     `uv tool install --prerelease allow gukhanmun-cli` or
     `pipx install --pip-args='--pre' gukhanmun-cli`; ordinary installation
     prefers a compatible stable release when one exists. [[#72], [#76]]
+ -  Changed 96 default readings in the general *Open Korean Dictionary* data.
+    When this dictionary supplies the entry, `保安` now reads `보안` and
+    `橫濱` reads `요코하마`. Other readings remain available as candidates.
+    [[#99], [#106]]
+ -  Fixed Markdown output changing link destinations when multiple links
+    have the same text.
+ -  Fixed compounds being split in the wrong place when two segmentations
+    scored the same.  `靑年代表` now converts to `청년대표` and `老年會` to
+    `노년회`, instead of `청연대표` and `노연회`.
+    [[#93], [#104] by Lee ByeongJun\]
+ -  Made lattice readings and annotation spans independent of input chunk
+    boundaries within a conversion span when streaming plain text.  Long
+    spans with hanja and no spaces can take longer to emit and use more
+    memory.  [[#104]]
+ -  Fixed the general *Open Korean Dictionary* reading of `東市` to `동시`.
+    [[#98], [#103]]
+ -  Fixed the general *Open Korean Dictionary* reading of `豚骨` to `돈골` and
+    removed the partial `醤油` entry for `쇼유라멘`.
+    [[#98], [#103]]
+ -  Fixed the general *Open Korean Dictionary* reading of `饂飩` to `우동`.
+    Mixed text such as `카레饂飩` now converts to `카레우동`.
+    [[#94], [#97]]
+ -  Updated the bundled *Open Korean Dictionary* (우리말샘) snapshot to
+    2026-12-08. [[#97]]
+ -  Updated the bundled *Standard Korean Dictionary* (標準國語大辭典) snapshot
+    to 2026-12-15.
+    [[#96], [#97], [#105]]
+ -  Restored readings omitted from the December data, including
+    `封鎖 → 봉쇄` and `獄鎖丁 → 옥사정`. [[#96], [#105]]
+ -  Used base phrase readings from the December dump. Its missing subheadword
+    links leave longer forms such as `無條件降服하다` with their default
+    dictionary readings. [[#97]]
 
 ### gukhanmun-loanwords-cdb (Python)
 
@@ -1114,6 +1357,20 @@ To be released.
     distribution includes the license and attribution of its data, and
     *provenance.json* records the source snapshot and the hashes of the bundled
     files. Its CDB files are stored gzip-compressed. [[#49], [#15], [#57]]
+ -  Changed 96 default readings in the general *Open Korean Dictionary* data.
+    When this dictionary supplies the entry, `保安` now reads `보안` and
+    `橫濱` reads `요코하마`. Other readings remain available as candidates.
+    [[#99], [#106]]
+ -  Fixed the general *Open Korean Dictionary* reading of `東市` to `동시`.
+    [[#98], [#103]]
+ -  Fixed the general *Open Korean Dictionary* reading of `豚骨` to `돈골` and
+    removed the partial `醤油` entry for `쇼유라멘`.
+    [[#98], [#103]]
+ -  Fixed the general *Open Korean Dictionary* reading of `饂飩` to `우동`.
+    Mixed text such as `카레饂飩` now converts to `카레우동`.
+    [[#94], [#97]]
+ -  Updated the bundled *Open Korean Dictionary* (우리말샘) snapshot to
+    2026-12-08. [[#97]]
 
 ### gukhanmun-opendict-fst (Python)
 
@@ -1127,6 +1384,20 @@ To be released.
     distribution includes the license and attribution of its data, and
     *provenance.json* records the source snapshot and the hashes of the bundled
     files. [[#49], [#15], [#57]]
+ -  Changed 96 default readings in the general *Open Korean Dictionary* data.
+    When this dictionary supplies the entry, `保安` now reads `보안` and
+    `橫濱` reads `요코하마`. Other readings remain available as candidates.
+    [[#99], [#106]]
+ -  Fixed the general *Open Korean Dictionary* reading of `東市` to `동시`.
+    [[#98], [#103]]
+ -  Fixed the general *Open Korean Dictionary* reading of `豚骨` to `돈골` and
+    removed the partial `醤油` entry for `쇼유라멘`.
+    [[#98], [#103]]
+ -  Fixed the general *Open Korean Dictionary* reading of `饂飩` to `우동`.
+    Mixed text such as `카레饂飩` now converts to `카레우동`.
+    [[#94], [#97]]
+ -  Updated the bundled *Open Korean Dictionary* (우리말샘) snapshot to
+    2026-12-08. [[#97]]
 
 ### gukhanmun-stdict-cdb (Python)
 
@@ -1140,6 +1411,14 @@ To be released.
     data, and *provenance.json* records the source snapshot and the hashes of
     the bundled files. Its CDB files are stored gzip-compressed.
     [[#49], [#15], [#57]]
+ -  Updated the bundled *Standard Korean Dictionary* (標準國語大辭典) snapshot
+    to 2026-12-15.
+    [[#96], [#97], [#105]]
+ -  Restored readings omitted from the December data, including
+    `封鎖 → 봉쇄` and `獄鎖丁 → 옥사정`. [[#96], [#105]]
+ -  Used base phrase readings from the December dump. Its missing subheadword
+    links leave longer forms such as `無條件降服하다` with their default
+    dictionary readings. [[#97]]
 
 ### gukhanmun-stdict-fst (Python)
 
@@ -1152,8 +1431,196 @@ To be released.
     `gukhanmun`. The distribution includes the license and attribution of its
     data, and *provenance.json* records the source snapshot and the hashes of
     the bundled files. [[#49], [#15], [#57]]
+ -  Updated the bundled *Standard Korean Dictionary* (標準國語大辭典) snapshot
+    to 2026-12-15.
+    [[#96], [#97], [#105]]
+ -  Restored readings omitted from the December data, including
+    `封鎖 → 봉쇄` and `獄鎖丁 → 옥사정`. [[#96], [#105]]
+ -  Used base phrase readings from the December dump. Its missing subheadword
+    links leave longer forms such as `無條件降服하다` with their default
+    dictionary readings. [[#97]]
 
 <!-- sacho:unreleased:end -->
+
+
+Version 0.3.3
+-------------
+
+Released on January 2, 2027.
+
+### gukhanmun
+
+ -  Changed 96 default readings in the general *Open Korean Dictionary* data.
+    When this dictionary supplies the entry, `保安` now reads `보안` and
+    `橫濱` reads `요코하마`. Other readings remain available as candidates.
+    [[#99], [#106]]
+ -  Fixed compounds being split in the wrong place when two segmentations
+    scored the same.  `靑年代表` now converts to `청년대표` and `老年會` to
+    `노년회`, instead of `청연대표` and `노연회`.
+    [[#93], [#104] by Lee ByeongJun\]
+ -  Made lattice readings and annotation spans from `Converter::convert_tokens`
+    independent of chunk boundaries within a conversion span.  Long spans with
+    hanja and no spaces can take longer to emit and use more memory.  [[#104]]
+ -  Fixed the general *Open Korean Dictionary* reading of `東市` to `동시`.
+    [[#98], [#103]]
+ -  Fixed the general *Open Korean Dictionary* reading of `豚骨` to `돈골` and
+    removed the partial `醤油` entry for `쇼유라멘`. [[#98], [#103]]
+ -  Fixed the general *Open Korean Dictionary* reading of `饂飩` to `우동`.
+    Mixed text such as `카레饂飩` now converts to `카레우동`. [[#94], [#97]]
+ -  Updated the bundled *Open Korean Dictionary* (우리말샘) snapshot to
+    2026-12-08. [[#97]]
+ -  Updated the bundled *Standard Korean Dictionary* (標準國語大辭典) snapshot
+    to 2026-12-15. [[#96], [#97], [#105]]
+
+[#93]: https://github.com/dahlia/gukhanmun/issues/93
+[#94]: https://github.com/dahlia/gukhanmun/issues/94
+[#96]: https://github.com/dahlia/gukhanmun/issues/96
+[#97]: https://github.com/dahlia/gukhanmun/pull/97
+[#98]: https://github.com/dahlia/gukhanmun/issues/98
+[#99]: https://github.com/dahlia/gukhanmun/issues/99
+[#103]: https://github.com/dahlia/gukhanmun/pull/103
+[#104]: https://github.com/dahlia/gukhanmun/pull/104
+[#105]: https://github.com/dahlia/gukhanmun/pull/105
+[#106]: https://github.com/dahlia/gukhanmun/pull/106
+
+### gukhanmun-cli
+
+ -  Changed 96 default readings in the general *Open Korean Dictionary* data.
+    When this dictionary supplies the entry, `保安` now reads `보안` and
+    `橫濱` reads `요코하마`. Other readings remain available as candidates.
+    [[#99], [#106]]
+ -  Fixed Markdown output changing link destinations when multiple links
+    have the same text.
+ -  Fixed compounds being split in the wrong place when two segmentations
+    scored the same.  `靑年代表` now converts to `청년대표` and `老年會` to
+    `노년회`, instead of `청연대표` and `노연회`.
+    [[#93], [#104] by Lee ByeongJun\]
+ -  Made lattice readings and annotation spans independent of input chunk
+    boundaries within a conversion span when streaming plain text.  Long
+    spans with hanja and no spaces can take longer to emit and use more
+    memory.  [[#104]]
+ -  Fixed the general *Open Korean Dictionary* reading of `東市` to `동시`.
+    [[#98], [#103]]
+ -  Fixed the general *Open Korean Dictionary* reading of `豚骨` to `돈골` and
+    removed the partial `醤油` entry for `쇼유라멘`. [[#98], [#103]]
+ -  Fixed the general *Open Korean Dictionary* reading of `饂飩` to `우동`.
+    Mixed text such as `카레饂飩` now converts to `카레우동`. [[#94], [#97]]
+ -  Updated the bundled *Open Korean Dictionary* (우리말샘) snapshot to
+    2026-12-08. [[#97]]
+ -  Updated the bundled *Standard Korean Dictionary* (標準國語大辭典) snapshot
+    to 2026-12-15. [[#96], [#97], [#105]]
+
+### gukhanmun-core
+
+ -  Fixed the default lattice segmentation picking the wrong split when two
+    segmentations scored the same.  Ties now prefer the path whose last
+    segment starts later, and a single-hanja dictionary match whose reading
+    equals its default reading now counts as uncovered.  `靑年代表` now
+    converts to `청년대표` and `老年會` to `노년회`, instead of `청연대표` and
+    `노연회`. Other input with equally scored splits may also convert
+    differently. [[#93], [#104] by Lee ByeongJun\]
+ -  Made streamed lattice readings and annotation spans independent of chunk
+    boundaries within a conversion span.  The engine holds an open span
+    containing hanja until its boundary or EOF, so long spans without spaces
+    can take longer to emit and use more memory.  [[#104]]
+
+### gukhanmun-dict-extract
+
+ -  Added `original_keys` and `OriginalKey` to associate lookup keys with
+    their source spelling alternatives. `has_uncovered_trailing_word`
+    detects one or more separate romanized words after a hanja bracket.
+    [[#98], [#103]]
+
+### gukhanmun-napi
+
+ -  Fixed compounds being split in the wrong place when two segmentations
+    scored the same.  `靑年代表` now converts to `청년대표` and `老年會` to
+    `노년회`, instead of `청연대표` and `노연회`.
+    [[#93], [#104] by Lee ByeongJun\]
+
+### gukhanmun-opendict
+
+ -  Changed 96 default readings in the general *Open Korean Dictionary* data.
+    When this dictionary supplies the entry, `保安` now reads `보안` and
+    `橫濱` reads `요코하마`. Other readings remain available as candidates.
+    [[#99], [#106]]
+ -  Fixed the general *Open Korean Dictionary* reading of `東市` to `동시`.
+    [[#98], [#103]]
+ -  Changed the extractor to check the original spelling before excluding the
+    partial `饂飩` key for `카레우동`. Complete dump audits can detect when a
+    coverage decision no longer matches the source. [[#94], [#98], [#103]]
+ -  Fixed the general *Open Korean Dictionary* reading of `豚骨` to `돈골` and
+    removed the partial `醤油` entry for `쇼유라멘`. [[#98], [#103]]
+ -  Fixed the general *Open Korean Dictionary* reading of `饂飩` to `우동`.
+    Mixed text such as `카레饂飩` now converts to `카레우동`. [[#94], [#97]]
+ -  Updated the bundled *Open Korean Dictionary* (우리말샘) snapshot to
+    2026-12-08. [[#97]]
+
+### gukhanmun-stdict
+
+ -  Updated the bundled *Standard Korean Dictionary* (標準國語大辭典) snapshot
+    to 2026-12-15. [[#96], [#97], [#105]]
+
+### gukhanmun-wasm
+
+ -  Fixed compounds being split in the wrong place when two segmentations
+    scored the same.  `靑年代表` now converts to `청년대표` and `老年會` to
+    `노년회`, instead of `청연대표` and `노연회`.
+    [[#93], [#104] by Lee ByeongJun\]
+
+### @gukhanmun/napi
+
+ -  Fixed compounds being split in the wrong place when two segmentations
+    scored the same.  `靑年代表` now converts to `청년대표` and `老年會` to
+    `노년회`, instead of `청연대표` and `노연회`.
+    [[#93], [#104] by Lee ByeongJun\]
+
+### @gukhanmun/opendict-cdb
+
+ -  Changed 96 default readings in the general *Open Korean Dictionary* data.
+    When this dictionary supplies the entry, `保安` now reads `보안` and
+    `橫濱` reads `요코하마`. Other readings remain available as candidates.
+    [[#99], [#106]]
+ -  Fixed the general *Open Korean Dictionary* reading of `東市` to `동시`.
+    [[#98], [#103]]
+ -  Fixed the general *Open Korean Dictionary* reading of `豚骨` to `돈골` and
+    removed the partial `醤油` entry for `쇼유라멘`. [[#98], [#103]]
+ -  Fixed the general *Open Korean Dictionary* reading of `饂飩` to `우동`.
+    Mixed text such as `카레饂飩` now converts to `카레우동`. [[#94], [#97]]
+ -  Updated the bundled *Open Korean Dictionary* (우리말샘) snapshot to
+    2026-12-08. [[#97]]
+
+### @gukhanmun/opendict-fst
+
+ -  Changed 96 default readings in the general *Open Korean Dictionary* data.
+    When this dictionary supplies the entry, `保安` now reads `보안` and
+    `橫濱` reads `요코하마`. Other readings remain available as candidates.
+    [[#99], [#106]]
+ -  Fixed the general *Open Korean Dictionary* reading of `東市` to `동시`.
+    [[#98], [#103]]
+ -  Fixed the general *Open Korean Dictionary* reading of `豚骨` to `돈골` and
+    removed the partial `醤油` entry for `쇼유라멘`. [[#98], [#103]]
+ -  Fixed the general *Open Korean Dictionary* reading of `饂飩` to `우동`.
+    Mixed text such as `카레饂飩` now converts to `카레우동`. [[#94], [#97]]
+ -  Updated the bundled *Open Korean Dictionary* (우리말샘) snapshot to
+    2026-12-08. [[#97]]
+
+### @gukhanmun/stdict-cdb
+
+ -  Updated the bundled *Standard Korean Dictionary* (標準國語大辭典) snapshot
+    to 2026-12-15. [[#96], [#97], [#105]]
+
+### @gukhanmun/stdict-fst
+
+ -  Updated the bundled *Standard Korean Dictionary* (標準國語大辭典) snapshot
+    to 2026-12-15. [[#96], [#97], [#105]]
+
+### @gukhanmun/wasm
+
+ -  Fixed compounds being split in the wrong place when two segmentations
+    scored the same.  `靑年代表` now converts to `청년대표` and `老年會` to
+    `노년회`, instead of `청연대표` and `노연회`.
+    [[#93], [#104] by Lee ByeongJun\]
 
 
 Version 0.3.2

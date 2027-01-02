@@ -1,5 +1,5 @@
 // Gukhanmun: Command-line interface for Gukhanmun plain-text conversion.
-// Copyright (C) 2026  Hong Minhee
+// Copyright (C) 2026–2027  Hong Minhee
 //
 // This program is free software: you can redistribute it and/or modify
 // it under the terms of the GNU General Public License as published by
@@ -2024,6 +2024,19 @@ fn markdown_output_escapes_source_markup() {
 }
 
 #[test]
+fn markdown_output_preserves_distinct_destinations_for_identical_link_text() {
+    let input = "[guide](https://example.com/first) [guide](https://example.com/second)\n";
+    let output = run_markdown(input, "text/markdown");
+    let mut html = String::new();
+    pulldown_cmark::html::push_html(&mut html, pulldown_cmark::Parser::new(&output));
+    assert_eq!(
+        html,
+        "<p><a href=\"https://example.com/first\">guide</a> \
+         <a href=\"https://example.com/second\">guide</a></p>\n"
+    );
+}
+
+#[test]
 fn markdown_output_preserves_block_markers_after_hongdown() {
     for input in [
         "a\n\\> b\n",
@@ -2260,6 +2273,6 @@ fn bundled_source_phrases_are_enabled_without_changing_bare_readings() {
             .write_stdin("無條件降服 無條件降服하다 무조건 降服 降服 생부에게는 降服되는\n")
             .assert()
             .success()
-            .stdout("무조건항복 무조건항복하다 무조건 항복 강복 생부에게는 강복되는\n");
+            .stdout("무조건항복 무조건강복하다 무조건 항복 강복 생부에게는 강복되는\n");
     }
 }

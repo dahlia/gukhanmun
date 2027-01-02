@@ -640,6 +640,7 @@ hanja	hangul	canonical	alias_kind
 天痴	천치	天癡	sibling
 天益	천익	天翼	sibling
 天罔	천망	天網	sibling
+太簇	태주	太蔟	sibling
 夭沒	요몰	夭歿	sibling
 夭沒하다	요몰하다	夭歿하다	sibling
 夾注	협주	夾註	sibling
@@ -1234,6 +1235,7 @@ hanja	hangul	canonical	alias_kind
 椽針	연침	聯針	sibling
 楊風雲傳	양풍운전	梁風雲傳	sibling
 榟宮	재궁	梓宮	sibling
+榮瘁	영췌	榮悴	sibling
 槀離	고리	高離	sibling
 槲若	곡약	槲藥	sibling
 槲若	괵약	槲藥	sibling
@@ -1523,7 +1525,6 @@ hanja	hangul	canonical	alias_kind
 燕安	연안	宴安	sibling
 燕安하다	연안하다	宴安하다	sibling
 燕鴻之嘆	연홍지탄	燕鴻之歎	sibling
-營瘁	영췌	營悴	sibling
 燿燿	요요	耀耀	sibling
 燿燿하다	요요하다	耀耀하다	sibling
 燿燿히	요요히	耀耀히	sibling

@@ -76,6 +76,42 @@ spellings such as `Beijing[北京]` are kept, and foreign-origin segments withou
 hanja are skipped.  Single-hanja foreign readings are skipped so they cannot
 shadow Sino-Korean fallback readings recovered from Unihan.
 
+Original-language `<equ>` tags use the same character-reference rules as
+the
+[Standard Korean Dictionary extractor](./stdict.md#original-language-character-references).
+The shared rules accept numeric references and the verified literal `鎖`. The
+sense-specific repairs for the Standard Korean Dictionary are scoped to that
+source.
+
+For an alternative made up of a single Japanese source field, the extractor
+skips the key when a hanja bracket immediately follows one romanized word and
+the suffix consists entirely of romanized words separated from the bracket
+by whitespace.
+For example, `donkotsu[豚骨] râmen` does not contribute a reading for `豚骨`.
+*data/coverage.tsv* suppresses an individual source contribution before
+reading candidates and alias sources are collected. The category, sense ID,
+normalized reading, ordered original-language fields of the alternative, and
+projected key must all match. Other alternatives and senses can still supply
+the same key and reading. For example, the partial spelling in the curry udon
+entry is excluded while the separate udon entry still supplies `饂飩` → `우동`.
+
+Test a parsing rule against the original forms and valid counterexamples
+before adding a coverage decision. For a case that still needs a row, record
+the source evidence and explain in the change review why a general rule could
+not distinguish it safely. When a better rule covers a row, test with the
+row removed and delete it if the result is equivalent.
+
+Official dump updates audit the table. The `opendict-extract` mise task
+audits ZIP inputs. For a verified complete shard directory, use
+`GUKHANMUN_OPENDICT_AUDIT_COVERAGE=1 mise run opendict-extract -- <directory>`.
+The `opendict-extract-check` task audits and compares all outputs with the
+checked-in category and alias artifacts. A
+present sense with no matching contribution, including a sense moved to
+another category, fails before writing. An absent
+sense or a contribution already excluded by a rule is reported for review. For
+partial input or a different snapshot, the extractor CLI can run without
+`--audit-coverage` and applies only matching decisions.
+
 Readings are collected separately within each category. Identical
 (reading, suffix) candidates share sorted unique numeric `target_code` sense
 identifiers in `source_ids`; those identifiers stay in the TSV and are omitted
@@ -87,8 +123,12 @@ candidate rows, while `duplicate_keys` counts repeated key occurrences.
 
 *data/defaults.tsv* records one decision per category and key. Each decision
 records the selected reading and suffix, the complete sorted JSON candidate
-signature, and a rationale. Pins preserve earlier defaults where lexical order
-would choose differently. A changed signature or missing selected candidate
+signature, and a rationale. Pins preserve earlier defaults and can select a
+different existing candidate when the source supports it. In the general
+category, prefer established Korean usage when candidates have different
+senses, and prefer the standard or officially recommended spelling when they
+name the same thing. Other candidates remain available. A changed signature
+or missing selected candidate
 fails extraction for directories and ZIP archives. Single JSON files and
 `extract_json_reader_to_files` accept fewer candidates than a known signature
 when every present reading already appears in it, with or without its positional

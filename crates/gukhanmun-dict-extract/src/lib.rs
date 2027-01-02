@@ -1,5 +1,5 @@
 // Gukhanmun: Shared dictionary dump extraction helpers for Gukhanmun.
-// Copyright (C) 2026  Hong Minhee
+// Copyright (C) 2026–2027  Hong Minhee
 //
 // This program is free software: you can redistribute it and/or modify
 // it under the terms of the GNU General Public License as published by
@@ -47,13 +47,36 @@ pub struct OriginalLanguageInfo {
 /// separate keys.  Foreign-origin pieces contribute only standalone or
 /// bracketed hanja spellings, discarding romanized text.
 pub fn keys_from_originals(originals: &[OriginalLanguageInfo]) -> Option<Vec<String>> {
+    Some(
+        original_keys(originals)?
+            .into_iter()
+            .map(|key| key.key)
+            .collect(),
+    )
+}
+
+/// A projected lookup key and the ordered source pieces in its spelling.
+pub struct OriginalKey<'a> {
+    /// The hanja-bearing key before dictionary-specific filtering.
+    pub key: String,
+    /// The source pieces of this alternative, excluding separate 병기 markers.
+    pub originals: &'a [OriginalLanguageInfo],
+}
+
+/// Extracts lookup keys while preserving the source pieces of each alternative.
+///
+/// Inline alternatives share their source fields and have distinct projected keys.
+/// An invalid field fails the extraction before any projected keys are returned.
+pub fn original_keys(originals: &[OriginalLanguageInfo]) -> Option<Vec<OriginalKey<'_>>> {
     let mut keys = Vec::new();
     let mut current = vec![PartialKey::default()];
+    let mut start = 0;
 
-    for original in originals {
+    for (index, original) in originals.iter().enumerate() {
         let language_type = original.language_type.as_deref().unwrap_or("");
         if language_type.contains("병기") {
-            push_keys(&mut keys, &mut current);
+            push_keys(&mut keys, &mut current, &originals[start..index]);
+            start = index + 1;
             continue;
         }
 
@@ -76,12 +99,46 @@ pub fn keys_from_originals(originals: &[OriginalLanguageInfo]) -> Option<Vec<Str
         }
         current = expanded;
         if pieces.boundary_after {
-            push_keys(&mut keys, &mut current);
+            push_keys(&mut keys, &mut current, &originals[start..=index]);
+            start = index + 1;
         }
     }
 
-    push_keys(&mut keys, &mut current);
+    push_keys(&mut keys, &mut current, &originals[start..]);
     if keys.is_empty() { None } else { Some(keys) }
+}
+
+/// Detects a spelling shaped like `donkotsu[豚骨] râmen`.
+///
+/// A hanja bracket must immediately follow one Latin-script word. Whitespace
+/// must separate the closing bracket from one or more Latin-script words.
+pub fn has_uncovered_trailing_word(input: &str) -> bool {
+    let Some(normalized) = normalize_original_language(input) else {
+        return false;
+    };
+    let spelling = normalized.trim();
+    let spelling = spelling.strip_prefix('←').unwrap_or(spelling).trim_start();
+    let Some((prefix, bracket)) = spelling.split_once('[') else {
+        return false;
+    };
+    let Some((hanja, suffix)) = bracket.split_once(']') else {
+        return false;
+    };
+    let mut words = suffix.split_whitespace();
+    latin_word(prefix)
+        && !hanja.is_empty()
+        && hanja.chars().all(is_hanja)
+        && suffix.starts_with(char::is_whitespace)
+        && words.next().is_some_and(latin_word)
+        && words.all(latin_word)
+}
+
+fn latin_word(word: &str) -> bool {
+    !word.is_empty()
+        && word.chars().all(|ch| {
+            ch.is_alphabetic()
+                && matches!(ch, 'A'..='Z' | 'a'..='z' | '\u{00C0}'..='\u{024F}' | '\u{1E00}'..='\u{1EFF}')
+        })
 }
 
 /// Returns whether a foreign-origin source spelling contributes a hanja key.
@@ -194,10 +251,17 @@ fn native_original_pieces(input: &str) -> Option<OriginalPieces> {
     })
 }
 
-fn push_keys(keys: &mut Vec<String>, current: &mut Vec<PartialKey>) {
+fn push_keys<'a>(
+    keys: &mut Vec<OriginalKey<'a>>,
+    current: &mut Vec<PartialKey>,
+    originals: &'a [OriginalLanguageInfo],
+) {
     for key in current.drain(..) {
         if key.has_hanja && !key.key.is_empty() {
-            keys.push(key.key);
+            keys.push(OriginalKey {
+                key: key.key,
+                originals,
+            });
         }
     }
     current.push(PartialKey::default());
@@ -211,7 +275,15 @@ fn normalize_original_language(input: &str) -> Option<String> {
         output.push_str(&rest[..start]);
         let after_start = &rest[start + "<equ>".len()..];
         let end = after_start.find("</equ>")?;
-        output.push(decode_entity(after_start[..end].trim())?);
+        // Both NIKL dumps use numeric references. The December 2026 standard
+        // dictionary also uses a verified literal 鎖. Other literals can be
+        // corrupted characters, even when they fall in a hanja block.
+        let payload = after_start[..end].trim();
+        let character = match payload {
+            "鎖" => '鎖',
+            _ => decode_entity(payload)?,
+        };
+        output.push(character);
         rest = &after_start[end + "</equ>".len()..];
     }
 
@@ -259,6 +331,51 @@ mod tests {
             original_language: Some(original_language.to_owned()),
             language_type: Some(language_type.to_owned()),
         }
+    }
+
+    #[test]
+    fn normalizes_verified_equ_literal_and_numeric_references() {
+        for spelling in [
+            "封<equ>鎖</equ>",
+            "封<equ>&#x9396;</equ>",
+            "封<equ>&#37782;</equ>",
+            "封鎖",
+        ] {
+            assert_eq!(
+                normalize_original_language(spelling).as_deref(),
+                Some("封鎖")
+            );
+        }
+        assert_eq!(
+            normalize_original_language("<equ> 鎖 </equ>▽<equ>&#x9396;</equ>").as_deref(),
+            Some("鎖鎖")
+        );
+    }
+
+    #[test]
+    fn rejects_unsupported_equ_spellings() {
+        for spelling in [
+            "封<equ>焹</equ>",
+            "封<equ>ṣ</equ>",
+            "封<equ></equ>",
+            "封<equ>鎖鎖</equ>",
+            "封<equ>鎖",
+            "封<equ><equ>鎖</equ></equ>",
+            "封<equ>&#xD800;</equ>",
+            "封<equ>&#x110000;</equ>",
+            "封&#x9396;",
+        ] {
+            assert_eq!(normalize_original_language(spelling), None, "{spelling}");
+        }
+
+        assert!(
+            keys_from_originals(&[
+                original("溫暖", "한자"),
+                original("/", "/(병기)"),
+                original("苦<equ>焹</equ>", "한자"),
+            ])
+            .is_none()
+        );
     }
 
     #[test]

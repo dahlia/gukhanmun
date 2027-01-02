@@ -40,6 +40,23 @@ The extractor writes deterministic UTF-8 TSV sorted by dictionary key.  The
 embedded FST at compile time.
 
 
+Original-language character references
+--------------------------------------
+
+In an original-language field, a closed `<equ>` tag may contain a decimal
+or hexadecimal character reference. The shared extractor also accepts the
+verified literal `鎖`, so `封<equ>鎖</equ>` and
+`封<equ>&#x9396;</equ>` both produce `封鎖`.
+
+The December 2026 dump also contains tags where the literal differs from
+the intended character. For example, sense 23828 has `苦<equ>焹</equ>`,
+while the previous snapshot and the *Open Korean Dictionary* give `苦𧄹`.
+The extractor repairs confirmed cases only when the sense ID, language
+label, and entire original-language field agree with the source evidence.
+It preserves the three verified private-use characters in their existing
+keys. Unrecognized literal tags still cause the source item to be skipped.
+
+
 Suffix readings
 ---------------
 

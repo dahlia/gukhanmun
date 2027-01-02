@@ -1,83 +1,83 @@
 {
-  "version": 1,
+  "archive_bytes": 70203296,
+  "archive_date": "2026-12-15",
+  "archive_filename": "전체내려받기_표준국어대사전_json_20261206.zip",
+  "archive_member_key": "1637402",
+  "archive_sha256": "500741227db972e6b4584690e0adb2525c9245853a7beff7e433b124533a98de",
   "dictionary": "stdict",
-  "source_url": "https://kdict.korean.go.kr/standard/common/download.do",
-  "link_key": "1622971",
-  "archive_filename": "전체 내려받기_표준국어대사전_JSON_20261106.zip",
-  "archive_date": "2026-11-06",
-  "archive_sha256": "e783f2e091928ea2eb198f8a6e3e459846e0fff9016162edaeac2a2878255df3",
-  "archive_bytes": 68707001,
-  "record_count": 436588,
-  "unique_record_count": 436588,
   "duplicate_record_count": 0,
-  "shard_count": 88,
-  "terminal_endpoint": 436588,
-  "archive_member_key": "1622971",
-  "inputs_sha256": "09394cf21e5880a420d93da5cb0d64e23064a387b80f35888afb3fe874b957f5",
+  "inputs_sha256": "7499a1409745997a0377d8806a80d348fe97ec02d29dd54e435b553959d97b34",
+  "link_key": "1637402",
   "outputs": {
-    "stdict.tsv": {
-      "sha256": "34c6121cbf82a1a71e2d91d81cc668976acd114d19e65793ccc8c4500b39a2cb",
-      "rows": 262097,
-      "keys": 260702,
-      "added": 9,
-      "removed": 8,
-      "changed": 2
-    },
-    "suffix.tsv": {
-      "sha256": "d39f8a1c9cebf7944ec3b15aff9390117cf86ff2535d3b5f34437db6540e4336",
-      "rows": 2,
-      "keys": 2,
-      "added": 0,
+    "aliases-manifest.jsonl": {
+      "added": 2,
+      "changed": 0,
+      "keys": 2063,
       "removed": 0,
-      "changed": 0
+      "rows": 2063,
+      "sha256": "aac0836195f88d6aee668fb89a3e82e10438486d6e6fc10dfd90342349c47232"
     },
     "aliases.tsv": {
-      "sha256": "7b9a866196dd86fd051a6e5d7293a1e575d542171bd2618f2c3f3e814374d652",
-      "rows": 2061,
-      "keys": 2059,
-      "added": 0,
-      "removed": 0,
-      "changed": 0
-    },
-    "relations.tsv": {
-      "sha256": "e794ab03af1c41a003962c979795185268dc5a31f6058e3dec8e6731ca2175f5",
-      "rows": 2875,
-      "keys": 2865,
       "added": 2,
-      "removed": 2,
-      "changed": 0
-    },
-    "aliases-manifest.jsonl": {
-      "sha256": "d02c463b1aadc7c19ad8c559f2cc99da4c1b793936b144bddd596a2d39bdc22c",
-      "rows": 2061,
+      "changed": 0,
       "keys": 2061,
-      "added": 0,
       "removed": 0,
-      "changed": 0
-    },
-    "source-evidence.json": {
-      "sha256": "e4680fe68ab68451c879324bdae25c7799931be947dccf1a5a3deeb58b1ae700",
-      "rows": 262097,
-      "keys": 260702,
-      "added": 9,
-      "removed": 8,
-      "changed": 4
+      "rows": 2063,
+      "sha256": "7ca40180adc0f54138eb2d24839c9a4bab4e39882c2e1143a9b5d574d6153103"
     },
     "phrase-evidence.json": {
-      "sha256": "c606dc7ac28733eb99331b2a8d8fe662ce766e757bc10a2f656a6e43a86dcc40",
-      "rows": 41716,
+      "added": 6,
+      "changed": 10322,
       "keys": 41705,
-      "added": 2,
-      "removed": 1,
-      "changed": 0
+      "removed": 6,
+      "rows": 41716,
+      "sha256": "6be30ec51dcf668df58b3436fea9b60024ffd9eb67a709ccedb78dc01e8e744a"
     },
     "phrase-manifest.json": {
-      "sha256": "9f402784d342c99dabcd8e749997d81134c32e34db34a4a300fe702c7d100dcf",
-      "rows": 63004,
+      "added": 106,
+      "changed": 16476,
       "keys": 63004,
-      "added": 3,
-      "removed": 4,
-      "changed": 0
+      "removed": 106,
+      "rows": 63004,
+      "sha256": "6bbc9f520b15ebf05d68101fc307091f888fc1fd56411cc1dea30780e371e448"
+    },
+    "relations.tsv": {
+      "added": 2,
+      "changed": 0,
+      "keys": 2866,
+      "removed": 1,
+      "rows": 2876,
+      "sha256": "047f74bf84be8f7b1a9f09ef44c908025a236f076c4b65ab7a34f8d091314387"
+    },
+    "source-evidence.json": {
+      "added": 19,
+      "changed": 0,
+      "keys": 260705,
+      "removed": 16,
+      "rows": 262100,
+      "sha256": "ec2678212f626f7d34c6fee4c95c65995e9e80321c455ea8eeaf1c5570d700c4"
+    },
+    "stdict.tsv": {
+      "added": 19,
+      "changed": 0,
+      "keys": 260705,
+      "removed": 16,
+      "rows": 262100,
+      "sha256": "865755c4bf378684bdf9a43cd94b344e06d2f0490ae80133ac1795f331145497"
+    },
+    "suffix.tsv": {
+      "added": 0,
+      "changed": 0,
+      "keys": 2,
+      "removed": 0,
+      "rows": 2,
+      "sha256": "d39f8a1c9cebf7944ec3b15aff9390117cf86ff2535d3b5f34437db6540e4336"
     }
-  }
+  },
+  "record_count": 436588,
+  "shard_count": 88,
+  "source_url": "https://kdict.korean.go.kr/standard/common/download.do",
+  "terminal_endpoint": 436588,
+  "unique_record_count": 436588,
+  "version": 1
 }

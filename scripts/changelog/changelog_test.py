@@ -1,5 +1,5 @@
 # Gukhanmun: Verifies historical carry and reserved changelog sections.
-# Copyright (C) 2026  Hong Minhee
+# Copyright (C) 2026–2027  Hong Minhee
 #
 # This program is free software: you can redistribute it and/or modify
 # it under the terms of the GNU General Public License as published by
@@ -95,7 +95,7 @@ def headings(markdown: str) -> list[str]:
 
 
 def items(markdown: str) -> Counter[str]:
-    """Compare complete top-level item text independently of hard wrapping."""
+    """Compare item text across wrapping and formatting of outer brackets."""
     result = []
     current = []
     for line in markdown.splitlines():
@@ -111,7 +111,9 @@ def items(markdown: str) -> Counter[str]:
             current = []
     if current:
         result.append(" ".join(current))
-    return Counter(result)
+    # The outer opening bracket around a reference is literal Markdown.
+    # Sacho 0.4.1 can escape it when carrying older released text.
+    return Counter(re.sub(r"\\(?=\[\[)", "", item) for item in result)
 
 
 def links(markdown: str) -> dict[str, str]:

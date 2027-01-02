@@ -1,5 +1,5 @@
 // Gukhanmun: Bundled Standard Korean Language Dictionary for Gukhanmun.
-// Copyright (C) 2026  Hong Minhee
+// Copyright (C) 2026–2027  Hong Minhee
 //
 // This program is free software: you can redistribute it and/or modify
 // it under the terms of the GNU General Public License as published by
@@ -261,8 +261,15 @@ impl Extractor {
         Ok(())
     }
 
-    fn ingest_item(&mut self, item: Item) {
+    fn ingest_item(&mut self, mut item: Item) {
         let source_id = item.target_code;
+        if let Some(originals) = item
+            .word_info
+            .as_mut()
+            .and_then(|info| info.original_language_info.as_deref_mut())
+        {
+            restore_equ_spellings(source_id, originals);
+        }
         if let Some(words) = &mut self.phrase_sources {
             words.push(phrases::RawWord::from_item(&item));
         }
@@ -1043,6 +1050,30 @@ fn is_saisiot_prescribed(key: &str, reading: &str) -> bool {
         "退間" => reading == "툇간",
         "回數" => reading == "횟수",
         _ => false,
+    }
+}
+
+fn restore_equ_spellings(source_id: Option<u64>, originals: &mut [OriginalLanguageInfo]) {
+    // The restored December 2026 spellings match the previous snapshot and
+    // corresponding Open Korean Dictionary entries, including private-use scalars.
+    // Match the entire field so corrected or reused source records pass through.
+    let (source, restored) = match source_id {
+        Some(23828) => ("苦<equ>焹</equ>", "苦𧄹"),
+        Some(233937) => ("䴇<equ>龚</equ>", "䴇𩾚"),
+        Some(270804) => ("李<equ>껶</equ>", "李𪻶"),
+        Some(379699) => ("活<equ>냜</equ>子", "活𫃜子"),
+        Some(244060) => ("妖<equ>\u{E004}</equ>", "妖\u{E004}"),
+        Some(201161) => ("<equ>\u{E005}</equ>杖正果", "\u{E005}杖正果"),
+        Some(29428) => ("<equ>\u{E000}</equ>魚", "\u{E000}魚"),
+        _ => return,
+    };
+
+    for original in originals {
+        if original.language_type.as_deref() == Some("한자")
+            && original.original_language.as_deref() == Some(source)
+        {
+            original.original_language = Some(restored.to_owned());
+        }
     }
 }
 

@@ -454,6 +454,7 @@ hanja	hangul	canonical	alias_kind
 四垂	사수	四陲	sibling
 四閣門	사각문	四脚門	sibling
 回貼	회첩	回帖	sibling
+回門山	회문산	回文山	sibling
 困渴	곤갈	困竭	sibling
 困渴하다	곤갈하다	困竭하다	sibling
 圍碁	위기	圍棋	sibling
@@ -766,7 +767,6 @@ hanja	hangul	canonical	alias_kind
 慾界	욕계	欲界	sibling
 憂嘆	우탄	憂歎	sibling
 憂嘆하다	우탄하다	憂歎하다	sibling
-憐愍	연민	憐憫	sibling
 憐愍하다	연민하다	憐憫하다	sibling
 憑標	빙표	憑票	sibling
 憤嘆	분탄	憤歎	sibling
@@ -1279,7 +1279,6 @@ hanja	hangul	canonical	alias_kind
 玩月砂	완월사	玩月沙	sibling
 玲瓏墻	영롱장	玲瓏牆	sibling
 珈琲	가배	咖啡	sibling
-珍珠	진주	眞珠	sibling
 珪土	규토	硅土	sibling
 珪弗化物	규불화물	硅弗化物	sibling
 珪灰甓돌	규회벽돌	硅灰甓돌	sibling

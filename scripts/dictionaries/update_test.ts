@@ -1,5 +1,5 @@
 // Gukhanmun: Tests reversible offline dictionary updates and stable fragments.
-// Copyright (C) 2026  Hong Minhee
+// Copyright (C) 2026–2027  Hong Minhee
 //
 // This program is free software: you can redistribute it and/or modify
 // it under the terms of the GNU General Public License as published by
@@ -121,9 +121,9 @@ async function fixture(layout: ChangelogLayout, profile: DictionaryProfile) {
       link_key: "123",
       archive_sha256: "a".repeat(64),
       archive_date: "2026-10-12",
-      archive_filename: `전체 내려받기_${
-        kind === "stdict" ? "표준국어대사전" : "우리말샘"
-      }_JSON_20261012.zip`,
+      archive_filename: kind === "stdict"
+        ? "전체내려받기_표준국어대사전_json_20261006.zip"
+        : "전체 내려받기_우리말샘_JSON_20261012.zip",
     } as Source,
   }]));
   return { root, sources };
@@ -162,6 +162,7 @@ async function transactionCase(layout: ChangelogLayout, profile: DictionaryProfi
         throw new Error("synthetic candidate set changed");
       }
       const kind = args[1] === "stdict-extract" ? "stdict" : "opendict";
+      assert.equal(env.GUKHANMUN_OPENDICT_AUDIT_COVERAGE, kind === "opendict" ? "1" : undefined);
       for (const name of outputFiles(kind, profile)) {
         await Deno.writeFile(
           `${env.GUKHANMUN_DICTS_OUTPUT_DIR}/${name}`,
@@ -221,6 +222,12 @@ async function transactionCase(layout: ChangelogLayout, profile: DictionaryProfi
     const result = await update(root, "/unused", execute);
     assert.equal(result.status, "updated");
     assert.match(result.summary, /1 added, 1 removed, 1 changed/);
+    if (profile === "current") {
+      const notice = await Deno.readTextFile(`${root}/NOTICE.md`);
+      assert.ok(notice.includes("전체내려받기\\_표준국어대사전\\_json\\_20261006.zip"));
+    }
+    const metadata = JSON.parse(await Deno.readTextFile(`${root}/${data("stdict")}/metadata.json`));
+    assert.equal(metadata.build_date, "2026-10-12T00:00:00Z");
     for (const kind of kinds) {
       const text = await Deno.readTextFile(`${root}/${fragments(kind, layout)[0]}`);
       assert.match(text, /Preserved independent note/);

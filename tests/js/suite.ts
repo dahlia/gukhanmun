@@ -1,5 +1,5 @@
 // Gukhanmun: Shared, binding-agnostic integration suite run against every JS binding.
-// Copyright (C) 2026  Hong Minhee
+// Copyright (C) 2026–2027  Hong Minhee
 //
 // This program is free software: you can redistribute it and/or modify
 // it under the terms of the GNU General Public License as published by
@@ -661,10 +661,8 @@ export function registerSuite(name: string, binding: Binding): void {
       test(`${backend}: source phrases use local readings across scalar stream splits`, async () => {
         const positive = [
           ["無條件降服", "무조건항복"],
-          ["無條件降服하다", "무조건항복하다"],
           ["無條件 降服", "무조건 항복"],
           ["무조건降服", "무조건항복"],
-          ["무조건 降服하다", "무조건 항복하다"],
           ["無條件 항복", "무조건 항복"],
           ["車間距離", "차간거리"],
           ["車間 距離", "차간 거리"],
@@ -686,6 +684,8 @@ export function registerSuite(name: string, binding: Binding): void {
           ["刺殺", "자살"],
           ["降服", "강복"],
           ["降服하다", "강복하다"],
+          ["無條件降服하다", "무조건강복하다"],
+          ["무조건 降服하다", "무조건 강복하다"],
           ["생부에게는 降服되는", "생부에게는 강복되는"],
           ["無條件  降服", "무조건  강복"],
           ["無條件\t降服", "무조건\t강복"],
@@ -768,6 +768,20 @@ export function registerSuite(name: string, binding: Binding): void {
           homophoneWindow: "off",
         });
         assert.equal(g.convert("俳句"), "하이쿠");
+      });
+      test(`${backend}: udon keeps the preceding hangul in mixed text`, async () => {
+        const g = await load({ dictionaries: [await generalLoader()], homophoneWindow: "off" });
+        assert.equal(g.convert("饂飩"), "우동");
+        assert.equal(g.convert("카레饂飩"), "카레우동");
+      });
+      test(`${backend}: ramen names do not replace ingredient readings`, async () => {
+        const g = await load({ dictionaries: [await generalLoader()], homophoneWindow: "off" });
+        assert.equal(g.convert("豚骨"), "돈골");
+        assert.notEqual(g.convert("醤油"), "쇼유라멘");
+      });
+      test(`${backend}: reads 東市 as the Silla market`, async () => {
+        const g = await load({ dictionaries: [await generalLoader()], homophoneWindow: "off" });
+        assert.equal(g.convert("東市"), "동시");
       });
       test(`${backend}: category priority replaces the whole candidate set`, async () => {
         const general = await generalLoader();

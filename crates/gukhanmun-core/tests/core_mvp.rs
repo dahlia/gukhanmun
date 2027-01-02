@@ -1,5 +1,5 @@
 // Gukhanmun: Core IR, engine, dictionary traits, and fallback logic for Gukhanmun.
-// Copyright (C) 2026  Hong Minhee
+// Copyright (C) 2026–2027  Hong Minhee
 //
 // This program is free software: you can redistribute it and/or modify
 // it under the terms of the GNU General Public License as published by
@@ -1247,9 +1247,12 @@ fn streaming_engine_flushes_unknown_dictionary_at_whitespace_boundaries() {
 fn streaming_engine_waits_for_overlapping_tail_matches() {
     let mut dict = MapDictionary::new();
     dict.insert("乙丙丁", "왼쪽");
-    dict.insert("丙丁戊", "오른쪽");
+    // The tail match must have a strictly higher score.
+    // Otherwise, an engine that flushes 乙丙丁 early
+    // could still produce the expected output.
+    dict.insert("丙丁戊己", "오른쪽");
 
-    let input = "甲乙丙丁戊";
+    let input = "甲乙丙丁戊己";
     let one_shot = convert_plain_text(input, &dict, RenderMode::HangulOnly);
     let mut engine = Engine::<PlainScopeData, _>::new(&dict);
     let mut output = Vec::new();
@@ -1261,6 +1264,82 @@ fn streaming_engine_waits_for_overlapping_tail_matches() {
 
     assert_eq!(one_shot, "갑을오른쪽");
     assert_eq!(chunked, one_shot);
+}
+
+#[test]
+fn streaming_lattice_waits_for_the_winning_path() {
+    let mut dict = MapDictionary::new();
+    for (source, reading) in [
+        ("甲乙丙丁", "가"),
+        ("乙丙丁戊己", "나"),
+        ("己庚", "다"),
+        ("己庚辛壬癸", "라"),
+        ("庚辛壬癸", "마"),
+        ("辛壬癸子丑", "바"),
+    ] {
+        dict.insert(source, reading);
+    }
+
+    let input = "甲乙丙丁戊己庚辛壬癸子丑";
+    assert_eq!(
+        convert_plain_text(input, &dict, RenderMode::HangulOnly),
+        "가무다바"
+    );
+    let mut engine = Engine::<PlainScopeData, _>::new(&dict);
+    assert!(
+        engine
+            .push_token(InputToken::Text("甲乙丙丁戊己庚辛壬癸".into()))
+            .is_empty()
+    );
+
+    let mut boundaries: Vec<_> = input.char_indices().map(|(index, _)| index).collect();
+    boundaries.push(input.len());
+    let cut_count = boundaries.len() - 2;
+    for cuts in 0..(1 << cut_count) {
+        let mut engine = Engine::<PlainScopeData, _>::new(&dict);
+        let mut output = Vec::new();
+        let mut start = 0;
+        for (index, &end) in boundaries[1..=cut_count].iter().enumerate() {
+            if cuts & (1 << index) != 0 {
+                output.extend(engine.push_token(InputToken::Text(input[start..end].into())));
+                start = end;
+            }
+        }
+        output.extend(engine.push_token(InputToken::Text(input[start..].into())));
+        output.extend(engine.finish());
+        for mode in [RenderMode::HangulOnly, RenderMode::HangulHanjaParens] {
+            assert_eq!(
+                write_plain_text(render_tokens(output.clone(), mode)),
+                convert_plain_text(input, &dict, mode),
+                "chunk boundaries: {cuts:b}, mode: {mode:?}"
+            );
+        }
+    }
+}
+
+#[test]
+fn streaming_lattice_emits_the_rest_of_a_span_at_unicode_whitespace() {
+    let dict = CountingDictionary::new(vec![("甲乙", "갑을"), ("乙甲", "을갑")]);
+    let span = "甲乙".repeat(128);
+    let mut engine = Engine::<PlainScopeData, _>::new(&dict);
+    let mut output = Vec::new();
+    for ch in span.chars() {
+        output.extend(engine.push_token(InputToken::Text(ch.to_string())));
+    }
+
+    // A Unicode space closes the remaining span. The next hanja are still
+    // pending even though the preceding span and whitespace can be emitted.
+    output.extend(engine.push_token(InputToken::Text("!".into())));
+    output.extend(engine.push_token(InputToken::Text("\u{3000}甲乙".into())));
+    assert_eq!(
+        write_plain_text(render_tokens(output, RenderMode::HangulOnly)),
+        format!("{}!\u{3000}", "갑을".repeat(128))
+    );
+    assert_eq!(engine.buffered_chars(), 2);
+    assert_eq!(
+        write_plain_text(render_tokens(engine.finish(), RenderMode::HangulOnly)),
+        "갑을"
+    );
 }
 
 #[test]

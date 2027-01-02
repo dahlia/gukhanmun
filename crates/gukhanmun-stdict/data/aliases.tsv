@@ -353,6 +353,7 @@ hanja	hangul	require_hanja	require_hangul	preference	suffix_reading	canonical	al
 大聲慟哭	대성통곡	false	false	10		大聲痛哭	recognition	痛哭>慟哭
 天下太平	천하태평	false	false	10		天下泰平	recognition	泰平>太平
 天機漏泄	천기누설	false	false	10		天機漏洩	recognition	漏洩>漏泄
+太簇宮	태주궁	false	false	10		太蔟宮	recognition	太蔟>太簇
 失性慟哭	실성통곡	false	false	10		失性痛哭	recognition	痛哭>慟哭
 夾注書	협주서	false	false	10		夾註書	recognition	夾註>夾注
 奇事異蹟	기사이적	false	false	10		奇事異跡	recognition	異跡>異蹟
@@ -919,6 +920,7 @@ hanja	hangul	require_hanja	require_hangul	preference	suffix_reading	canonical	al
 消風날	소풍날	false	false	10		逍風날	recognition	逍風>消風
 淨土廻向	정토회향	false	false	10		淨土回向	recognition	回向>廻向
 淳樸性	순박성	false	false	10		淳朴性	recognition	淳朴>淳樸
+淸太簇	청태주	false	false	10		淸太蔟	recognition	太蔟>太簇
 淸濁倂呑	청탁병탄	false	false	10		淸濁竝呑	recognition	竝呑>倂呑
 淺學非才	천학비재	false	false	10		淺學菲才	recognition	菲才>非才
 渟泊地	정박지	false	false	10		碇泊地	recognition	碇泊>渟泊

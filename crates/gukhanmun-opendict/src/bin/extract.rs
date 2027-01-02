@@ -1,5 +1,5 @@
 // Gukhanmun: Bundled Open Korean Dictionary data for Gukhanmun.
-// Copyright (C) 2026  Hong Minhee
+// Copyright (C) 2026–2027  Hong Minhee
 //
 // This program is free software: you can redistribute it and/or modify
 // it under the terms of the GNU General Public License as published by
@@ -20,7 +20,8 @@ use std::path::PathBuf;
 
 use clap::Parser;
 use gukhanmun_opendict::extract::{
-    CategoryWriters, extract_path_to_all_files, extract_path_to_files,
+    CategoryWriters, extract_complete_path_to_all_files, extract_complete_path_to_files,
+    extract_path_to_all_files, extract_path_to_files,
 };
 use tracing_subscriber::EnvFilter;
 
@@ -52,6 +53,10 @@ struct Cli {
     /// Compare all four outputs without creating or overwriting any files.
     #[arg(long)]
     check: bool,
+
+    /// Audit source coverage decisions against a verified complete ZIP or shard directory.
+    #[arg(long)]
+    audit_coverage: bool,
 }
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
@@ -73,13 +78,17 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         dialect: &mut dialect,
         archaic: &mut archaic,
     };
-    let (stats, alias_outputs) = if cli.aliases_dir.is_some() {
-        extract_path_to_all_files(&cli.input, writers)?
-    } else {
-        (
+    let (stats, alias_outputs) = match (cli.aliases_dir.is_some(), cli.audit_coverage) {
+        (true, true) => extract_complete_path_to_all_files(&cli.input, writers)?,
+        (true, false) => extract_path_to_all_files(&cli.input, writers)?,
+        (false, true) => (
+            extract_complete_path_to_files(&cli.input, writers)?,
+            Default::default(),
+        ),
+        (false, false) => (
             extract_path_to_files(&cli.input, writers)?,
             Default::default(),
-        )
+        ),
     };
     if let Some(dir) = &cli.aliases_dir {
         if cli.check {

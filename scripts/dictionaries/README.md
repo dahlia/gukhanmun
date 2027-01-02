@@ -23,6 +23,25 @@ profile when checking prior data and validating proposed changes.
 Local collection and regeneration
 ---------------------------------
 
+On a desktop, install the browser once, then start an interactive refresh:
+
+~~~~ sh
+mise run dicts-browser-install
+mise run dicts-refresh
+~~~~
+
+Sign in to the National Institute of Korean Language in the window that opens.
+The script downloads both whole JSON archives in that browser session and
+applies the validated snapshots to the current checkout. The browser uses a
+temporary session and does not export cookies.
+
+For a checkout on a server without a graphical session, run
+`mise run dicts-collect-browser -- ./dictionary-source` in a local checkout
+with the browser installed. Copy the resulting directory to the server over
+SSH, then run `mise run dicts-update -- /path/to/dictionary-source` there.
+The directory contains the two archives and their manifest. The server
+validates it again before regenerating the TSVs.
+
 Provide `NIKL_USERNAME` and `NIKL_PASSWORD` in the environment, then collect to
 a new directory outside the checkout:
 
@@ -60,16 +79,18 @@ needs an `Accept-Language` header. A `200 OK` response is insufficient:
 unauthenticated downloads may return login HTML.
 
 Archive validation checks CRCs, JSON shapes, dates, contiguous shard filenames
-and totals without extracting paths. The tested whole-dump format uses
-5,000-record shards for the *Standard Korean Dictionary* (標準國語大辭典),
-whose totals are global, and 50,000-record shards for the
-*Open Korean Dictionary* (우리말샘), whose totals count raw rows per shard.
-The latter includes identical duplicated records and its final filename
-endpoint can differ from the row sum. Identical records sharing an ID are
-counted separately in provenance; conflicting contents for one ID fail.
-A missing terminal partial shard or a changed/ambiguous layout fails for
-maintainer review, including exact-multiple terminal layouts. These checks
-encode observed download conventions, not a guaranteed NIKL API contract.
+and totals without extracting paths. For both dictionaries, the snapshot date
+is the latest `lastBuildDate` in the JSON shards. Provenance preserves the
+original download filename even when its date differs. The tested whole-dump
+format uses 5,000-record shards for the *Standard Korean Dictionary*
+(標準國語大辭典), whose totals are global, and 50,000-record shards for the
+*Open Korean Dictionary* (우리말샘), whose totals count raw rows per shard. The
+latter includes identical duplicated records and its final filename endpoint
+can differ from the row sum. Identical records sharing an ID are counted
+separately in provenance; conflicting contents for one ID fail. A missing
+terminal partial shard or a changed/ambiguous layout fails for maintainer
+review, including exact-multiple terminal layouts. These checks encode observed
+download conventions, not a guaranteed NIKL API contract.
 
 A changed curated candidate signature, an unmatched annotation rule or a failing
 behavioral assertion blocks publication. Inspect the source records and update

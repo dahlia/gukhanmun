@@ -1,5 +1,5 @@
 // Gukhanmun: Generates gukhanmun-core fallback readings from Unicode Unihan data.
-// Copyright (C) 2026  Hong Minhee
+// Copyright (C) 2026–2027  Hong Minhee
 //
 // This program is free software: you can redistribute it and/or modify
 // it under the terms of the GNU General Public License as published by
@@ -41,7 +41,7 @@ const GENERATED_VARIANTS_PATH: &str = "crates/gukhanmun-core/src/generated/hanja
 // license header itself; otherwise a regeneration would silently strip it.
 const LICENSE_HEADER: &str = "\
 // Gukhanmun: Generated Unihan kHangul fallback reading tables.
-// Copyright (C) 2026  Hong Minhee
+// Copyright (C) 2026–2027  Hong Minhee
 //
 // This program is free software: you can redistribute it and/or modify
 // it under the terms of the GNU General Public License as published by
@@ -847,7 +847,8 @@ U+99AC\tkHangul\t마:0E
         assert!(generated.contains("('\\u{99AC}', &[\"\\u{b9c8}\"]),"));
         assert!(generated.contains("('\\u{9F8D}', &[\"\\u{b8e1}\", \"\\u{c6a9}\"]),"));
         assert!(generated.contains("pub(crate) static KHANGUL_ALL_READINGS"));
-        assert!(generated.is_ascii());
+        let tables = generated.strip_prefix(super::LICENSE_HEADER).unwrap();
+        assert!(tables.is_ascii());
     }
 
     #[test]

@@ -1,147 +1,147 @@
 {
-  "version": 1,
+  "archive_bytes": 200747684,
+  "archive_date": "2026-12-08",
+  "archive_filename": "전체 내려받기_우리말샘_json_20261208.zip",
+  "archive_member_key": "1634570",
+  "archive_sha256": "c440d0f30eb4cc01a9587c0df905d248241dd5a25146b0b5fd36417572d9f4f0",
   "dictionary": "opendict",
-  "source_url": "https://opendict.korean.go.kr/member/fileDownload",
-  "link_key": "1621592",
-  "archive_filename": "전체 내려받기_우리말샘_json_20261104.zip",
-  "archive_date": "2026-11-04",
-  "archive_sha256": "fabe06cdc30ffdde99f3b58f3525c23d3468f100d5ef5642cc84083cd73795a7",
-  "archive_bytes": 197601983,
-  "record_count": 1246000,
-  "unique_record_count": 1245740,
-  "duplicate_record_count": 260,
-  "shard_count": 25,
-  "terminal_endpoint": 1245609,
-  "archive_member_key": "1621592",
-  "inputs_sha256": "09394cf21e5880a420d93da5cb0d64e23064a387b80f35888afb3fe874b957f5",
+  "duplicate_record_count": 407,
+  "inputs_sha256": "7499a1409745997a0377d8806a80d348fe97ec02d29dd54e435b553959d97b34",
+  "link_key": "1634570",
   "outputs": {
-    "general.tsv": {
-      "sha256": "ed8f03797ce2da4d27be152871bcc249dc8c4430061f79d503541181e4edf598",
-      "rows": 358542,
-      "keys": 356333,
-      "added": 1774,
-      "removed": 9,
-      "changed": 948
-    },
-    "north-korean.tsv": {
-      "sha256": "1c15ad9a81c83901d3212e79bdbecbceaffbe85318214556c1612bddf99ddf53",
-      "rows": 34115,
-      "keys": 34096,
-      "added": 2,
-      "removed": 2,
-      "changed": 0
-    },
-    "dialect.tsv": {
-      "sha256": "43c924519beb6b55143b1c4d261ec50f736d36f1817fcb279ac0cb68a1fa6a6c",
-      "rows": 5726,
-      "keys": 5714,
-      "added": 0,
-      "removed": 0,
-      "changed": 0
-    },
-    "archaic.tsv": {
-      "sha256": "637713ceeaa69ce122f65eba5d89c42bbcdc34de7b6c58066dff029dc33e4549",
-      "rows": 16,
-      "keys": 16,
-      "added": 0,
-      "removed": 0,
-      "changed": 0
-    },
-    "general-aliases.tsv": {
-      "sha256": "fb0e7f590683008ced3b9611a807e7cd3bd068ed219a9f488f66bf278f09a340",
-      "rows": 1560,
-      "keys": 1558,
-      "added": 3,
-      "removed": 4,
-      "changed": 0
-    },
-    "north-korean-aliases.tsv": {
-      "sha256": "f63bb3eca17eff1a5d7d41cd530a36ab526979b415b8fafda9169c092d3220f4",
-      "rows": 10,
-      "keys": 10,
-      "added": 0,
-      "removed": 0,
-      "changed": 0
-    },
-    "dialect-aliases.tsv": {
-      "sha256": "09129435d6d9525cc6e04a1c30d254fbc4489beb51c59acab67878ec4fbe33ba",
-      "rows": 0,
-      "keys": 0,
-      "added": 0,
-      "removed": 0,
-      "changed": 0
-    },
     "archaic-aliases.tsv": {
-      "sha256": "09129435d6d9525cc6e04a1c30d254fbc4489beb51c59acab67878ec4fbe33ba",
-      "rows": 0,
+      "added": 0,
+      "changed": 0,
       "keys": 0,
-      "added": 0,
       "removed": 0,
-      "changed": 0
-    },
-    "general-relations.tsv": {
-      "sha256": "012c8616ac58e800f2614ff5b780f3884129b7eb7c1327c9cf5a1b6426eed6b0",
-      "rows": 2343,
-      "keys": 2335,
-      "added": 3,
-      "removed": 3,
-      "changed": 0
-    },
-    "north-korean-relations.tsv": {
-      "sha256": "e54be37ef5b9e52a7a78e93e1a87590b636011127a77896f39b91b3882091336",
-      "rows": 103,
-      "keys": 103,
-      "added": 0,
-      "removed": 0,
-      "changed": 0
-    },
-    "dialect-relations.tsv": {
-      "sha256": "c6a5a741fd89fd002ef8e333068eb2f2384860fd4327d403107e74ffbc6cd24e",
       "rows": 0,
-      "keys": 0,
-      "added": 0,
-      "removed": 0,
-      "changed": 0
-    },
-    "archaic-relations.tsv": {
-      "sha256": "c6a5a741fd89fd002ef8e333068eb2f2384860fd4327d403107e74ffbc6cd24e",
-      "rows": 0,
-      "keys": 0,
-      "added": 0,
-      "removed": 0,
-      "changed": 0
-    },
-    "general-manifest.jsonl": {
-      "sha256": "ee562cb35bdb800054573621bcb9f164881a63a62b593bd91c1e797808abee9a",
-      "rows": 1560,
-      "keys": 1560,
-      "added": 3,
-      "removed": 4,
-      "changed": 0
-    },
-    "north-korean-manifest.jsonl": {
-      "sha256": "93c767702b2ffc33b20ac6ca3e79f6b434da3c10147a212bdbe50118b83572bc",
-      "rows": 10,
-      "keys": 10,
-      "added": 0,
-      "removed": 0,
-      "changed": 0
-    },
-    "dialect-manifest.jsonl": {
-      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "rows": 0,
-      "keys": 0,
-      "added": 0,
-      "removed": 0,
-      "changed": 0
+      "sha256": "09129435d6d9525cc6e04a1c30d254fbc4489beb51c59acab67878ec4fbe33ba"
     },
     "archaic-manifest.jsonl": {
-      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "rows": 0,
-      "keys": 0,
       "added": 0,
+      "changed": 0,
+      "keys": 0,
       "removed": 0,
-      "changed": 0
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "archaic-relations.tsv": {
+      "added": 0,
+      "changed": 0,
+      "keys": 0,
+      "removed": 0,
+      "rows": 0,
+      "sha256": "c6a5a741fd89fd002ef8e333068eb2f2384860fd4327d403107e74ffbc6cd24e"
+    },
+    "archaic.tsv": {
+      "added": 0,
+      "changed": 0,
+      "keys": 16,
+      "removed": 0,
+      "rows": 16,
+      "sha256": "637713ceeaa69ce122f65eba5d89c42bbcdc34de7b6c58066dff029dc33e4549"
+    },
+    "dialect-aliases.tsv": {
+      "added": 0,
+      "changed": 0,
+      "keys": 0,
+      "removed": 0,
+      "rows": 0,
+      "sha256": "09129435d6d9525cc6e04a1c30d254fbc4489beb51c59acab67878ec4fbe33ba"
+    },
+    "dialect-manifest.jsonl": {
+      "added": 0,
+      "changed": 0,
+      "keys": 0,
+      "removed": 0,
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "dialect-relations.tsv": {
+      "added": 0,
+      "changed": 0,
+      "keys": 0,
+      "removed": 0,
+      "rows": 0,
+      "sha256": "c6a5a741fd89fd002ef8e333068eb2f2384860fd4327d403107e74ffbc6cd24e"
+    },
+    "dialect.tsv": {
+      "added": 0,
+      "changed": 0,
+      "keys": 5714,
+      "removed": 0,
+      "rows": 5726,
+      "sha256": "43c924519beb6b55143b1c4d261ec50f736d36f1817fcb279ac0cb68a1fa6a6c"
+    },
+    "general-aliases.tsv": {
+      "added": 3,
+      "changed": 0,
+      "keys": 1523,
+      "removed": 38,
+      "rows": 1525,
+      "sha256": "186f746897f1fc8550db7a3d16defa6f5843b88d08d9aa30c5df234373b10bea"
+    },
+    "general-manifest.jsonl": {
+      "added": 3,
+      "changed": 0,
+      "keys": 1525,
+      "removed": 38,
+      "rows": 1525,
+      "sha256": "fb0d5cdbd2863befd27d3d8cb2d36c6c413cac20027461230327d27a525bb0e0"
+    },
+    "general-relations.tsv": {
+      "added": 1,
+      "changed": 0,
+      "keys": 2334,
+      "removed": 2,
+      "rows": 2342,
+      "sha256": "7bb129bae7182a49abb57824f1045803b2a3895bcc6d936852f96b4b79beb561"
+    },
+    "general.tsv": {
+      "added": 1981,
+      "changed": 935,
+      "keys": 358295,
+      "removed": 19,
+      "rows": 360562,
+      "sha256": "0ed9024d8936429ab814a7efd4abd4082d58a802f9fe09dff9811e17a17dd7aa"
+    },
+    "north-korean-aliases.tsv": {
+      "added": 0,
+      "changed": 0,
+      "keys": 10,
+      "removed": 0,
+      "rows": 10,
+      "sha256": "f63bb3eca17eff1a5d7d41cd530a36ab526979b415b8fafda9169c092d3220f4"
+    },
+    "north-korean-manifest.jsonl": {
+      "added": 0,
+      "changed": 0,
+      "keys": 10,
+      "removed": 0,
+      "rows": 10,
+      "sha256": "93c767702b2ffc33b20ac6ca3e79f6b434da3c10147a212bdbe50118b83572bc"
+    },
+    "north-korean-relations.tsv": {
+      "added": 0,
+      "changed": 0,
+      "keys": 103,
+      "removed": 0,
+      "rows": 103,
+      "sha256": "e54be37ef5b9e52a7a78e93e1a87590b636011127a77896f39b91b3882091336"
+    },
+    "north-korean.tsv": {
+      "added": 0,
+      "changed": 0,
+      "keys": 34096,
+      "removed": 0,
+      "rows": 34115,
+      "sha256": "1c15ad9a81c83901d3212e79bdbecbceaffbe85318214556c1612bddf99ddf53"
     }
-  }
+  },
+  "record_count": 1268993,
+  "shard_count": 26,
+  "source_url": "https://opendict.korean.go.kr/member/fileDownload",
+  "terminal_endpoint": 1268091,
+  "unique_record_count": 1268586,
+  "version": 1
 }

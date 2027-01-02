@@ -1,5 +1,5 @@
 // Gukhanmun: Bundled Standard Korean Language Dictionary for Gukhanmun.
-// Copyright (C) 2026  Hong Minhee
+// Copyright (C) 2026–2027  Hong Minhee
 //
 // This program is free software: you can redistribute it and/or modify
 // it under the terms of the GNU General Public License as published by
@@ -18,7 +18,10 @@ use std::fs;
 use std::io::Write;
 
 use assert_cmd::Command;
-use gukhanmun_core::{HanjaDictionary, RenderMode, convert_plain_text};
+use gukhanmun_core::{
+    EngineOptions, HanjaDictionary, RenderMode, SegmentationStrategy, convert_plain_text,
+    convert_plain_text_with_options,
+};
 use gukhanmun_stdict::extract::{ExtractStats, extract_json_reader_to_tsv};
 use proptest::prelude::*;
 use tempfile::tempdir;
@@ -612,6 +615,75 @@ fn synthetic_json() -> &'static str {
 }
 
 #[test]
+fn extracts_verified_equ_spellings_and_guarded_source_corrections() {
+    let item = |id: u64, word: &str, spelling: &str, language: &str| {
+        serde_json::json!({
+            "target_code": id,
+            "word_info": {
+                "word": word,
+                "word_unit": "단어",
+                "original_language_info": [
+                    {"original_language": spelling, "language_type": language}
+                ]
+            }
+        })
+    };
+    let cases = [
+        (432394, "봉쇄", "封<equ>鎖</equ>", "封鎖", "봉쇄"),
+        (23828, "고식05", "苦<equ>焹</equ>", "苦𧄹", "고식"),
+        (233937, "영정06", "䴇<equ>龚</equ>", "䴇𩾚", "영정"),
+        (270804, "이-후03", "李<equ>껶</equ>", "李𪻶", "이후"),
+        (379699, "활고자02", "活<equ>냜</equ>子", "活𫃜子", "활고자"),
+        (
+            244060,
+            "요분01",
+            "妖<equ>\u{E004}</equ>",
+            "妖\u{E004}",
+            "요분",
+        ),
+        (
+            201161,
+            "순장-정과",
+            "<equ>\u{E005}</equ>杖正果",
+            "\u{E005}杖正果",
+            "순장정과",
+        ),
+        (
+            29428,
+            "공어05",
+            "<equ>\u{E000}</equ>魚",
+            "\u{E000}魚",
+            "공어",
+        ),
+    ];
+    for (id, word, spelling, key, reading) in cases {
+        let dump = serde_json::json!({"channel": {"item": [item(id, word, spelling, "한자")]}});
+        let mut output = Vec::new();
+        extract_json_reader_to_tsv(dump.to_string().as_bytes(), &mut output).unwrap();
+        let output = String::from_utf8(output).unwrap();
+        assert_eq!(
+            output.lines().skip(1).collect::<Vec<_>>(),
+            [format!("{key}\t{reading}\tfalse\tfalse\t\t\t{id}")],
+        );
+    }
+
+    let dump = serde_json::json!({"channel": {"item": [
+        item(999999, "고식", "苦<equ>焹</equ>", "한자"),
+        item(23828, "고식", "苦<equ>焹</equ>", "고유어"),
+        item(23828, "고식", "苦<equ>焹</equ>子", "한자"),
+        item(23828, "고식", "苦𧄹", "한자")
+    ]}});
+    let mut output = Vec::new();
+    let stats = extract_json_reader_to_tsv(dump.to_string().as_bytes(), &mut output).unwrap();
+    assert_eq!(stats.skipped_items, 3);
+    let output = String::from_utf8(output).unwrap();
+    assert_eq!(
+        output.lines().skip(1).collect::<Vec<_>>(),
+        ["苦𧄹\t고식\tfalse\tfalse\t\t\t23828"]
+    );
+}
+
+#[test]
 fn candidate_extraction_is_order_independent_and_unions_source_records() {
     let item = |id: u64, word: &str| serde_json::json!({"target_code":id,"word_info":{"word":word,"word_unit":"단어","original_language_info":[{"original_language":"東京","language_type":"한자"}]}});
     let items = vec![item(100, "동경"), item(101, "도쿄"), item(102, "동경")];
@@ -936,8 +1008,9 @@ fn bundled_source_phrases_preserve_candidates_and_stream_boundaries() {
     assert!(!dictionary.phrase_evidence().unwrap().rules.is_empty());
     let cases = [
         ("無條件降服", "무조건항복"),
-        ("無條件降服하다", "무조건항복하다"),
-        ("無條件 降服하다", "무조건 항복하다"),
+        // The December dump supplies the base phrase but no subheadword link.
+        ("無條件降服하다", "무조건강복하다"),
+        ("無條件 降服하다", "무조건 강복하다"),
         ("무조건 降服", "무조건 항복"),
         ("無條件 항복", "무조건 항복"),
         ("車間距離", "차간거리"),
@@ -1012,4 +1085,43 @@ fn bundled_phrase_index_is_shared_through_dictionary_wrappers() {
             .index
             .unwrap()
     ));
+}
+
+#[test]
+fn lattice_prefers_the_later_last_segment_on_ties() {
+    let dict = gukhanmun_stdict::ko_kr();
+    let opts = EngineOptions {
+        segmentation: SegmentationStrategy::Lattice,
+        ..EngineOptions::default()
+    };
+
+    // https://github.com/dahlia/gukhanmun/issues/93
+    let cases = vec![("靑年代表", "청년대표"), ("老年會", "노년회")];
+
+    for (input, expected) in cases {
+        assert_eq!(
+            convert_plain_text_with_options(input, dict, RenderMode::HangulOnly, opts),
+            expected,
+            "{input}",
+        )
+    }
+}
+
+#[test]
+fn lattice_streaming_matches_one_shot_with_bundled_entries() {
+    use gukhanmun_core::{Engine, InputToken, PlainScopeData, render_tokens, write_plain_text};
+
+    let dict = gukhanmun_stdict::ko_kr();
+    let input = "禱請札翰林苑花底土版殿上谷風紙重層積水亭戶樞要所用談論訟卦兆物中에서 확인했다.";
+    let mut engine = Engine::<PlainScopeData, _>::new(dict);
+    let mut output = Vec::new();
+    for ch in input.chars() {
+        output.extend(engine.push_token(InputToken::Text(ch.to_string())));
+    }
+    output.extend(engine.finish());
+
+    assert_eq!(
+        write_plain_text(render_tokens(output, RenderMode::HangulOnly)),
+        convert_plain_text(input, dict, RenderMode::HangulOnly)
+    );
 }

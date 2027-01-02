@@ -1,5 +1,5 @@
 // Gukhanmun: Particle selection and streaming regression tests.
-// Copyright (C) 2026  Hong Minhee
+// Copyright (C) 2026–2027  Hong Minhee
 //
 // This program is free software: you can redistribute it and/or modify
 // it under the terms of the GNU General Public License as published by
@@ -325,11 +325,23 @@ fn flush_finish_and_scope_finality() {
 #[test]
 fn bounded_stream_emits_early_and_keeps_four_extra_scalars() {
     let dict = dictionary("도쿄", "동경");
-    for input in [
-        "東京을아아아아아아아아아아아아아아아",
-        "아아아아아아아아아아아아아아아아아아",
+    for (segmentation, input) in [
+        (
+            SegmentationStrategy::Eager,
+            "東京을아아아아아아아아아아아아아아아",
+        ),
+        (
+            SegmentationStrategy::Lattice,
+            "아아아아아아아아아아아아아아아아아아",
+        ),
     ] {
-        let mut engine = Engine::<PlainScopeData, _>::new(&dict);
+        let mut engine = Engine::<PlainScopeData, _>::with_options(
+            &dict,
+            EngineOptions {
+                segmentation,
+                ..EngineOptions::default()
+            },
+        );
         assert!(!engine.push_token(InputToken::Text(input.into())).is_empty());
         assert!(engine.buffered_chars() <= dict.max_word_chars().unwrap() + 4);
     }
