@@ -1924,8 +1924,8 @@ Xinzhou[新洲]區	신저우구	false	false			1542494
 丁香꽃	정향꽃	false	false			507609
 丁香나무	정향나무	false	false			480186,483791
 丁香풀	정향풀	false	false			544373
-丁髷	존마게	false	false	0		1339821
-丁髷	촌마게	false	false	1		1339546
+丁髷	존마게	false	false	1		1339821
+丁髷	촌마게	false	false	0		1339546
 丁鴻進	정홍진	false	false			269653
 七	칠	false	false			297611,367707,370845
 七一	나나이치	false	false			1254322
@@ -2883,8 +2883,8 @@ Xinzhou[新洲]區	신저우구	false	false			1542494
 三寶山	삼보산	false	false			1446246
 三寶林	삼보림	false	false			425240
 三寶淨財	삼보정재	false	false			695268
-三寸	산슨	false	false	1		1254191
-三寸	삼촌	false	false	0		335626,692673,1622298
+三寸	산슨	false	false	0		1254191
+三寸	삼촌	false	false	1		335626,692673,1622298
 三寸不律	삼촌불률	false	false			388407
 三寸宅	삼촌댁	false	false			190878
 三寸舌	삼촌설	false	false			191101
@@ -6674,8 +6674,8 @@ Xinzhou[新洲]區	신저우구	false	false			1542494
 下長面	하장면	false	false			1397225
 下門	하문	false	false			315079
 下間	하간	false	false			512534
-下關	시모노세키	false	false	0		209028
-下關	하관	false	false	1		365465
+下關	시모노세키	false	false	1		209028
+下關	하관	false	false	0		365465
 下關市	시모노세키시	false	false			1397726
 下關港	시모노세키항	false	false			1483438
 下阿	하아	false	false			1500373
@@ -13461,8 +13461,8 @@ Xinzhou[新洲]區	신저우구	false	false			1542494
 乾杯辭	건배사	false	false			1626960
 乾杯酒	건배주	false	false			649123
 乾杯하다	건배하다	false	false			450139
-乾板	간판	false	false	1		412479
-乾板	건판	false	false	0		3796,32766
+乾板	간판	false	false	0		412479
+乾板	건판	false	false	1		3796,32766
 乾果	건과	false	false			82564,589687
 乾果場	건과장	false	false			376451
 乾果實	건과실	false	false			977227
@@ -13534,8 +13534,8 @@ Xinzhou[新洲]區	신저우구	false	false			1542494
 乾無花果	건무화과	false	false			804744
 乾熱	건열	false	false			82069
 乾熱法	건열법	false	false			1257234
-乾燥	간조	false	false	1		412426
-乾燥	건조	false	false	0		331154,334416,337679,902681
+乾燥	간조	false	false	0		412426
+乾燥	건조	false	false	1		331154,334416,337679,902681
 乾燥劑	건조제	false	false			404231,407593
 乾燥卵	건조란	false	false			413099
 乾燥品	건조품	false	false			83253
@@ -13674,8 +13674,8 @@ Xinzhou[新洲]區	신저우구	false	false			1542494
 乾花	건화	false	false			82918
 乾苔	건태	false	false			597949
 乾苗板	건묘판	false	false			902589
-乾草	간초	false	false	1		559773
-乾草	건초	false	false	0		560424
+乾草	간초	false	false	0		559773
+乾草	건초	false	false	1		560424
 乾草原	건초원	false	false			486976
 乾草地	건초지	false	false			902737
 乾草型	건초형	false	false			902745
@@ -13968,8 +13968,8 @@ Xinzhou[新洲]區	신저우구	false	false			1542494
 亂斫하다	난작하다	false	false			10127,36831
 亂日	난일	false	false			416295
 亂時	난시	false	false			111302
-亂暴	난포	false	false	1		490424
-亂暴	난폭	false	false	0		113452
+亂暴	난포	false	false	0		490424
+亂暴	난폭	false	false	1		113452
 亂暴化	난폭화	false	false			1016914
 亂暴化되다	난폭화되다	false	false			1016915
 亂暴化하다	난폭화하다	false	false			1016916
@@ -18090,8 +18090,8 @@ Xinzhou[新洲]區	신저우구	false	false			1542494
 人負	인부	false	false			252874
 人貴	인귀	false	false			20821,51898
 人貴하다	인귀하다	false	false			480060,483513
-人質	인지	false	false	1		250031,1268717
-人質	인질	false	false	0		19502,51450,1200678,1582063
+人質	인지	false	false	0		250031,1268717
+人質	인질	false	false	1		19502,51450,1200678,1582063
 人質劇	인질극	false	false			250457
 人質犯	인질범	false	false			596345
 人跡	인적	false	false			431954
@@ -23264,8 +23264,8 @@ Xinzhou[新洲]區	신저우구	false	false			1542494
 使喚	사환	false	false			13583,44036
 使喚꾼	사환꾼	false	false			461424
 使喚하다	사환하다	false	false			188377
-使嗾	사수	false	false	1		387643
-使嗾	사주	false	false	0		186319
+使嗾	사수	false	false	0		387643
+使嗾	사주	false	false	1		186319
 使嗾者	사주자	false	false			351456
 使嗾說	사주설	false	false			958574
 使嗾하다	사수하다	false	false	1		424349
@@ -24930,8 +24930,8 @@ Xinzhou[新洲]區	신저우구	false	false			1542494
 保守誌	보수지	false	false			663406
 保守黨	보수당	false	false			368680,372086,1219781
 保守하다	보수하다	false	false			11828,42594
-保安	보안	false	false	0		11155,42777,1433902
-保安	호안	false	false	1		1126362
+保安	보안	false	false	1		11155,42777,1433902
+保安	호안	false	false	0		1126362
 保安中	보안중	false	false			1465044
 保安初	보안초	false	false			1465045
 保安化	보안화	false	false			974508
@@ -32206,8 +32206,8 @@ Xinzhou[新洲]區	신저우구	false	false			1542494
 光新中	광신중	false	false			1500888
 光新高	광신고	false	false			1500886
 光日	광일	false	false			95604
-光明	고묘	false	false	1		1301246
-光明	광명	false	false	0		404403,407674,410982,414487,1462150,1470903,1481181,1484005
+光明	고묘	false	false	0		1301246
+光明	광명	false	false	1		404403,407674,410982,414487,1462150,1470903,1481181,1484005
 光明丹	광명단	false	false			95578
 光明佛	광명불	false	false			95580
 光明天	광명천	false	false			662973
@@ -47442,8 +47442,8 @@ Xinzhou[新洲]區	신저우구	false	false			1542494
 前路奉導	전로봉도	false	false			265514
 前蹕	전필	false	false			267161
 前蹤	전종	false	false			470283
-前身	마에미	false	false	1		1254349
-前身	전신	false	false	0		333151,336502,337997
+前身	마에미	false	false	0		1254349
+前身	전신	false	false	1		333151,336502,337997
 前身裏癖	마에미우라쿠세	false	false			1254351
 前身頃	마에미고로	false	false			1254350
 前軀	전구	false	false			1214405
@@ -49069,8 +49069,8 @@ Xinzhou[新洲]區	신저우구	false	false			1542494
 力品天神	역품천신	false	false			392701
 力器	역기	false	false			226933
 力場	역장	false	false			576556
-力士	리키시	false	false	1		1319598
-力士	역사	false	false	0		228634
+力士	리키시	false	false	0		1319598
+力士	역사	false	false	1		228634
 力士級	역사급	false	false			228653
 力學	역학	false	false			229121,539982,699290
 力學界	역학계	false	false			1099168,1133327
@@ -51036,8 +51036,8 @@ Xinzhou[新洲]區	신저우구	false	false			1542494
 勝訴하다	승소하다	false	false			574254
 勝論	승론	false	false			353992
 勝論派	승론파	false	false			209389
-勝負	쇼부	false	false	1		1512812
-勝負	승부	false	false	0		463844
+勝負	쇼부	false	false	0		1512812
+勝負	승부	false	false	1		463844
 勝負士	승부사	false	false			628091
 勝負手	승부수	false	false			500747
 勝負欲	승부욕	false	false			662666
@@ -51928,8 +51928,8 @@ Xinzhou[新洲]區	신저우구	false	false			1542494
 包谷式	포곡식	false	false			838725
 包銀	포은	false	false			548844
 包領	포령	false	false			312205
-包頭	바오터우	false	false	0		348550
-包頭	포두	false	false	1		311591
+包頭	바오터우	false	false	1		348550
+包頭	포두	false	false	0		311591
 包頭連배추	포도련배추	false	false	1		311149
 包頭連배추	포두련배추	false	false	0		438617
 包가지	폿가지	false	false			311843
@@ -52455,8 +52455,8 @@ Xinzhou[新洲]區	신저우구	false	false			1542494
 北山面	북산면	false	false			1389662
 北岳	북악	false	false			11305,43665,64698
 北岳中	북악중	false	false			1500388
-北岳山	기타다케산	false	false	1		110116
-北岳山	북악산	false	false	0		534178
+北岳山	기타다케산	false	false	0		110116
+北岳山	북악산	false	false	1		534178
 北岳神舞	북악신무	false	false			1091089
 北岸	북안	false	false			534179
 北峰山	북봉산	false	false			1415547
@@ -52770,8 +52770,8 @@ Xinzhou[新洲]區	신저우구	false	false			1542494
 北邊里	북변리	false	false			1407217,1429388
 北邙	북망	false	false			1709424
 北邙客	북망객	false	false			598840
-北邙山	베이망산	false	false	1		422721
-北邙山	북망산	false	false	0		11133,43453
+北邙山	베이망산	false	false	0		422721
+北邙山	북망산	false	false	1		11133,43453
 北邙山川	북망산천	false	false			176211
 北郊	북교	false	false			11855,42407
 北部	북부	false	false			11239,43564,177023,1446022,1448270,1463015,1489331
@@ -54351,8 +54351,8 @@ Xinzhou[新洲]區	신저우구	false	false			1542494
 半暗部	반암부	false	false			532725
 半曇	반담	false	false			162914
 半曲蔘	반곡삼	false	false			916063
-半月	반월	false	false	0		9000,41809,64033,1458448,1471332,1473941,1481543,1483054,1483654,1485390,1490383
-半月	한쓰키	false	false	1		1254264
+半月	반월	false	false	1		9000,41809,64033,1458448,1471332,1473941,1481543,1483054,1483654,1485390,1490383
+半月	한쓰키	false	false	0		1254264
 半月刀	반월도	false	false			495861
 半月刊	반월간	false	false			162263
 半月初	반월초	false	false			1491800
@@ -55822,8 +55822,8 @@ Xinzhou[新洲]區	신저우구	false	false			1542494
 南昌川	남창천	false	false			1633370
 南昌市	난창시	false	false			1410559
 南昌里	남창리	false	false			1399914,1507013
-南明	난밍	false	false	1		1541695
-南明	남명	false	false	0		113908,1483011
+南明	난밍	false	false	0		1541695
+南明	남명	false	false	1		113908,1483011
 南明初	남명초	false	false			1462169
 南明區	난밍구	false	false			1541694
 南明泉和尙頌證道歌	남명천화상송증도가	false	false			1158073
@@ -60695,8 +60695,8 @@ Xinzhou[新洲]區	신저우구	false	false			1542494
 古世	고세	false	false			3932,32901
 古丘	고구	false	false			478263,481467
 古事	고사	false	false			524365
-古事記	고사기	false	false	1		413791
-古事記	고지키	false	false	0		90438
+古事記	고사기	false	false	0		413791
+古事記	고지키	false	false	1		90438
 古云	고운	false	false			1467214
 古云里	고운리	false	false			1394392
 古井	고정	false	false			1485538
@@ -62174,8 +62174,8 @@ Xinzhou[新洲]區	신저우구	false	false			1542494
 右坊樂	우방악	false	false			241561
 右坊舞	우방무	false	false			241560
 右場周	우장주	false	false			1338863
-右大臣	우다이진	false	false	1		1292064
-右大臣	우대신	false	false	0		238117,1292065
+右大臣	우다이진	false	false	0		1292064
+右大臣	우대신	false	false	1		238117,1292065
 右契	우계	false	false			238968
 右姓	우성	false	false			504410
 右室	우실	false	false			357644
@@ -69206,8 +69206,8 @@ Xinzhou[新洲]區	신저우구	false	false			1542494
 喪明	상명	false	false			12857,43894
 喪明之痛	상명지통	false	false			424867
 喪明하다	상명하다	false	false			12858,43895
-喪服	모후쿠	false	false	1		1285584
-喪服	상복	false	false	0		190209
+喪服	모후쿠	false	false	0		1285584
+喪服	상복	false	false	1		190209
 喪服制	상복제	false	false			1028020
 喪期	상기	false	false			191352
 喪杖	상장	false	false			425253
@@ -83000,9 +83000,9 @@ Xinzhou[新洲]區	신저우구	false	false			1542494
 大吉日	대길일	false	false			454831
 大吉里	대길리	false	false			1426608
 大吉하다	대길하다	false	false			125256
-大同	다이도	false	false	1		1119441
+大同	다이도	false	false	0		1119441
 大同	다퉁	false	false	0		1456777,1504244
-大同	대동	false	false	0		124148,124149,441611,445065,448060,448631,1049964,1050567,1452614,1484508,1494719
+大同	대동	false	false	1		124148,124149,441611,445065,448060,448631,1049964,1050567,1452614,1484508,1494719
 大同之役	대동지역	false	false			125030
 大同之患	대동지환	false	false			125032
 大同之論	대동지론	false	false			125029
@@ -84485,8 +84485,8 @@ Xinzhou[新洲]區	신저우구	false	false			1542494
 大甫	대보	false	false			1469903,1481075
 大甫里	대보리	false	false			1407528
 大甫面	대보면	false	false			1469902
-大田	다톈	false	false	1		1532426
-大田	대전	false	false	0		124873,1427433,1467062,1467932,1468488,1471246,1471523,1474270,1475308,1480674,1480968,1481217,1483293
+大田	다톈	false	false	0		1532426
+大田	대전	false	false	1		124873,1427433,1467062,1467932,1468488,1471246,1471523,1474270,1475308,1480674,1480968,1481217,1483293
 大田區	오타구	false	false			1391863
 大田圈	대전권	false	false			1437843
 大田大	대전대	false	false			1389969
@@ -85561,8 +85561,8 @@ Xinzhou[新洲]區	신저우구	false	false			1542494
 大阜島	대부도	false	false			565109
 大阜島냉이	대부도냉이	false	false			125288
 大阜面	대부면	false	false			1424837
-大阪	대판	false	false	1		128339
-大阪	오사카	false	false	0		234948
+大阪	대판	false	false	0		128339
+大阪	오사카	false	false	1		234948
 大阪場所	오사카바쇼	false	false			1319649
 大阪府	오사카부	false	false			467009
 大防	대방	false	false			552017,555290
@@ -91513,8 +91513,8 @@ Xinzhou[新洲]區	신저우구	false	false			1542494
 婦人네	부인네	false	false			944627
 婦公	부공	false	false			496996
 婦功	부공	false	false			11449,42913
-婦女	부네	false	false	1		11694,42217,1685182
-婦女	부녀	false	false	0		174314
+婦女	부네	false	false	0		11694,42217,1685182
+婦女	부녀	false	false	1		174314
 婦女上寺	부녀상사	false	false			174318
 婦女子	부녀자	false	false			174319
 婦女層	부녀층	false	false			635806
@@ -94272,8 +94272,8 @@ Xinzhou[新洲]區	신저우구	false	false			1542494
 安富하다	안부하다	false	false			354968
 安寢	안침	false	false			354950
 安寢하다	안침하다	false	false			218100
-安寧	안네이	false	false	1		1290790
-安寧	안녕	false	false	0		218409,465137,1495050,1506608,1510023,1514328,1535952,1537766,1539594,1573965,1594920,1612388,1617285,1628297,1649062
+安寧	안네이	false	false	0		1290790
+安寧	안녕	false	false	1		218409,465137,1495050,1506608,1510023,1514328,1535952,1537766,1539594,1573965,1594920,1612388,1617285,1628297,1649062
 安寧	안닝	false	false	0		1533643
 安寧區	안닝구	false	false			1533648
 安寧感	안녕감	false	false			1217461
@@ -97543,8 +97543,8 @@ Xinzhou[新洲]區	신저우구	false	false			1542494
 家統	가통	false	false			75202
 家繼	가계	false	false			485852
 家翁	가옹	false	false			2710,32718
-家老	가로	false	false	0		522627
-家老	카로	false	false	1		1316299
+家老	가로	false	false	1		522627
+家老	카로	false	false	0		1316299
 家聲	가성	false	false			74808
 家職	가직	false	false			75448
 家臣	가신	false	false			2712,32720,1324012
@@ -101240,8 +101240,8 @@ Xinzhou[新洲]區	신저우구	false	false			1542494
 將蜂	장봉	false	false			262777
 將計就計	장계취계	false	false			579835
 將計就計하다	장계취계하다	false	false			506298
-將軍	쇼군	false	false	1		204374
-將軍	장군	false	false	0		20199,52022,66772,69818,71576,72010,72283,72710,258374,258375,1427263,1491949
+將軍	쇼군	false	false	0		204374
+將軍	장군	false	false	1		20199,52022,66772,69818,71576,72010,72283,72710,258374,258375,1427263,1491949
 將軍仙人掌	장군선인장	false	false			1432628
 將軍像	장군상	false	false			432749
 將軍冢	장군총	false	false			543169
@@ -103707,8 +103707,8 @@ Xinzhou[新洲]區	신저우구	false	false			1542494
 小黑山島	소흑산도	false	false			201924
 小點	소점	false	false			389347
 小黨	소당	false	false			389488
-小鼓	고쓰즈미	false	false	1		1253304
-小鼓	소고	false	false	0		332237,335700
+小鼓	고쓰즈미	false	false	0		1253304
+小鼓	소고	false	false	1		332237,335700
 小鼓室棘	소고실극	false	false			821574
 小鼓舞	소고무	false	false			425710
 小鼓놀이	소고놀이	false	false			499556
@@ -106103,8 +106103,8 @@ Xinzhou[新洲]區	신저우구	false	false			1542494
 山梗菜	산경채	false	false			1135915
 山梨	산리	false	false	1		479259,482731
 山梨	야마나시	false	false	0		1437108
-山梨縣	산리현	false	false	1		1415109
-山梨縣	야마나시현	false	false	0		539059
+山梨縣	산리현	false	false	0		1415109
+山梨縣	야마나시현	false	false	1		539059
 山棚	산붕	false	false			351301
 山棚戲	산붕희	false	false			387802
 山棚戲하다	산붕희하다	false	false			185141
@@ -108608,8 +108608,8 @@ Xinzhou[新洲]區	신저우구	false	false			1542494
 左坊差備	좌방차비	false	false			275941
 左坊樂	좌방악	false	false			397867
 左坊舞	좌방무	false	false			275939
-左大臣	사다이진	false	false	1		1292062
-左大臣	좌대신	false	false	0		275460,1292063
+左大臣	사다이진	false	false	0		1292062
+左大臣	좌대신	false	false	1		275460,1292063
 左契	좌계	false	false			274959
 左宗棠	좌종당	false	false			277970
 左官律	좌관율	false	false			1296722
@@ -109866,8 +109866,8 @@ Xinzhou[新洲]區	신저우구	false	false			1542494
 布敎師	포교사	false	false			310119
 布敎用	포교용	false	false			666123
 布敎하다	포교하다	false	false			548864
-布施	보시	false	false	0		11923,42668
-布施	포시	false	false	1		312226
+布施	보시	false	false	1		11923,42668
+布施	포시	false	false	0		312226
 布施攝	보시섭	false	false			422828
 布施波羅蜜	보시바라밀	false	false			590584
 布施돈	보싯돈	false	false			349687
@@ -110817,8 +110817,8 @@ Xinzhou[新洲]區	신저우구	false	false			1542494
 幎目	멱목	false	false			494601
 幏布	가포	false	false			960975
 幕	막	false	false			2623,31158,567500
-幕下	마쿠시타	false	false	1		1319855
-幕下	막하	false	false	0		1132,40038,589899
+幕下	마쿠시타	false	false	0		1319855
+幕下	막하	false	false	1		1132,40038,589899
 幕中	막중	false	false			145822
 幕僚	막료	false	false			514642,518906
 幕內	마쿠노우치	false	false			1319969
@@ -113358,8 +113358,8 @@ Xinzhou[新洲]區	신저우구	false	false			1542494
 廂軍	상군	false	false			572404,1048198
 廈屋	하옥	false	false			315091
 廈氈	하전	false	false			27138,58961
-廈門	샤먼	false	false	0		352416
-廈門	하문	false	false	1		315081
+廈門	샤먼	false	false	1		352416
+廈門	하문	false	false	0		315081
 廈門大	샤먼대	false	false			1667146
 廈門市	샤먼시	false	false			1532441
 廉	염	false	false			230369,576859
@@ -114369,8 +114369,8 @@ Xinzhou[新洲]區	신저우구	false	false			1542494
 廣遼	광료	false	false			95411
 廣遼하다	광료하다	false	false			95412
 廣里	광리	false	false			1411734
-廣野	광야	false	false	0		95300,1545771
-廣野	히로노	false	false	1		1439079
+廣野	광야	false	false	1		95300,1545771
+廣野	히로노	false	false	0		1439079
 廣野町	히로노정	false	false			1439078
 廣量	광량	false	false			377875
 廣量하다	광량하다	false	false			95394
@@ -114684,8 +114684,8 @@ Xinzhou[新洲]區	신저우구	false	false			1542494
 延還拂運賃	연환불운임	false	false			466526
 延邊	연변	false	false	1		227822
 延邊	옌볜	false	false	0		466656
-延長	엔초	false	false	1		1121700
-延長	연장	false	false	0		405745,409290,411222,411681,411817
+延長	엔초	false	false	0		1121700
+延長	연장	false	false	1		405745,409290,411222,411681,411817
 延長分	연장분	false	false			1101153
 延長器	연장기	false	false			681313,797110
 延長川	연장천	false	false			228504
@@ -123801,8 +123801,8 @@ Xinzhou[新洲]區	신저우구	false	false			1542494
 恪踐하다	각천하다	false	false			76321
 恪遵	각준	false	false			522889
 恪遵하다	각준하다	false	false			412315
-恫喝	동갈	false	false	0		133857
-恫喝	통갈	false	false	1		303652
+恫喝	동갈	false	false	1		133857
+恫喝	통갈	false	false	0		303652
 恫喝하다	동갈하다	false	false			133858
 恬不爲愧	염불위괴	false	false			229487
 恬嬉	염희	false	false			393001
@@ -128515,8 +128515,8 @@ Xinzhou[新洲]區	신저우구	false	false			1542494
 懷春하다	회춘하다	false	false			440315
 懷月	회월	false	false			550763
 懷枝	회지	false	false			1183822
-懷柔	화이러우	false	false	1		1412645
-懷柔	회유	false	false	0		477327
+懷柔	화이러우	false	false	0		1412645
+懷柔	회유	false	false	1		477327
 懷柔型	회유형	false	false			975366
 懷柔性	회유성	false	false			638357
 懷柔的	회유적	false	false			1216986
@@ -136478,8 +136478,8 @@ Xinzhou[新洲]區	신저우구	false	false			1542494
 探究거리	탐굿거리	false	false			1129612
 探究되다	탐구되다	false	false			437415
 探究하다	탐구하다	false	false			547869
-探索	탄쒀	false	false	1		1469544
-探索	탐색	false	false	0		301690
+探索	탄쒀	false	false	0		1469544
+探索	탐색	false	false	1		301690
 探索像	탐색상	false	false			1107304
 探索戰	탐색전	false	false			364107
 探索救助	탐색구조	false	false			301694
@@ -137075,8 +137075,8 @@ Xinzhou[新洲]區	신저우구	false	false			1542494
 推擧하다	추거하다	false	false			24366,55904
 推故	추고	false	false			295051
 推故하다	추고하다	false	false			295052
-推敲	추고	false	false	1		295046
-推敲	퇴고	false	false	0		303890
+推敲	추고	false	false	0		295046
+推敲	퇴고	false	false	1		303890
 推敲하다	퇴고하다	false	false			303891
 推數	추수	false	false			295818
 推數하다	추수하다	false	false			473825
@@ -141103,8 +141103,8 @@ Xinzhou[新洲]區	신저우구	false	false			1542494
 改名하다	개명하다	false	false			79507
 改命	개명	false	false			486517
 改命하다	개명하다	false	false			376099
-改善	가이젠	false	false	1		671076
-改善	개선	false	false	0		523295,671075
+改善	가이젠	false	false	0		671076
+改善	개선	false	false	1		523295,671075
 改善主義	개선주의	false	false			449831
 改善劑	개선제	false	false			929896
 改善勢	개선세	false	false			1103714
@@ -144771,8 +144771,8 @@ Xinzhou[新洲]區	신저우구	false	false			1542494
 文彦博	문언박	false	false			157519
 文彩	문채	false	false			9302,40651,64436
 文徵明	문징명	false	false			495287
-文德	몬토쿠	false	false	1		1291348
-文德	문덕	false	false	0		9215,40558,1056014,1427671,1466139,1476767,1481183,1481677,1491922,1495929
+文德	몬토쿠	false	false	0		1291348
+文德	문덕	false	false	1		9215,40558,1056014,1427671,1466139,1476767,1481183,1481677,1491922,1495929
 文德之舞	문덕지무	false	false			157495
 文德初	문덕초	false	false			1454447
 文德曲	문덕곡	false	false			331761,335192
@@ -146520,8 +146520,8 @@ Xinzhou[新洲]區	신저우구	false	false			1542494
 新年辭	신년사	false	false			354090
 新年맞이	신년맞이	false	false			1100932
 新幹會	신간회	false	false			354066
-新幹線	신간선	false	false	1		210181
-新幹線	신칸센	false	false	0		212339
+新幹線	신간선	false	false	0		210181
+新幹線	신칸센	false	false	1		212339
 新幻影主義	신환영주의	false	false			1289171
 新庄	신장	false	false			1490417
 新庄里	신장리	false	false			1400685,1407276
@@ -149522,8 +149522,8 @@ Xinzhou[新洲]區	신저우구	false	false			1542494
 日潮力	일조력	false	false			1310925
 日潮期	일조기	false	false			1310924
 日烏	일오	false	false			432208
-日照	르자오	false	false	1		1638374
-日照	일조	false	false	0		579422
+日照	르자오	false	false	0		1638374
+日照	일조	false	false	1		579422
 日照市	르자오시	false	false			1638375
 日照時	일조시	false	false			469050
 日照權	일조권	false	false			253469
@@ -149622,8 +149622,8 @@ Xinzhou[新洲]區	신저우구	false	false			1542494
 日角	일각	false	false			250054
 日計	일계	false	false			406084,409561
 日計表	일계표	false	false			542294
-日記	닛키	false	false	1		1270375
-日記	일기	false	false	0		20563,51676,67062,1594577,1616945,1629618
+日記	닛키	false	false	0		1270375
+日記	일기	false	false	1		20563,51676,67062,1594577,1616945,1629618
 日記冊	일기책	false	false			252951
 日記型	일기형	false	false			1130751
 日記帳	일기장	false	false			20566,51679,1568968,1615565
@@ -153621,8 +153621,8 @@ Xinzhou[新洲]區	신저우구	false	false			1542494
 暴吏	포리	false	false	1		309701
 暴吏	폭리	false	false	0		310994
 暴吐	폭토	false	false			1369541
-暴君	포군	false	false	1		512234
-暴君	폭군	false	false	0		27554,59207
+暴君	포군	false	false	0		512234
+暴君	폭군	false	false	1		27554,59207
 暴君的	폭군적	false	false			861137
 暴君龍	폭군룡	false	false			365127
 暴喘	폭천	false	false			312266
@@ -153639,8 +153639,8 @@ Xinzhou[新洲]區	신저우구	false	false			1542494
 暴客	폭객	false	false			585674
 暴富	폭부	false	false			311621
 暴寒	폭한	false	false			309502
-暴徒	포도	false	false	1		310763
-暴徒	폭도	false	false	0		585691
+暴徒	포도	false	false	0		310763
+暴徒	폭도	false	false	1		585691
 暴徒化	폭도화	false	false			1006943
 暴徒化되다	폭도화되다	false	false			1006944
 暴徒꾼	폭도꾼	false	false			790084
@@ -159587,8 +159587,8 @@ Xinzhou[新洲]區	신저우구	false	false			1542494
 本還入	본환입	false	false			173133
 本邊	본변	false	false			497150
 本邦	본방	false	false			533778
-本部	모토부	false	false	1		1438511
-本部	본부	false	false	0		386601
+本部	모토부	false	false	0		1438511
+本部	본부	false	false	1		386601
 本部席	본부석	false	false			570653
 本部班	본부반	false	false			174486
 本部町	모토부정	false	false			1438510
@@ -159916,8 +159916,8 @@ Xinzhou[新洲]區	신저우구	false	false			1542494
 朱陳之好	주진지호	false	false			275817
 朱陽	주양	false	false			1488084
 朱陽里	주양리	false	false			1488083
-朱雀	스자쿠	false	false	1		1291356
-朱雀	주작	false	false	0		23359,53903
+朱雀	스자쿠	false	false	0		1291356
+朱雀	주작	false	false	1		23359,53903
 朱雀大路	주작대로	false	false			1291276
 朱雀山	주작산	false	false			1406904
 朱雀旗	주작기	false	false			369953,373324
@@ -161345,8 +161345,8 @@ Xinzhou[新洲]區	신저우구	false	false			1542494
 東北間	동북간	false	false			529234
 東北風	동북풍	false	false			133884
 東北쪽	동북쪽	false	false			38693
-東區	동구	false	false	0		1388745,1388746,1388747,1388748,1388749,1388750
-東區	히가시구	false	false	1		1416778
+東區	동구	false	false	1		1388745,1388746,1388747,1388748,1388749,1388750
+東區	히가시구	false	false	0		1416778
 東區廳	동구청	false	false			1454500,1454501,1454502,1454503,1454504,1454505
 東半球	동반구	false	false			455652
 東半部	동반부	false	false			748617
@@ -161564,8 +161564,8 @@ Xinzhou[新洲]區	신저우구	false	false			1542494
 東嶽	동악	false	false			435,38156
 東巖	동암	false	false			1453798
 東巖里	동암리	false	false			1453804
-東川	동천	false	false	0		1477749,1482344,1500790
-東川	히가시카와	false	false	1		1438444
+東川	동천	false	false	1		1477749,1482344,1500790
+東川	히가시카와	false	false	0		1438444
 東川初	동천초	false	false			1474071,1553731
 東川橋	동천교	false	false			1439685,1442733,1600212
 東川洞	동천동	false	false			1389119,1420865
@@ -161761,8 +161761,8 @@ Xinzhou[新洲]區	신저우구	false	false			1542494
 東沙里	동사리	false	false			1402781,1420524
 東泉	동천	false	false			1480084,1483572
 東泉里	동천리	false	false			1397374,1487245
-東洋	동양	false	false	0		134095
-東洋	토요	false	false	1		1111398
+東洋	동양	false	false	1		134095
+東洋	토요	false	false	0		1111398
 東洋中	동양중	false	false			1505369
 東洋主義	동양주의	false	false			1282178
 東洋人	동양인	false	false			345249
@@ -163247,8 +163247,8 @@ Xinzhou[新洲]區	신저우구	false	false			1542494
 枝幹	지간	false	false			23430,54661
 枝底	지저	false	false			1505111
 枝底洞	지저동	false	false			1408693
-枝指	기지	false	false	0		107431
-枝指	지지	false	false	1		280137
+枝指	기지	false	false	1		107431
+枝指	지지	false	false	0		280137
 枝揷	지삽	false	false			1088625
 枝族	지족	false	false			279043
 枝梗	지경	false	false			1088620
@@ -164866,8 +164866,8 @@ Xinzhou[新洲]區	신저우구	false	false			1542494
 根形	근형	false	false			951186
 根役田	근역전	false	false			489244
 根心	근심	false	false			950024
-根性	곤조	false	false	1		1368097
-根性	근성	false	false	0		6487,35133,1506549
+根性	곤조	false	false	0		1368097
+根性	근성	false	false	1		6487,35133,1506549
 根抵當	근저당	false	false			103244
 根抵當權	근저당권	false	false			664197
 根抵當하다	근저당하다	false	false			525916
@@ -170279,8 +170279,8 @@ Xinzhou[新洲]區	신저우구	false	false			1542494
 橫溪里	횡계리	false	false			1397197
 橫濫	횡람	false	false			29161,61193
 橫濫하다	횡람하다	false	false			444058,447731
-橫濱	요코하마	false	false	0		467192
-橫濱	횡빈	false	false	1		477135
+橫濱	요코하마	false	false	1		467192
+橫濱	횡빈	false	false	0		477135
 橫濱港	요코하마항	false	false			1478212
 橫災	횡재	false	false			326716
 橫災하다	횡재하다	false	false			326717
@@ -178497,8 +178497,8 @@ Xinzhou[新洲]區	신저우구	false	false			1542494
 永中	영중	false	false			1427932
 永中面	영중면	false	false			1400158
 永丹山	영단산	false	false			466460
-永久	에이큐	false	false	1		1126139
-永久	영구	false	false	0		503430
+永久	에이큐	false	false	0		1126139
+永久	영구	false	false	1		503430
 永久不滅	영구불멸	false	false			916438
 永久不滅하다	영구불멸하다	false	false			912822
 永久不變	영구불변	false	false			356549
@@ -179527,8 +179527,8 @@ Xinzhou[新洲]區	신저우구	false	false			1542494
 江彬	강빈	false	false			1286644
 江心	강심	false	false			78699
 江心水	강심수	false	false			367747,370953
-江戶	강호	false	false	1		80081
-江戶	에도	false	false	0		466082
+江戶	강호	false	false	0		80081
+江戶	에도	false	false	1		466082
 江戶城	에도성	false	false			226615
 江戸川區	에도가와구	false	false			1391875
 江新	강신	false	false			1449942
@@ -179552,8 +179552,8 @@ Xinzhou[新洲]區	신저우구	false	false			1542494
 江村驛	강촌역	false	false			1648456
 江東	강동	false	false	1		79431,449792,1411335
 江東	장둥	false	false	0		395919
-江東區	강동구	false	false	0		1387021
-江東區	고토구	false	false	1		1391860
+江東區	강동구	false	false	1		1387021
+江東區	고토구	false	false	0		1391860
 江東區廳	강동구청	false	false			1454181
 江東區廳長	강동구청장	false	false			1572997
 江東城	강동성	false	false			449793
@@ -181710,8 +181710,8 @@ Xinzhou[新洲]區	신저우구	false	false			1542494
 治天下하다	치천하하다	false	false			473870
 治天하다	치천하다	false	false			296391
 治奈	치내	false	false			296552
-治安	지안	false	false	1		1122148
-治安	치안	false	false	0		26430,57814
+治安	지안	false	false	0		1122148
+治安	치안	false	false	1		26430,57814
 治安力	치안력	false	false			510827
 治安正監	치안정감	false	false			584310
 治安監	치안감	false	false			297368
@@ -182439,8 +182439,8 @@ Xinzhou[新洲]區	신저우구	false	false			1542494
 法臘	법랍	false	false	0		459595
 法臺	법대	false	false			1480380
 法興	법흥	false	false			1444229,1482970,1486228
-法興寺	법흥사	false	false	0		422764,533191,1344117
-法興寺	호코지	false	false	1		1344116
+法興寺	법흥사	false	false	1		422764,533191,1344117
+法興寺	호코지	false	false	0		1344116
 法興洞	법흥동	false	false			1417839
 法興王	법흥왕	false	false			459634
 法興王陵	법흥왕릉	false	false			957236
@@ -183147,8 +183147,8 @@ Xinzhou[新洲]區	신저우구	false	false			1542494
 泰園高	태원고	false	false			1500163
 泰壹이	태일이	false	false			1600751
 泰始	태시	false	false			1051231,1052702
-泰安	타이안	false	false	1		301824
-泰安	태안	false	false	0		304161,304162,1485314,1672902
+泰安	타이안	false	false	0		301824
+泰安	태안	false	false	1		304161,304162,1485314,1672902
 泰安半島	태안반도	false	false			304164
 泰安寺	태안사	false	false			304165
 泰安邑	태안읍	false	false			1402402
@@ -187874,8 +187874,8 @@ Xinzhou[新洲]區	신저우구	false	false			1542494
 深謝	심사	false	false			15609,46950
 深謝하다	심사하다	false	false			15610,46951
 深識	심식	false	false			538222
-深谷	심곡	false	false	0		390866,1430135,1431061,1484993,1490847,1494356,1502463,1532561
-深谷	후카야	false	false	1		1417516
+深谷	심곡	false	false	1		390866,1430135,1431061,1484993,1490847,1494356,1502463,1532561
+深谷	후카야	false	false	0		1417516
 深谷寺	심곡사	false	false			1400378
 深谷川	심곡천	false	false			1403177
 深谷市	후카야시	false	false			1417515
@@ -188568,8 +188568,8 @@ Xinzhou[新洲]區	신저우구	false	false			1542494
 淸氣	청기	false	false			288625
 淸水	청수	false	false			406669,410206,922862,1454272,1489282,1506428
 淸水初	청수초	false	false			1490544
-淸水寺	기요미즈데라	false	false	0		1292931
-淸水寺	청수사	false	false	1		1292932
+淸水寺	기요미즈데라	false	false	1		1292931
+淸水寺	청수사	false	false	0		1292932
 淸水里	청수리	false	false			1393085,1404384,1454269
 淸水高	청수고	false	false			1489532
 淸江	청강	false	false	1		291207,1447029
@@ -202521,8 +202521,8 @@ Xinzhou[新洲]區	신저우구	false	false			1542494
 牽伸	견신	false	false			84585
 牽伸하다	견신하다	false	false			523878
 牽切機	견절기	false	false			84831
-牽制	겐세이	false	false	1		1254103
-牽制	견제	false	false	0		441111,444534,1309281
+牽制	겐세이	false	false	0		1254103
+牽制	견제	false	false	1		441111,444534,1309281
 牽制力	견제력	false	false			560611
 牽制枝	견제지	false	false			1057944
 牽制死	견제사	false	false			753157
@@ -206513,8 +206513,8 @@ Xinzhou[新洲]區	신저우구	false	false			1542494
 現地踏査하다	현지답사하다	false	false			28435
 現型	현형	false	false			321260
 現報	현보	false	false			586658
-現場	겐바	false	false	1		1254102
-現場	현장	false	false	0		407075,410602,411525
+現場	겐바	false	false	0		1254102
+現場	현장	false	false	1		407075,410602,411525
 現場人	현장인	false	false			1252917
 現場型	현장형	false	false			975358
 現場性	현장성	false	false			766035
@@ -215042,8 +215042,8 @@ Xinzhou[新洲]區	신저우구	false	false			1542494
 白松鶻	백송골	false	false			532950
 白松고리	백송고리	false	false			166773
 白松편	백송편	false	false			866445
-白板	백판	false	false	0		164882,422267,496136
-白板	파이판	false	false	1		585339
+白板	백판	false	false	1		164882,422267,496136
+白板	파이판	false	false	0		585339
 白板症	백판증	false	false			164883
 白板紙	백판지	false	false			904679
 白果	백과	false	false			167584
@@ -217320,8 +217320,8 @@ Xinzhou[新洲]區	신저우구	false	false			1542494
 盟罷	맹파	false	false			151019
 盟罷하다	맹파하다	false	false			151020
 盟言	맹언	false	false			347427
-盟誓	맹서	false	false	1		149693
-盟誓	맹세	false	false	0		149698
+盟誓	맹서	false	false	0		149693
+盟誓	맹세	false	false	1		149698
 盟誓文	맹세문	false	false			149905
 盟誓書	맹세서	false	false			420595
 盟誓지거리	맹세지거리	false	false			420596
@@ -229878,8 +229878,8 @@ Xinzhou[新洲]區	신저우구	false	false			1542494
 空名護照	공명호조	false	false			524733
 空唱	공창	false	false			92831
 空器	공기	false	false			5541,34499,63435
-空器밥	공기밥	false	false	1		861867
-空器밥	공깃밥	false	false	0		377483
+空器밥	공기밥	false	false	0		861867
+空器밥	공깃밥	false	false	1		377483
 空囊	공낭	false	false			5105,34079
 空回轉	공회전	false	false			488134
 空地	공지	false	false			441297,444613,451298
@@ -231721,8 +231721,8 @@ Xinzhou[新洲]區	신저우구	false	false			1542494
 端午節	단오절	false	false			121141
 端午粧	단오장	false	false			344184
 端午굿	단오굿	false	false			121132
-端午날	단오날	false	false	1		121133
-端午날	단옷날	false	false	0		121337
+端午날	단오날	false	false	0		121133
+端午날	단옷날	false	false	1		121337
 端午놀이	단오놀이	false	false			330920,334840
 端午떡	단오떡	false	false			121134
 端午맞이	단오맞이	false	false			1099318
@@ -235305,8 +235305,8 @@ Xinzhou[新洲]區	신저우구	false	false			1542494
 粘力	점력	false	false			360395
 粘啓	점계	false	false			266077
 粘啓하다	점계하다	false	false			266078
-粘土	넨도	false	false	1		1254126
-粘土	점토	false	false	0		443195,446815,448353
+粘土	넨도	false	false	0		1254126
+粘土	점토	false	false	1		443195,446815,448353
 粘土分	점토분	false	false			1312327
 粘土器	점토기	false	false			267710
 粘土層	점토층	false	false			580969
@@ -236231,8 +236231,8 @@ Xinzhou[新洲]區	신저우구	false	false			1542494
 糶賣하다	조매하다	false	false			22043,53586
 糸津	사진	false	false			1469685
 系	계	false	false			3916,32882,63032,69581,86887,1158366
-系列	게이레츠	false	false	1		771778
-系列	계열	false	false	0		4454,33490,1283705
+系列	게이레츠	false	false	0		771778
+系列	계열	false	false	1		4454,33490,1283705
 系列化	계열화	false	false			413665
 系列化하다	계열화하다	false	false			377086
 系列性	계열성	false	false			813603
@@ -238949,8 +238949,8 @@ Xinzhou[新洲]區	신저우구	false	false			1542494
 紺紙銀泥大方廣佛華嚴經	감지은니대방광불화엄경	false	false			486323
 紺紙銀泥妙法蓮華經	감지은니묘법연화경	false	false			449599
 紺紙銀泥菩薩善戒經	감지은니보살선계경	false	false			1147016
-紺色	감색	false	false	0		78025,769807
-紺色	곤색	false	false	1		90883
+紺色	감색	false	false	1		78025,769807
+紺色	곤색	false	false	0		90883
 紺茶割綿布襦裳	감다할면포유상	false	false			961147
 紺靑	감청	false	false			3572
 紺靑法	감청법	false	false			1260919
@@ -247591,8 +247591,8 @@ Xinzhou[新洲]區	신저우구	false	false			1542494
 老腐遲鈍	노부지둔	false	false			117516
 老腐遲鈍하다	노부지둔하다	false	false			117517
 老臣	노신	false	false			343988,564490
-老舍	노사	false	false	1		417031
-老舍	라오서	false	false	0		566832
+老舍	노사	false	false	0		417031
+老舍	라오서	false	false	1		566832
 老色	노색	false	false			9910,36432
 老若	노약	false	false			119703
 老苦	노고	false	false			527331
@@ -251261,8 +251261,8 @@ Xinzhou[新洲]區	신저우구	false	false			1542494
 胡差	호차	false	false			366297
 胡床	호상	false	false			320191
 胡弓	호궁	false	false			444130,447630
-胡志明	호지명	false	false	1		402878
-胡志明	호찌민	false	false	0		321802
+胡志明	호지명	false	false	0		402878
+胡志明	호찌민	false	false	1		321802
 胡思亂想	호사난상	false	false			319737
 胡思亂想하다	호사난상하다	false	false			319738
 胡思亂量	호사난량	false	false			319735
@@ -256930,8 +256930,8 @@ Xinzhou[新洲]區	신저우구	false	false			1542494
 興味津津	흥미진진	false	false			514441
 興味津津하다	흥미진진하다	false	false			403766
 興味的	흥미적	false	false			1103702
-興味거리	흥미거리	false	false	1		29257
-興味거리	흥밋거리	false	false	0		514442
+興味거리	흥미거리	false	false	0		29257
+興味거리	흥밋거리	false	false	1		514442
 興味롭다	흥미롭다	false	false			330228
 興和	흥화	false	false			1050136
 興善里	흥선리	false	false			1412483
@@ -265182,8 +265182,8 @@ Xinzhou[新洲]區	신저우구	false	false			1542494
 蓮舟	연주	false	false			1446310
 蓮芝	연지	false	false			1478290,1536348
 蓮芝里	연지리	false	false			1408026,1536347
-蓮花	롄화	false	false	1		1543577
-蓮花	연화	false	false	0		503269,1447027,1464015,1475071,1478335,1478535,1479027,1485887,1485942,1488402,1502959,1582463
+蓮花	롄화	false	false	0		1543577
+蓮花	연화	false	false	1		503269,1447027,1464015,1475071,1478335,1478535,1479027,1485887,1485942,1488402,1502959,1582463
 蓮花世界	연화세계	false	false			230577
 蓮花冠	연화관	false	false			356346
 蓮花刻	연화각	false	false			230332
@@ -268608,11 +268608,11 @@ Xinzhou[新洲]區	신저우구	false	false			1542494
 蛭綱	질강	false	false			594654
 蛭螾	질인	false	false			582565
 蛸燒	다코야끼	false	false	0		1393990
-蛸燒	다코야키	false	false	0		812729
-蛸燒	타코야끼	false	false	1		1393988
+蛸燒	다코야키	false	false	1		812729
+蛸燒	타코야끼	false	false	0		1393988
 蛸燒	타코야키	false	false	0		1373500
-蛸燒집	다코야키집	false	false	0		1543102
-蛸燒집	타코야키집	false	false	1		1543099
+蛸燒집	다코야키집	false	false	1		1543102
+蛸燒집	타코야키집	false	false	0		1543099
 蛸爪	다코쓰메	false	false			1254143
 蛸縫	다코누이	false	false			1254337
 蛹	용	false	false			1213900
@@ -274216,8 +274216,8 @@ Xinzhou[新洲]區	신저우구	false	false			1542494
 西浦漫筆	서포만필	false	false			535816
 西浦里	서포리	false	false			1411259,1496985
 西浦面	서포면	false	false			1391682
-西海	사이카이	false	false	1		1417215
-西海	서해	false	false	0		13934,44903
+西海	사이카이	false	false	0		1417215
+西海	서해	false	false	1		13934,44903
 西海上	서해상	false	false			749908
 西海岸	서해안	false	false			516019,519463
 西海岸圈	서해안권	false	false			1066776
@@ -284488,8 +284488,8 @@ Xinzhou[新洲]區	신저우구	false	false			1542494
 豐沃하다	풍옥하다	false	false			311512
 豐沃히	풍옥히	false	false			311513
 豐沛之鄕	풍패지향	false	false			1376069
-豐滿	펑만	false	false	1		1533442
-豐滿	풍만	false	false	0		548833
+豐滿	펑만	false	false	0		1533442
+豐滿	풍만	false	false	1		548833
 豐滿區	펑만구	false	false			1533441
 豐滿하다	풍만하다	false	false			370449,373847
 豐漁	풍어	false	false			438584
@@ -298956,8 +298956,8 @@ Xinzhou[新洲]區	신저우구	false	false			1542494
 連續치기	연속치기	false	false			502991
 連續하다	연속하다	false	false			18093,48916
 連續활	연속활	false	false			851348
-連署	렌쇼	false	false	1		1301119
-連署	연서	false	false	0		226094
+連署	렌쇼	false	false	0		1301119
+連署	연서	false	false	1		226094
 連署되다	연서되다	false	false			226095
 連署하다	연서하다	false	false			226096
 連翹	연교	false	false			17260,49050
@@ -300314,8 +300314,8 @@ Xinzhou[新洲]區	신저우구	false	false			1542494
 遍照	편조	false	false	1		26612,58377
 遍照如來	변조여래	false	false			171352
 遍照遮那	변조자나	false	false			171355
-遍照遮那佛	변조자나불	false	false	0		171356
-遍照遮那佛	편조차나불	false	false	1		308559
+遍照遮那佛	변조자나불	false	false	1		171356
+遍照遮那佛	편조차나불	false	false	0		308559
 遍照金剛	변조금강	false	false	0		459897
 遍照金剛	편조금강	false	false	1		364913
 遍照하다	변조하다	false	false	0		171346
@@ -312086,8 +312086,8 @@ Xinzhou[新洲]區	신저우구	false	false			1542494
 鍾鉢	종발	false	false			369889,373345
 鍾離昧	종리매	false	false			1294699
 鍾馗	종규	false	false			471038
-鎌倉	가마쿠라	false	false	0		74039
-鎌倉	겸창	false	false	1		560570
+鎌倉	가마쿠라	false	false	1		74039
+鎌倉	겸창	false	false	0		560570
 鎌倉市	가마쿠라시	false	false			1393162
 鎌倉府	가마쿠라부	false	false			1302849
 鎌入期	겸입기	false	false			84520
@@ -313427,8 +313427,8 @@ Xinzhou[新洲]區	신저우구	false	false			1542494
 鑿巖하다	착암하다	false	false			287579
 鑿掘	착굴	false	false			286335
 鑿掘하다	착굴하다	false	false			399022
-鑿枘	조예	false	false	0		273341
-鑿枘	착예	false	false	1		287774
+鑿枘	조예	false	false	1		273341
+鑿枘	착예	false	false	0		287774
 鑿泉	착천	false	false			288191
 鑿泉하다	착천하다	false	false			288192
 鑿穴	착혈	false	false			472594
@@ -313453,8 +313453,8 @@ Xinzhou[新洲]區	신저우구	false	false			1542494
 長上里	장상리	false	false			1489843
 長世代種	장세대종	false	false			960104
 長丞初	장승초	false	false			1516031
-長久	장구	false	false	0		257901,1490075,1498352
-長久	초큐	false	false	1		1122160
+長久	장구	false	false	1		257901,1490075,1498352
+長久	초큐	false	false	0		1122160
 長久之策	장구지책	false	false			395864
 長久之計	장구지계	false	false			395863
 長久島	장구도	false	false			1421253
@@ -315057,8 +315057,8 @@ Xinzhou[新洲]區	신저우구	false	false			1542494
 開創地	개창지	false	false			80553
 開創者	개창자	false	false			80552
 開創하다	개창하다	false	false			523414
-開化	가이카	false	false	1		1290797
-開化	개화	false	false	0		3826,32025
+開化	가이카	false	false	0		1290797
+開化	개화	false	false	1		3826,32025
 開化人	개화인	false	false			412769
 開化史	개화사	false	false			412768
 開化帽	개화모	false	false			80318
@@ -320826,8 +320826,8 @@ Xinzhou[新洲]區	신저우구	false	false			1542494
 隨發	수발	false	false			205140
 隨發하다	수발하다	false	false			390024
 隨眠	수면	false	false			203466
-隨筆	수필	false	false	0		389982,1576090
-隨筆	즈이히츠	false	false	1		1270340
+隨筆	수필	false	false	1		389982,1576090
+隨筆	즈이히츠	false	false	0		1270340
 隨筆家	수필가	false	false			500478
 隨筆界	수필계	false	false			646170
 隨筆集	수필집	false	false			204757
@@ -324583,8 +324583,8 @@ Xinzhou[新洲]區	신저우구	false	false			1542494
 電報總司	전보총사	false	false			580818
 電報賴信紙	전보뇌신지	false	false			266380
 電報대	전봇대	false	false			333193,336537
-電報줄	전보줄	false	false	1		266384
-電報줄	전봇줄	false	false	0		266609
+電報줄	전보줄	false	false	0		266384
+電報줄	전봇줄	false	false	1		266609
 電報하다	전보하다	false	false			266162
 電場	전장	false	false			266221
 電壓	전압	false	false			265548
@@ -331349,8 +331349,8 @@ Xinzhou[新洲]區	신저우구	false	false			1542494
 顯士	현사	false	false			366165
 顯妣	현비	false	false			402739
 顯學	현학	false	false			321031
-顯宗	겐조	false	false	1		1290956
-顯宗	현종	false	false	0		319859,402717
+顯宗	겐조	false	false	0		1290956
+顯宗	현종	false	false	1		319859,402717
 顯宗實錄	현종실록	false	false			586631
 顯官	현관	false	false			28757,60243
 顯宦	현환	false	false			476615
@@ -336025,8 +336025,8 @@ Xinzhou[新洲]區	신저우구	false	false			1542494
 骨本	골본	false	false			4002,33842
 骨朶	골타	false	false			90704
 骨朶雲暗花大紅緞	골타운암화대홍단	false	false			897169
-骨材	고쓰자이	false	false	1		1254108
-骨材	골재	false	false	0		377444
+骨材	고쓰자이	false	false	0		1254108
+骨材	골재	false	false	1		377444
 骨材場	골재장	false	false			441233,444650
 骨材業	골재업	false	false			957330
 骨材業界	골재업계	false	false			1015583
@@ -337927,8 +337927,8 @@ Xinzhou[新洲]區	신저우구	false	false			1542494
 高隱	고은	false	false			1495915
 高隱橋	고은교	false	false			1440833
 高隱里	고은리	false	false			1426672
-高雄	가오슝	false	false	0		74293
-高雄	고웅	false	false	1		89422
+高雄	가오슝	false	false	1		74293
+高雄	고웅	false	false	0		89422
 高雄市	가오슝시	false	false			1405366
 高雅	고아	false	false			524418
 高雅하다	고아하다	false	false			89508
@@ -341092,8 +341092,8 @@ Xinzhou[新洲]區	신저우구	false	false			1542494
 鹽티里	염티리	false	false			1426571
 鹿下旨岳	녹하지악	false	false			1545786
 鹿下旨오름	녹하지오름	false	false			1545787
-鹿兒島	가고시마	false	false	0		73182
-鹿兒島	녹아도	false	false	1		117153
+鹿兒島	가고시마	false	false	1		73182
+鹿兒島	녹아도	false	false	0		117153
 鹿兒島市	가고시마시	false	false			1410596
 鹿兒島縣	가고시마현	false	false			73183
 鹿囊	녹낭	false	false			118656
@@ -344817,8 +344817,8 @@ Xinzhou[新洲]區	신저우구	false	false			1542494
 龍狀	용상	false	false			393505
 龍獐	용장	false	false			1478506
 龍獐里	용장리	false	false			1405085
-龍王	류오	false	false	1		1436936
-龍王	용왕	false	false	0		393700
+龍王	류오	false	false	0		1436936
+龍王	용왕	false	false	1		393700
 龍王潭	용왕담	false	false			393701
 龍王町	류오정	false	false			1436935
 龍王祭	용왕제	false	false			238276
@@ -358370,8 +358370,8 @@ Xinzhou[新洲]區	신저우구	false	false			1542494
 짝數核	짝수핵	false	false			1022112
 짝數環	짝수환	false	false			546036
 짝數點	짝수점	false	false			892389
-짝數날	짝수날	false	false	1		927037
-짝數날	짝숫날	false	false	0		284118
+짝數날	짝수날	false	false	0		927037
+짝數날	짝숫날	false	false	1		284118
 짝牌	짝패	false	false			509356,1553255
 짝男	짝남	false	false			750208
 짝疋	짝필	false	false			284551
@@ -360161,8 +360161,8 @@ Xinzhou[新洲]區	신저우구	false	false			1542494
 홀數日	홀수일	false	false			637295
 홀數核	홀수핵	false	false			988097
 홀數點	홀수점	false	false			892390
-홀數날	홀수날	false	false	1		927038
-홀數날	홀숫날	false	false	0		596524
+홀數날	홀수날	false	false	0		927038
+홀數날	홀숫날	false	false	1		596524
 홀數홀數核	홀수홀수핵	false	false			324508
 홀極	홀극	false	false			915132
 홀煞풀이장단	홀살풀이장단	false	false			324382

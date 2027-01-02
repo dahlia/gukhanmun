@@ -28,6 +28,14 @@ use tempfile::tempdir;
 use zip::ZipWriter;
 use zip::write::FileOptions;
 
+fn general_default_pin_count() -> usize {
+    include_str!("../data/defaults.tsv")
+        .lines()
+        .skip(1)
+        .filter(|line| line.starts_with("general\t"))
+        .count()
+}
+
 #[test]
 fn extracts_category_tsvs_from_synthetic_json() {
     let mut general = Vec::new();
@@ -52,11 +60,7 @@ fn extracts_category_tsvs_from_synthetic_json() {
             entries_written: 5,
             duplicate_keys: 1,
             skipped_items: 2,
-            skipped_default_pins: include_str!("../data/defaults.tsv")
-                .lines()
-                .skip(1)
-                .filter(|line| line.starts_with("general\t"))
-                .count(),
+            skipped_default_pins: general_default_pin_count(),
         }
     );
     let general = String::from_utf8(general).unwrap();
@@ -1002,6 +1006,12 @@ fn all_category_candidates_roundtrip_through_fst_and_cdb() {
                 };
                 assert_eq!(candidate.reading, reading);
             }
+            let candidates = fst_entries["保安"].as_slice();
+            let [default, alternate] = candidates else {
+                panic!("the general dictionary should retain both readings of 保安");
+            };
+            assert_eq!(default.reading, "보안");
+            assert_eq!(alternate.reading, "호안");
             assert!(!fst_entries.contains_key("醤油"));
         }
     }
@@ -1028,11 +1038,22 @@ fn actual_candidates_preserve_defaults_priority_homophones_and_streaming() {
         2
     );
     assert_eq!(general.lookup("俳句").unwrap().unwrap().reading(), "하이쿠");
-    // The real unselected 丁髷 → 존마게 must not introduce a homophone for
+    assert_eq!(
+        write_plain_text(render_tokens(
+            gukhanmun_core::process_tokens(
+                read_plain_text("情報 保安 系列 系列는 大同은"),
+                general
+            ),
+            RenderMode::HangulOnly,
+        )),
+        "정보 보안 계열 게이레츠는 대동은",
+    );
+    assert!(general.has_homophone("假語", "존마게"));
+    // The unselected 丁髷 → 촌마게 must not introduce a homophone for
     // a separate user entry. Isolate it from genuine homophones in the corpus.
-    assert!(!general.has_homophone("假語", "존마게"));
+    assert!(!general.has_homophone("假語", "촌마게"));
     let mut probe = MapDictionary::new();
-    probe.insert("假語", "존마게");
+    probe.insert("假語", "촌마게");
     let mut homophones = ChainDictionary::new();
     homophones.push(&probe as &dyn HanjaDictionary);
     homophones.push(general as &dyn HanjaDictionary);
@@ -1164,7 +1185,10 @@ fn partial_pinned_keys_allow_known_readings_but_full_inputs_require_signatures()
                 extract_json_reader_to_files(input.as_bytes(), writers)
             }
             .unwrap();
-            assert_eq!(stats.general.skipped_default_pins, 347);
+            assert_eq!(
+                stats.general.skipped_default_pins,
+                general_default_pin_count()
+            );
             assert!(
                 String::from_utf8(general)
                     .unwrap()
@@ -1197,7 +1221,10 @@ fn partial_pinned_keys_allow_known_readings_but_full_inputs_require_signatures()
         },
     )
     .unwrap();
-    assert_eq!(stats.general.skipped_default_pins, 346);
+    assert_eq!(
+        stats.general.skipped_default_pins,
+        general_default_pin_count() - 1
+    );
     let output = String::from_utf8(general).unwrap();
     assert!(output.contains("七分\t시치부\tfalse\tfalse\t0\t\t1\n"));
     assert!(output.contains("七分\t칠분\tfalse\tfalse\t1\t\t2\n"));
@@ -1223,7 +1250,10 @@ fn partial_pinned_positional_key_accepts_initial_without_its_suffix_record() {
         },
     )
     .unwrap();
-    assert_eq!(stats.general.skipped_default_pins, 347);
+    assert_eq!(
+        stats.general.skipped_default_pins,
+        general_default_pin_count()
+    );
     assert!(
         String::from_utf8(general)
             .unwrap()

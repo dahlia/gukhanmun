@@ -847,7 +847,8 @@ U+99AC\tkHangul\t마:0E
         assert!(generated.contains("('\\u{99AC}', &[\"\\u{b9c8}\"]),"));
         assert!(generated.contains("('\\u{9F8D}', &[\"\\u{b8e1}\", \"\\u{c6a9}\"]),"));
         assert!(generated.contains("pub(crate) static KHANGUL_ALL_READINGS"));
-        assert!(generated.is_ascii());
+        let tables = generated.strip_prefix(super::LICENSE_HEADER).unwrap();
+        assert!(tables.is_ascii());
     }
 
     #[test]
