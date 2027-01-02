@@ -120,8 +120,12 @@ candidate rows, while `duplicate_keys` counts repeated key occurrences.
 
 *data/defaults.tsv* records one decision per category and key. Each decision
 records the selected reading and suffix, the complete sorted JSON candidate
-signature, and a rationale. Pins preserve earlier defaults where lexical order
-would choose differently. A changed signature or missing selected candidate
+signature, and a rationale. Pins preserve earlier defaults and can select a
+different existing candidate when the source supports it. In the general
+category, prefer established Korean usage when candidates have different
+senses, and prefer the standard or officially recommended spelling when they
+name the same thing. Other candidates remain available. A changed signature
+or missing selected candidate
 fails extraction for directories and ZIP archives. Single JSON files and
 `extract_json_reader_to_files` accept fewer candidates than a known signature
 when every present reading already appears in it, with or without its positional

@@ -21,6 +21,10 @@ To be released.
 
 ### gukhanmun
 
+ -  Changed 96 default readings in the general *Open Korean Dictionary* data.
+    When this dictionary supplies the entry, `保安` now reads `보안` and
+    `橫濱` reads `요코하마`. Other readings remain available as candidates.
+    [[#99], [#106]]
  -  Fixed compounds being split in the wrong place when two segmentations
     scored the same.  `靑年代表` now converts to `청년대표` and `老年會` to
     `노년회`, instead of `청연대표` and `노연회`.
@@ -44,12 +48,18 @@ To be released.
 [#96]: https://github.com/dahlia/gukhanmun/issues/96
 [#97]: https://github.com/dahlia/gukhanmun/pull/97
 [#98]: https://github.com/dahlia/gukhanmun/issues/98
+[#99]: https://github.com/dahlia/gukhanmun/issues/99
 [#103]: https://github.com/dahlia/gukhanmun/pull/103
 [#104]: https://github.com/dahlia/gukhanmun/pull/104
 [#105]: https://github.com/dahlia/gukhanmun/pull/105
+[#106]: https://github.com/dahlia/gukhanmun/pull/106
 
 ### gukhanmun-cli
 
+ -  Changed 96 default readings in the general *Open Korean Dictionary* data.
+    When this dictionary supplies the entry, `保安` now reads `보안` and
+    `橫濱` reads `요코하마`. Other readings remain available as candidates.
+    [[#99], [#106]]
  -  Fixed Markdown output changing link destinations when multiple links
     have the same text.
  -  Fixed compounds being split in the wrong place when two segmentations
@@ -101,6 +111,10 @@ To be released.
 
 ### gukhanmun-opendict
 
+ -  Changed 96 default readings in the general *Open Korean Dictionary* data.
+    When this dictionary supplies the entry, `保安` now reads `보안` and
+    `橫濱` reads `요코하마`. Other readings remain available as candidates.
+    [[#99], [#106]]
  -  Fixed the general *Open Korean Dictionary* reading of `東市` to `동시`.
     [[#98], [#103]]
  -  Changed the extractor to check the original spelling before excluding the
@@ -134,6 +148,10 @@ To be released.
 
 ### @gukhanmun/opendict-cdb
 
+ -  Changed 96 default readings in the general *Open Korean Dictionary* data.
+    When this dictionary supplies the entry, `保安` now reads `보안` and
+    `橫濱` reads `요코하마`. Other readings remain available as candidates.
+    [[#99], [#106]]
  -  Fixed the general *Open Korean Dictionary* reading of `東市` to `동시`.
     [[#98], [#103]]
  -  Fixed the general *Open Korean Dictionary* reading of `豚骨` to `돈골` and
@@ -145,6 +163,10 @@ To be released.
 
 ### @gukhanmun/opendict-fst
 
+ -  Changed 96 default readings in the general *Open Korean Dictionary* data.
+    When this dictionary supplies the entry, `保安` now reads `보안` and
+    `橫濱` reads `요코하마`. Other readings remain available as candidates.
+    [[#99], [#106]]
  -  Fixed the general *Open Korean Dictionary* reading of `東市` to `동시`.
     [[#98], [#103]]
  -  Fixed the general *Open Korean Dictionary* reading of `豚骨` to `돈골` and
