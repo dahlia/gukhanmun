@@ -13,11 +13,13 @@ See CONTRIBUTING.md for the changelog and release workflow.
 
 <!-- sacho:unreleased:begin -->
 
+<!-- sacho:unreleased:end -->
+
 
 Version 0.3.3
 -------------
 
-To be released.
+Released on January 2, 2027.
 
 ### gukhanmun
 
@@ -192,8 +194,6 @@ To be released.
     scored the same.  `靑年代表` now converts to `청년대표` and `老年會` to
     `노년회`, instead of `청연대표` and `노연회`.
     [[#93], [#104] by Lee ByeongJun\]
-
-<!-- sacho:unreleased:end -->
 
 
 Version 0.3.2
